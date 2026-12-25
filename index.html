@@ -293,28 +293,34 @@
                 <div class="relative w-full max-w-3xl">
                     <div class="absolute inset-0 bg-primary/20 blur-[100px] rounded-full scale-110 group-hover:bg-primary/40 transition-colors duration-700"></div>
                     <div class="relative glass-card aspect-video rounded-2xl overflow-hidden float-animation border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] group-hover:scale-[1.02] transition-transform duration-500">
-                        <img id="kindo-main-img" src="assets/kindo/5_dashboard_blurred.png" class="w-full h-full object-cover object-top transition-all duration-500" />
+                        <img id="kindo-main-img" src="assets/kindo/screens/01-today.webp" alt="Kindo: The family's day at a glance" class="w-full h-full object-cover object-top transition-all duration-500" />
                         
                         <!-- Navigation Arrows -->
-                        <button onclick="prevKindoImg()" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:border-primary z-30">
+                        <button onclick="prevKindoImg()" aria-label="Previous screenshot" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:border-primary z-30">
                             <span class="material-symbols-outlined">chevron_left</span>
                         </button>
-                        <button onclick="nextKindoImg()" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:border-primary z-30">
+                        <button onclick="nextKindoImg()" aria-label="Next screenshot" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:border-primary z-30">
                             <span class="material-symbols-outlined">chevron_right</span>
                         </button>
                     </div>
                 </div>
 
+                <p id="kindo-caption" class="relative text-white font-bold text-sm text-center mt-6 w-full max-w-3xl">The family's day at a glance</p>
+
                 <!-- Thumbnails -->
-                <div class="flex gap-3 overflow-x-auto mt-6 pb-4 custom-scrollbar w-full max-w-3xl justify-start">
-                    <img onclick="setKindoImg(0)" src="assets/kindo/5_dashboard_blurred.png" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-primary kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(1)" src="assets/kindo/1_recipes.png" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(2)" src="assets/kindo/2_shopping.png" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(3)" src="assets/kindo/3_recipe_detail.png" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(4)" src="assets/kindo/4_chores.png" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(5)" src="assets/kindo/6_timers.png" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(6)" src="assets/kindo/7_parent_portal_1.png" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(7)" src="assets/kindo/8_parent_portal_2.png" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+                <div class="flex gap-3 overflow-x-auto mt-4 pb-4 custom-scrollbar w-full max-w-3xl justify-start">
+                    <img onclick="setKindoImg(0)" src="assets/kindo/screens/01-today.webp" alt="The family's day at a glance" title="The family's day at a glance" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-primary kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+                    <img onclick="setKindoImg(1)" src="assets/kindo/screens/02-child-page.webp" alt="A page each child can make their own" title="A page each child can make their own" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+                    <img onclick="setKindoImg(2)" src="assets/kindo/screens/03-approvals.webp" alt="Parents approve chores in one tap" title="Parents approve chores in one tap" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+                    <img onclick="setKindoImg(3)" src="assets/kindo/screens/04-chores.webp" alt="Chores and stars for each child" title="Chores and stars for each child" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+                    <img onclick="setKindoImg(4)" src="assets/kindo/screens/05-rewards.webp" alt="Rewards to spend stars on" title="Rewards to spend stars on" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+                    <img onclick="setKindoImg(5)" src="assets/kindo/screens/06-calendar.webp" alt="A shared family calendar" title="A shared family calendar" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+                    <img onclick="setKindoImg(6)" src="assets/kindo/screens/07-timers.webp" alt="Routines for mornings and bedtimes" title="Routines for mornings and bedtimes" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+                    <img onclick="setKindoImg(7)" src="assets/kindo/screens/08-shopping.webp" alt="A shared shopping list" title="A shared shopping list" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+                    <img onclick="setKindoImg(8)" src="assets/kindo/screens/09-recipes.webp" alt="Recipe finder" title="Recipe finder" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+                    <img onclick="setKindoImg(9)" src="assets/kindo/screens/10-activities.webp" alt="100 activities to do together" title="100 activities to do together" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+                    <img onclick="setKindoImg(10)" src="assets/kindo/screens/11-games.webp" alt="Games to play together" title="Games to play together" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+                    <img onclick="setKindoImg(11)" src="assets/kindo/screens/12-evening.webp" alt="Dims itself in the evening" title="Dims itself in the evening" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
                 </div>
             </div>
         </div>
@@ -1231,20 +1237,27 @@
 
     <script>
         const kindoImages = [
-            "assets/kindo/5_dashboard_blurred.png",
-            "assets/kindo/1_recipes.png",
-            "assets/kindo/2_shopping.png",
-            "assets/kindo/3_recipe_detail.png",
-            "assets/kindo/4_chores.png",
-            "assets/kindo/6_timers.png",
-            "assets/kindo/7_parent_portal_1.png",
-            "assets/kindo/8_parent_portal_2.png"
+            { src: "assets/kindo/screens/01-today.webp", title: "The family's day at a glance" },
+            { src: "assets/kindo/screens/02-child-page.webp", title: "A page each child can make their own" },
+            { src: "assets/kindo/screens/03-approvals.webp", title: "Parents approve chores in one tap" },
+            { src: "assets/kindo/screens/04-chores.webp", title: "Chores and stars for each child" },
+            { src: "assets/kindo/screens/05-rewards.webp", title: "Rewards to spend stars on" },
+            { src: "assets/kindo/screens/06-calendar.webp", title: "A shared family calendar" },
+            { src: "assets/kindo/screens/07-timers.webp", title: "Routines for mornings and bedtimes" },
+            { src: "assets/kindo/screens/08-shopping.webp", title: "A shared shopping list" },
+            { src: "assets/kindo/screens/09-recipes.webp", title: "Recipe finder" },
+            { src: "assets/kindo/screens/10-activities.webp", title: "100 activities to do together" },
+            { src: "assets/kindo/screens/11-games.webp", title: "Games to play together" },
+            { src: "assets/kindo/screens/12-evening.webp", title: "Dims itself in the evening" }
         ];
         let currentKindoIndex = 0;
         
         function setKindoImg(index) {
             currentKindoIndex = index;
-            document.getElementById('kindo-main-img').src = kindoImages[index];
+            const main = document.getElementById('kindo-main-img');
+            main.src = kindoImages[index].src;
+            main.alt = 'Kindo: ' + kindoImages[index].title;
+            document.getElementById('kindo-caption').textContent = kindoImages[index].title;
             
             const thumbs = document.querySelectorAll('.kindo-thumb');
             thumbs.forEach((thumb, i) => {
