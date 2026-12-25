@@ -95,38 +95,74 @@
             
             <div class="p-6 border-t border-white/5 text-on-surface-variant space-y-6">
                 <div>
-                    <h4 class="text-white font-bold mb-2">1. Developer Information</h4>
-                    <p>The Kindo app is developed and maintained by <strong>Prxcess Apps</strong>.</p>
+                    <h4 class="text-white font-bold mb-2">1. Who we are</h4>
+                    <p>Kindo is developed by <strong>Prxcess Apps</strong>. For anything about your family's information, email <a href="mailto:kindo@prxcess.com" class="text-primary hover:underline font-bold">kindo@prxcess.com</a>. This policy was last updated on 25 December 2026.</p>
                 </div>
-                
+
                 <div>
-                    <h4 class="text-white font-bold mb-2">2. Data Collection & Usage</h4>
-                    <p>We collect the following information to provide and improve our service:</p>
+                    <h4 class="text-white font-bold mb-2">2. What Kindo stores, and why</h4>
+                    <p>Kindo is a shared family organiser. A parent or guardian sets it up and decides what goes in.</p>
                     <ul class="list-disc pl-5 mt-2 space-y-2">
-                        <li><strong>Personal Information:</strong> We collect your email address and generate unique User IDs for account creation and management, powered by Firebase Auth. If provided during onboarding, we may also store your name.</li>
-                        <li><strong>Financial Information:</strong> We collect your purchase history to track subscription status, active entitlements, and past renewals via RevenueCat. We do not collect or process credit card information directly; this is securely handled by the App Store or Google Play.</li>
-                        <li><strong>App Activity & User-Generated Content:</strong> We store content you create within the app to provide core functionality, such as syncing chores, tasks, and notes, using Firebase Cloud Firestore.</li>
-                        <li><strong>Device or Other IDs:</strong> We collect device installation IDs automatically via Firebase and RevenueCat for fraud prevention, analytics, and ensuring your purchases sync correctly across your devices.</li>
+                        <li><strong>Parents' sign-in details:</strong> email address and a user ID, so you can sign in and connect your devices. Passwords are handled by Google Firebase and are never visible to us.</li>
+                        <li><strong>Family profiles:</strong> names or nicknames, a birthday for each child (it sets the right page for their age), a chosen emoji or profile picture, and an optional PIN.</li>
+                        <li><strong>What you add:</strong> chores, stars, rewards, books, notes, events, dinners, shopping lists, routines, and daily counts of water and fruit and veg.</li>
+                        <li><strong>Photos:</strong> a child can take a photo of a finished chore. It is deleted when a parent approves the chore or sends it back. The camera is optional and is only used when someone chooses to take a photo. "Victory dance" photos in Activities stay on the screen and are never uploaded.</li>
+                        <li><strong>Purchases:</strong> whether your family has Kindo Premium, and when it ends. Google Play takes the payment. We never see card details.</li>
+                        <li><strong>Device information:</strong> installation and purchase IDs that Firebase and RevenueCat use to keep the service secure and match purchases to your account.</li>
+                    </ul>
+                    <p class="mt-3">Kindo has no adverts, does not sell information, and does not use it to build profiles for marketing.</p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-2">3. Children's information</h4>
+                    <ul class="list-disc pl-5 mt-2 space-y-2">
+                        <li>Only a parent or guardian can add a child. A child does not need an account, an email address or a phone to use Kindo.</li>
+                        <li>From age 13, a parent can give a child their own sign-in. The child's email address is then stored. They see and use their own page, and can see their family's shared information, but cannot change settings or connect with other families. A parent can disconnect them at any time.</li>
+                        <li>A parent can see, correct or remove everything about a child in Settings. Removing a child deletes their page, stars, chores, photos and notes.</li>
+                        <li>Children cannot message people outside the family. A parent, using a PIN, can connect with another family they know. That family then sees first names and emoji pictures, can play turn-based games with your children, and can invite you to events. They cannot see photos, birthdays, chores or your calendar.</li>
                     </ul>
                 </div>
-                
+
                 <div>
-                    <h4 class="text-white font-bold mb-2">3. Third-Party Services</h4>
-                    <p>We use trusted third-party services to ensure the app functions correctly, including processing payments:</p>
-                    <ul class="list-disc pl-5 mt-2 space-y-1">
-                        <li><strong>Google Play:</strong> Used for app distribution and in-app purchases.</li>
-                        <li><strong>RevenueCat:</strong> Used to manage and process subscriptions and payments.</li>
+                    <h4 class="text-white font-bold mb-2">4. Google Calendar</h4>
+                    <p>Connecting Google Calendar is optional. If a parent connects it, Kindo reads the titles, dates and times of events in the next 30 days from their main calendar, with read-only access, and copies them into the family calendar. Everyone connected to your family in Kindo can see them. Kindo cannot change your Google Calendar.</p>
+                    <p class="mt-3">We use this information only to show events in Kindo. It is not used for advertising, sold, or used to train AI models, and nobody at Prxcess Apps reads it unless you ask us for help, or it is needed for security or by law. Choosing Disconnect in Kindo deletes the copied events. You can also remove Kindo's access in your <a href="https://myaccount.google.com/permissions" class="text-primary hover:underline font-bold">Google account</a>.</p>
+                    <p class="mt-3">Kindo's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" class="text-primary hover:underline font-bold">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-2">5. Who else handles information</h4>
+                    <ul class="list-disc pl-5 mt-2 space-y-2">
+                        <li><strong>Google Firebase</strong> stores your family's information, in London, and handles sign-in. Some sign-in and security processing can happen in other countries.</li>
+                        <li><strong>Google Play</strong> takes payments, and <strong>RevenueCat</strong> tells us whether a subscription is active. RevenueCat receives a user ID, not names or family content.</li>
+                        <li><strong>TheMealDB</strong> receives the words you type when you search for a recipe, and nothing about you.</li>
                     </ul>
                 </div>
-                
+
                 <div>
-                    <h4 id="kindo-deletion" class="text-white font-bold mb-2">4. Data Deletion</h4>
-                    <p class="mb-4">You have the right to request the deletion of your Kindo account and associated data. You can delete your account instantly using the form below:</p>
-                    
+                    <h4 class="text-white font-bold mb-2">6. Security, and how long we keep things</h4>
+                    <p>Information is encrypted while it travels and while it is stored. Only people a parent has approved can open a family, and PINs are kept where only parents' sign-ins can read them. We keep your information until you delete it. Finished chores and past events are removed after about 30 days. Security backups and logs held by our providers can take a short time longer to clear.</p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-2">7. Your rights</h4>
+                    <p>You can ask for a copy of your information, ask us to correct or delete it, or object to how it is used, by emailing <a href="mailto:kindo@prxcess.com" class="text-primary hover:underline font-bold">kindo@prxcess.com</a>. We use it to provide the service you signed up for, and with a parent's permission for optional things such as the camera and Google Calendar. If you are in the UK and are unhappy with our answer, you can contact the <a href="https://ico.org.uk/make-a-complaint/" class="text-primary hover:underline font-bold">Information Commissioner's Office</a>.</p>
+                </div>
+
+                <div>
+                    <h4 id="kindo-deletion" class="text-white font-bold mb-2">8. Deleting your account and data</h4>
+                    <p>You can do this in the app, in the parent area under Settings, Account, Delete account and data, or with the form below.</p>
+                    <ul class="list-disc pl-5 mt-2 space-y-2">
+                        <li><strong>If another parent is connected,</strong> only your sign-in, profile and PIN are deleted. They keep the family's shared information. You can ask to delete the whole family instead: nothing happens until every connected parent agrees.</li>
+                        <li><strong>If you are the only parent signed in,</strong> the whole family is deleted: every profile, chore, star, photo, note and event.</li>
+                        <li><strong>If you are a young person with your own sign-in,</strong> your sign-in is deleted. Your page stays with your family, and a parent can remove it.</li>
+                        <li><strong>Deleting does not cancel a subscription.</strong> Cancel it in Google Play as well.</li>
+                    </ul>
+
                     <!-- Kindo Instant Account Deletion Form -->
                     <div class="bg-surface border border-white/10 rounded-xl p-5 mb-6">
-                        <h5 class="text-white font-bold font-headline-md mb-3">Instant Account Deletion</h5>
-                        <p class="text-sm text-on-surface-variant mb-4">Enter your Kindo credentials to instantly and permanently delete your account and all associated data.</p>
+                        <h5 class="text-white font-bold font-headline-md mb-3">Delete your Kindo account</h5>
+                        <p class="text-sm text-on-surface-variant mb-4">Sign in to show the account is yours. We will tell you exactly what will be deleted, and ask you to confirm, before anything happens.</p>
                         
                         <div id="kindo-delete-alert" class="hidden mb-4 p-3 rounded-lg text-sm font-medium"></div>
                         
@@ -141,22 +177,29 @@
                             </div>
                             <button type="submit" id="kindo-delete-btn" class="w-full bg-[#141414] text-white border border-red-500 hover:bg-red-500 hover:text-white px-4 py-2 rounded-lg font-bold transition-colors flex justify-center items-center gap-2">
                                 <span class="material-symbols-outlined text-sm">delete_forever</span>
-                                Permanently Delete My Account
+                                Continue
                             </button>
                         </form>
                         
-                        <div class="mt-4 flex items-center justify-between">
+                        <div class="mt-4 flex items-center justify-between" id="kindo-or">
                             <hr class="w-full border-white/10">
                             <span class="px-3 text-xs text-on-surface-variant font-bold uppercase tracking-wider">OR</span>
                             <hr class="w-full border-white/10">
                         </div>
                         <button type="button" id="kindo-google-btn" class="mt-4 w-full bg-white text-black hover:bg-gray-200 px-4 py-2 rounded-lg font-bold transition-colors flex justify-center items-center gap-2">
                             <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-5 h-5">
-                            Delete via Google Sign-In
+                            Continue with Google
                         </button>
+
+                        <div id="kindo-confirm" class="hidden space-y-4">
+                            <p id="kindo-plan" class="text-white"></p>
+                            <button type="button" id="kindo-confirm-btn" class="w-full bg-[#141414] text-white border border-red-500 hover:bg-red-500 px-4 py-3 rounded-lg font-bold transition-colors"></button>
+                            <button type="button" id="kindo-family-btn" class="hidden w-full bg-[#141414] text-white border border-red-500 hover:bg-red-500 px-4 py-3 rounded-lg font-bold transition-colors">Ask to delete the whole family instead</button>
+                            <button type="button" id="kindo-keep-btn" class="w-full bg-white/10 text-white px-4 py-3 rounded-lg font-bold">Keep my account</button>
+                        </div>
                     </div>
 
-                    <p class="text-sm text-on-surface-variant">Alternatively, you can delete your account from within the Kindo app (Profile > Settings > Delete Account) or email us at <a href="mailto:support@prxcess.com" class="text-primary hover:underline font-bold">support@prxcess.com</a> with the subject "Account Deletion Request".</p>
+                    <p class="text-sm text-on-surface-variant">Can't sign in? Email <a href="mailto:kindo@prxcess.com" class="text-primary hover:underline font-bold">kindo@prxcess.com</a> from the address you used, with the subject "Account deletion request". We will reply within 30 days.</p>
                 </div>
             </div>
         </details>
@@ -351,7 +394,8 @@
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, deleteUser, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
 
     const firebaseConfig = {
       projectId: "kindo-app-9579d",
@@ -363,105 +407,73 @@
       measurementId: "G-2HSJTJ6277"
     };
 
-    let app, auth;
+    let app, auth, family;
     try {
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
+        family = httpsCallable(getFunctions(app, "europe-west2"), "family");
     } catch (e) {
         console.error("Firebase config is missing or invalid.");
     }
 
-    const form = document.getElementById('kindo-delete-form');
-    const alertBox = document.getElementById('kindo-delete-alert');
-    const submitBtn = document.getElementById('kindo-delete-btn');
-    const googleBtn = document.getElementById('kindo-google-btn');
+    const $ = (id) => document.getElementById(id);
+    const form = $('kindo-delete-form');
+    const alertBox = $('kindo-delete-alert');
+    const submitBtn = $('kindo-delete-btn');
+    const googleBtn = $('kindo-google-btn');
+    const confirmBox = $('kindo-confirm');
+    const buttons = [submitBtn, googleBtn, $('kindo-confirm-btn'), $('kindo-family-btn'), $('kindo-keep-btn')];
+    const busy = (on) => buttons.forEach(b => { b.disabled = on; b.classList.toggle('opacity-60', on); });
+    const showStep = (step) => {
+        [form, $('kindo-or'), googleBtn].forEach(e => e.classList.toggle('hidden', step !== 'sign-in'));
+        confirmBox.classList.toggle('hidden', step !== 'confirm');
+    };
+    const words = {
+        'auth/invalid-credential': "That email or password isn't right.",
+        'auth/too-many-requests': 'Too many tries. Please wait a few minutes.',
+        'auth/popup-closed-by-user': 'The Google window was closed before you finished.',
+        'auth/network-request-failed': 'Check your connection and try again.'
+    };
+    const attempt = async (job) => {
+        busy(true);
+        alertBox.classList.add('hidden');
+        try { await job(); } catch (error) {
+            console.error(error);
+            showAlert(error.message === 'SIGN_IN_AGAIN' ? 'It has been a while since you signed in. Refresh this page and try again.' : words[error.code] || 'Something went wrong, and nothing was deleted. Please try again, or email kindo@prxcess.com.', 'error');
+        }
+        busy(false);
+    };
 
-    if(form) {
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            if(!auth) {
-                showAlert("Firebase configuration is missing. Please update the privacy policy HTML source code.", "error");
-                return;
-            }
+    // Kindo's own server decides what is deleted, so this form and the app always do the same thing.
+    let plan;
+    const afterSignIn = async () => {
+        plan = (await family({ action: 'deletionPlan' })).data;
+        $('kindo-plan').textContent = {
+            account: 'This deletes your sign-in for good. You are not in a family.',
+            child: 'This deletes your sign-in for good. Your page and stars stay with your family, and a parent can remove them.',
+            shared: 'This deletes your sign-in, profile and PIN for good. Another parent is connected, so they keep the family.',
+            last: "You are the only parent signed in, so this deletes the whole family for good: your account, every profile, and all chores, stars, photos and events. This can't be undone."
+        }[plan.kind];
+        $('kindo-confirm-btn').textContent = plan.kind === 'last' ? 'Delete the whole family' : 'Delete my account';
+        $('kindo-family-btn').classList.toggle('hidden', plan.kind !== 'shared');
+        showStep('confirm');
+    };
+    const finish = async (message) => { await signOut(auth).catch(() => {}); showStep('done'); showAlert(message, 'success'); };
 
-            const email = document.getElementById('kindo-email').value;
-            const password = document.getElementById('kindo-password').value;
-
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">progress_activity</span> Processing...';
-            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
-            alertBox.classList.add('hidden');
-
-            try {
-                // 1. Sign In to Firebase Auth to prove identity
-                const userCredential = await signInWithEmailAndPassword(auth, email, password);
-                const user = userCredential.user;
-                
-                // 2. Delete User from Firebase Auth (triggers the backend Cloud Function)
-                await deleteUser(user);
-                
-                // 3. Update UI
-                form.classList.add('hidden');
-                if (googleBtn) {
-                    googleBtn.classList.add('hidden');
-                    const separator = googleBtn.previousElementSibling;
-                    if (separator) separator.classList.add('hidden');
-                }
-                showAlert("Your account and all associated data have been successfully and permanently deleted.", "success");
-            } catch (error) {
-                console.error(error);
-                let errorMessage = `An error occurred: ${error.message}`;
-                if(error.code === 'auth/invalid-credential') errorMessage = "Incorrect email or password.";
-                if(error.code === 'auth/too-many-requests') errorMessage = "Too many failed attempts. Please try again later.";
-                
-                showAlert(errorMessage, "error");
-                
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<span class="material-symbols-outlined text-sm">delete_forever</span> Permanently Delete My Account';
-                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
-            }
-        });
-    }
-
-    if(googleBtn) {
-        googleBtn.addEventListener('click', async () => {
-            if(!auth) {
-                showAlert("Firebase configuration is missing.", "error");
-                return;
-            }
-
-            googleBtn.disabled = true;
-            googleBtn.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">progress_activity</span> Processing...';
-            googleBtn.classList.add('opacity-75', 'cursor-not-allowed');
-            alertBox.classList.add('hidden');
-
-            try {
-                const provider = new GoogleAuthProvider();
-                const userCredential = await signInWithPopup(auth, provider);
-                const user = userCredential.user;
-                
-                await deleteUser(user);
-                
-                form.classList.add('hidden');
-                googleBtn.classList.add('hidden');
-                const separator = googleBtn.previousElementSibling;
-                if (separator) separator.classList.add('hidden');
-                
-                showAlert("Your Google-linked account and all associated data have been successfully and permanently deleted.", "success");
-            } catch (error) {
-                console.error(error);
-                let errorMessage = `Google Sign-In Error: ${error.message}`;
-                if(error.code === 'auth/popup-closed-by-user') errorMessage = "Google Sign-In was cancelled.";
-                
-                showAlert(errorMessage, "error");
-                
-                googleBtn.disabled = false;
-                googleBtn.innerHTML = '<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-5 h-5"> Delete via Google Sign-In';
-                googleBtn.classList.remove('opacity-75', 'cursor-not-allowed');
-            }
-        });
-    }
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        attempt(async () => { await signInWithEmailAndPassword(auth, $('kindo-email').value.trim(), $('kindo-password').value); await afterSignIn(); });
+    });
+    googleBtn.addEventListener('click', () => attempt(async () => { await signInWithPopup(auth, new GoogleAuthProvider()); await afterSignIn(); }));
+    $('kindo-confirm-btn').addEventListener('click', () => attempt(async () => {
+        await family({ action: 'deleteAccount', confirmFamily: plan.kind === 'last' });
+        await finish('Deleted. If you have a Kindo Premium subscription, please cancel it in Google Play too.');
+    }));
+    $('kindo-family-btn').addEventListener('click', () => attempt(async () => {
+        const { deleted } = (await family({ action: 'agreeFamilyDeletion' })).data;
+        await finish(deleted ? 'Your family has been deleted.' : 'The other parent will be asked in Kindo. Nothing is deleted until they agree.');
+    }));
+    $('kindo-keep-btn').addEventListener('click', () => attempt(async () => { await signOut(auth); showStep('sign-in'); showAlert('Nothing was deleted.', 'success'); }));
 
     function showAlert(message, type) {
         alertBox.textContent = message;
