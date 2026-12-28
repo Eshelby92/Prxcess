@@ -78,6 +78,40 @@
         .reveal { opacity: 0; transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         .reveal-up { transform: translateY(20px); }
         .reveal.is-visible { opacity: 1; transform: translate(0, 0); }
+
+        @keyframes bannerSheen {
+            0%, 65% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+            75% { opacity: 1; }
+            100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+        }
+        @keyframes floatLeft {
+            0%, 100% { transform: rotate(-6deg) translateY(-8px); }
+            50% { transform: rotate(-4.5deg) translateY(-16px); }
+        }
+        @keyframes floatCenter {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-9px) scale(1.015); }
+        }
+        @keyframes floatRight {
+            0%, 100% { transform: rotate(6deg) translateY(8px); }
+            50% { transform: rotate(4.5deg) translateY(0px); }
+        }
+        .banner-sheen::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+            pointer-events: none;
+            animation: bannerSheen 9s ease-in-out infinite;
+            z-index: 30;
+        }
+        .fan-float-a { transform: rotate(-6deg) translateY(-8px); animation: floatLeft 6.5s ease-in-out infinite; will-change: transform; }
+        .fan-float-b { transform: translateY(0px) scale(1); animation: floatCenter 5.8s ease-in-out infinite -2.1s; will-change: transform; }
+        .fan-float-c { transform: rotate(6deg) translateY(8px); animation: floatRight 7.2s ease-in-out infinite -4.3s; will-change: transform; }
+        @media (prefers-reduced-motion: reduce) {
+            .banner-sheen::after, .fan-float-a, .fan-float-b, .fan-float-c { animation: none; }
+        }
     </style>
 </head>
 <body class="font-body-md text-body-md text-on-surface antialiased bg-[#080808]">
@@ -123,14 +157,30 @@
 <!-- Hero Section -->
 <section class="relative pt-28 pb-10 md:pt-32 md:pb-12 z-10">
     <div class="max-w-[1280px] mx-auto px-6 md:px-12">
-        <div class="mb-6 flex items-center justify-end">
-            <span class="inline-flex items-center gap-2 font-label-sm text-[11px] bg-[#b45309] text-white px-3.5 py-1 rounded-full uppercase tracking-widest">
+        <div class="mb-6 h-8 flex items-center justify-end">
+            <span class="inline-flex items-center gap-2 font-label-sm text-[11px] bg-[#b45309] text-white px-3.5 py-1.5 rounded-full uppercase tracking-widest">
                 <span class="material-symbols-outlined text-sm">storefront</span> All Books Purchased via Amazon
             </span>
         </div>
 
-        <div class="glass-card rounded-[32px] overflow-hidden border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6)] mb-12">
-            <img src="../assets/puzzles/puzzles-banner.webp" alt="Prxcess Puzzles — A bit of everything, so you never get bored." class="w-full h-auto block object-cover" />
+        <div class="banner-sheen glass-card h-[320px] sm:h-[360px] md:h-[400px] w-full rounded-[32px] overflow-hidden border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6)] mb-12 relative bg-gradient-to-br from-[#07070b] via-[#1c0c12] to-[#081b21] px-8 md:pl-14 md:pr-8 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-6 lg:gap-4">
+            <div class="relative z-30 text-center lg:text-left max-w-xs flex-shrink-0">
+                <div class="font-display-lg text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-[1.03] tracking-tight">
+                    Prxcess<br>Publishing
+                </div>
+                <p class="font-body-lg text-base md:text-xl text-white/75 mt-3 md:mt-5 leading-relaxed">
+                    A bit of everything,<br>so you never get bored.
+                </p>
+            </div>
+
+            <div class="relative flex items-center justify-center lg:justify-end flex-1 w-full h-full py-4">
+                <!-- Left floating book cutout: Beside the Seaside (Kids) -->
+                <img src="../assets/puzzles/cutouts/seaside-kids-cutout.png" alt="Beside the Seaside Kids Puzzle Book" class="fan-float-a h-[210px] sm:h-[250px] md:h-[285px] w-auto -mr-8 sm:-mr-10 drop-shadow-[0_20px_30px_rgba(0,0,0,0.75)] flex-shrink-0" />
+                <!-- Front center floating book cutout: Best of British (Adults) -->
+                <img src="../assets/puzzles/cutouts/best-of-british-cutout.png" alt="Best of British Mixed Puzzle Book for Adults" class="fan-float-b relative z-20 h-[250px] sm:h-[295px] md:h-[335px] w-auto drop-shadow-[0_26px_42px_rgba(0,0,0,0.85)] flex-shrink-0" />
+                <!-- Right floating book cutout: Beside the Seaside (Adults) -->
+                <img src="../assets/puzzles/cutouts/seaside-adults-cutout.png" alt="Beside the Seaside Adults Puzzle Book" class="fan-float-c h-[210px] sm:h-[250px] md:h-[285px] w-auto -ml-8 sm:-ml-10 drop-shadow-[0_20px_30px_rgba(0,0,0,0.75)] flex-shrink-0" />
+            </div>
         </div>
 
         <div class="text-center max-w-3xl mx-auto">
