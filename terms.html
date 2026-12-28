@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Service | Prxcess Apps</title>
+    <title>Terms of Service | Prxcess Group</title>
     <link rel="icon" type="image/png" href="favicon.png?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Geist:wght@400;500;700&family=Space+Mono:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -47,19 +47,28 @@
 <div id="top" class="w-full overflow-x-hidden relative min-h-screen flex flex-col">
 
 <!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 bg-surface/30 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+<nav class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-md border-b border-white/5">
     <div class="flex justify-between items-center h-20 px-6 md:px-12 max-w-[1280px] mx-auto">
         <a href="/" class="font-display-lg text-2xl font-extrabold tracking-tighter text-white">Prxcess<span class="text-primary">.</span></a>
         
-        <div class="hidden md:flex items-center gap-10">
-            <a href="/#apps" class="text-on-surface-variant hover:text-white transition-colors font-body-md">Apps</a>
-            <a href="/#capabilities" class="text-on-surface-variant hover:text-white transition-colors font-body-md">Capabilities</a>
-            <a href="/#contact" class="text-on-surface-variant hover:text-white transition-colors font-body-md">Contact</a>
+        <div class="hidden md:flex items-center gap-8">
+            <a href="apps/" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Apps</a>
+            <a href="publishing/" class="text-on-surface-variant hover:text-[#fbbf24] transition-colors font-body-md">Publishing</a>
         </div>
         
-        <a href="/#contact" class="bg-gradient-to-r from-primary to-primary-container text-white px-6 py-2.5 rounded-full font-bold active:scale-95 hover:scale-105 hover:shadow-[0_0_20px_rgba(240,86,255,0.4)] transition-all duration-300">
-            Contact
-        </a>
+        <div class="flex items-center gap-3">
+            <a href="/#contact" class="hidden md:inline-block bg-gradient-to-r from-primary to-primary-container text-white px-6 py-2.5 rounded-full font-bold active:scale-95 hover:opacity-90 transition-all">Contact</a>
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden w-11 h-11 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                <span id="mobile-menu-icon" class="material-symbols-outlined text-2xl">menu</span>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-surface/95 backdrop-blur-lg">
+        <div class="flex flex-col px-6 py-4 space-y-1">
+            <a href="apps/" class="mobile-nav-link py-3 px-3 rounded-xl text-primary font-bold hover:bg-white/5 transition-colors font-body-md">Apps</a>
+            <a href="publishing/" class="mobile-nav-link py-3 px-3 rounded-xl text-[#fbbf24] font-bold hover:bg-white/5 transition-colors font-body-md">Publishing</a>
+            <a href="/#contact" class="mobile-nav-link mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-container text-white font-bold text-center">Contact</a>
+        </div>
     </div>
 </nav>
 
@@ -67,99 +76,93 @@
 <main class="flex-grow pt-32 pb-24 relative z-10 px-6 md:px-12 max-w-[800px] mx-auto w-full">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <h1 class="font-display-lg text-4xl md:text-5xl text-white font-bold">Terms of Service</h1>
-        <span class="inline-block font-label-sm text-xs text-secondary bg-secondary/10 px-4 py-1.5 rounded-full border border-secondary/30 uppercase tracking-widest w-fit">Last Updated: October 2026</span>
+        <span class="inline-block font-label-sm text-xs bg-[#0284c7] text-white px-4 py-1.5 rounded-full uppercase tracking-widest w-fit">Updated: December 2026</span>
     </div>
     
     <div class="prose prose-invert max-w-none text-on-surface-variant mb-12 space-y-6">
         <p class="font-body-lg text-lg leading-relaxed">
-            Welcome to Prxcess Apps. These Terms of Service ("Terms") govern your access to and use of our mobile applications, web applications, websites, and related software products (collectively, the "Services"). By downloading, installing, accessing, or using any of our Services, you agree to be bound by these Terms. If you do not agree to these Terms, please do not use our Services.
+            Welcome to <strong>Eshelby Strategic Holdings, trading as Prxcess Group</strong> ("Prxcess", "we", "us"). These Terms of Service ("Terms") govern your access to and use of our website (<strong>prxcess.com</strong>), consumer mobile and web applications, interactive games, and related services (collectively, the "Services"). By accessing or using any of our Services, you agree to be bound by these Terms. If you do not agree, please do not use our Services.
         </p>
+
+        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">1. Scope: Divisions &amp; Bespoke Client Platforms</h2>
+        <ul class="list-disc pl-5 mt-2 space-y-2">
+            <li><strong>Prxcess Apps (Consumer Apps &amp; Games):</strong> These Terms govern general consumer applications and web games published under Prxcess, including Kindo, SnapMo, MusiCool, Turnstyle, BrewBalance, Sounds Like: Decode The Phrase, and ProTouch Academy.</li>
+            <li><strong>Prxcess Publishing (Physical Books via Amazon):</strong> All print books (such as <em>Best of British</em>, <em>Beside the Seaside</em>, <em>Football</em>, and <em>Video Games</em>) are sold, printed, fulfilled, and refunded solely through Amazon. Purchases, delivery, returns, and refunds are governed by Amazon's own terms of sale.</li>
+            <li><strong>Bespoke Client Platforms:</strong> Custom client-specific platforms (such as the <em>Investor Platform</em> and <em>Shunkwiler Studio</em>) are governed by separate written agreements with the relevant client rather than these general Terms.</li>
+        </ul>
         
-        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">1. Eligibility &amp; Age Requirements</h2>
-        <p>
-            Prxcess Apps publishes a diverse portfolio of applications designed for a wide spectrum of audiences, including young children, families, students, and adults:
-        </p>
+        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">2. Eligibility &amp; Age Requirements</h2>
         <ul class="list-disc pl-5 mt-2 space-y-2">
-            <li><strong>Kids &amp; Family Educational Apps (e.g., SnapMo, Musicool):</strong> These applications are specifically designed for children and young learners. They are safe for users of all ages, require no account creation, contain zero behavioral advertising, and store data locally on your device in accordance with COPPA and Google Play Families guidelines. Children may freely explore and create with these applications. Where required by local laws, parental awareness or supervision is encouraged.</li>
-            <li><strong>Family Management Apps (e.g., Kindo):</strong> Kindo provides tools for both parents and children. Account creation, subscription management, and administrative settings must be established by a parent or legal guardian (at least 18 years old or the age of majority in your jurisdiction). Children may use family-connected interfaces under parent oversight.</li>
-            <li><strong>General Audience &amp; Lifestyle Apps (e.g., BrewBalance, ProTouch Academy):</strong> For apps that require personal account registration, cloud synchronization, or biometric/health logging, you must be at least 13 years old (or the minimum legal age of digital consent in your jurisdiction), or have the explicit permission and supervision of a parent or guardian.</li>
-            <li><strong>Parental Consent:</strong> If you are a parent or legal guardian allowing a child under your care to use any of our Services, you agree to these Terms on behalf of yourself and your child and assume responsibility for their compliance.</li>
+            <li><strong>Kids &amp; Family Educational Apps (e.g., SnapMo, MusiCool):</strong> Designed for children and young learners. They require no account creation, contain zero behavioural advertising, and store data locally on your device in accordance with COPPA and Google Play Families guidelines.</li>
+            <li><strong>Family Management Apps (e.g., Kindo):</strong> Account creation, subscription management, and administrative settings must be established by a parent or legal guardian (at least 18 years old or the age of majority in your jurisdiction). Children use family-connected pages under parent oversight.</li>
+            <li><strong>General Audience Apps &amp; Games (e.g., Turnstyle, BrewBalance, ProTouch Academy):</strong> Where an app requires personal account registration, cloud synchronisation, or health/lifestyle logging, you must be at least 13 years old (or the minimum age of digital consent in your jurisdiction), or have parental permission and supervision.</li>
+            <li><strong>Parental Consent:</strong> If you allow a child under your care to use any Service, you agree to these Terms on behalf of yourself and your child.</li>
         </ul>
 
-        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">2. User Accounts &amp; On-Device Operation</h2>
+        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">3. User Accounts &amp; On-Device Operation</h2>
         <p>
-            <strong>No-Account Creative Utilities:</strong> Several of our flagship applications—such as SnapMo and Musicool—are built with an on-device architecture. They require <em>no sign-up, no login, and no user accounts</em>. All creations, animation frames, and practice progress remain strictly stored on your device hardware.
+            <strong>No-Account Apps &amp; Games:</strong> SnapMo, MusiCool, and Turnstyle require <em>no sign-up, no login, and no user account</em>. Creations, progress, and room settings remain stored on your device (with anonymous live relay sync in Turnstyle during co-op play).
         </p>
         <p class="mt-3">
-            <strong>Registered Accounts:</strong> Where an app requires or offers account creation (such as Kindo or BrewBalance):
+            <strong>Registered Accounts:</strong> Where an app requires or offers account creation (such as Kindo or BrewBalance), you agree to provide accurate information, keep your credentials secure, and notify us at <a href="mailto:support@prxcess.com" class="text-primary hover:underline font-bold">support@prxcess.com</a> (or <a href="mailto:kindo@prxcess.com" class="text-primary hover:underline font-bold">kindo@prxcess.com</a> for Kindo) if you suspect unauthorised access.
         </p>
-        <ul class="list-disc pl-5 mt-2 space-y-2">
-            <li>You agree to provide accurate, current information and keep your credentials secure.</li>
-            <li>You are responsible for all activities occurring under your account.</li>
-            <li>You must notify us immediately at <a href="mailto:support@prxcess.com" class="text-primary hover:underline font-bold">support@prxcess.com</a> if you suspect any unauthorized access or security breach.</li>
-        </ul>
 
-        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">3. User Content &amp; Intellectual Property Ownership</h2>
+        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">4. User Content &amp; Intellectual Property Ownership</h2>
         <p>
-            <strong>Your Creative Work:</strong> You (and your children) retain <strong>100% ownership</strong> of all original content created, drawn, animated, composed, or recorded using our apps—including stop-motion movies produced in SnapMo, audio creations, notes, and recipes. Because video and image processing occurs locally on your device, Prxcess Apps does not claim any ownership rights, license, or copyright over your personal creations.
+            <strong>Your Creative Work:</strong> You (and your children) retain <strong>100% ownership</strong> of all original content created, drawn, animated, composed, or recorded using our apps — including stop-motion movies made in SnapMo, notes, and recipes. Prxcess claims no ownership rights or copyright over your personal creations.
         </p>
         <p class="mt-3">
-            <strong>Prxcess Intellectual Property:</strong> All software, code, logos, trademarks, visual interfaces, graphics, sound effects, procedural audio engines, and algorithms comprising the Services remain the exclusive intellectual property of Prxcess Studio and its licensors, protected by international copyright and intellectual property laws. You may not reverse-engineer, decompile, copy, or redistribute our application software without prior written consent.
+            <strong>Prxcess Intellectual Property:</strong> All software, code, logos, trademarks, book designs, puzzle content, graphics, sound effects, procedural audio engines, and algorithms remain the exclusive intellectual property of <strong>Eshelby Strategic Holdings, trading as Prxcess Group</strong>, and its licensors. You may not copy, reverse-engineer, decompile, or redistribute our software or published books without prior written consent.
         </p>
 
-        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">4. Subscriptions, In-App Purchases &amp; Advertising Policies</h2>
+        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">5. Subscriptions, Purchases &amp; Advertising</h2>
         <ul class="list-disc pl-5 mt-2 space-y-2">
-            <li><strong>Zero Commercial Advertising in Kids Apps:</strong> SnapMo and Musicool strictly contain no third-party advertisements, banner ads, tracking pixels, or commercial sponsorships.</li>
-            <li><strong>Subscriptions &amp; Purchases:</strong> For apps featuring optional premium subscriptions (such as Kindo Premium):
-                <ul class="list-disc pl-5 mt-1 space-y-1">
-                    <li>All transactions are securely handled through the official platform stores (Google Play Store or Apple App Store). Prxcess Apps does not store or process your payment card information directly.</li>
-                    <li>Subscriptions renew automatically unless cancelled at least 24 hours prior to the end of the current billing cycle through your device's app store subscription settings.</li>
-                    <li>Refunds are governed by the respective store refund policies (Google Play or Apple App Store).</li>
-                </ul>
-            </li>
+            <li><strong>Zero Commercial Advertising in Kids Apps:</strong> SnapMo and MusiCool contain no third-party ads, banner promotions, or behavioural tracking.</li>
+            <li><strong>App Store Subscriptions (e.g., Kindo Premium):</strong> All payments are securely processed by the official platform stores (Google Play Store or Apple App Store). We do not process or store card details. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current billing period in your store settings, and refunds follow the relevant store's policy.</li>
+            <li><strong>Book Purchases:</strong> Handled solely through Amazon under Amazon's checkout and refund policies.</li>
         </ul>
 
-        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">5. Acceptable Use Policy</h2>
-        <p>You agree to use our Services responsibly and ethically. You shall not:</p>
+        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">6. Acceptable Use Policy</h2>
+        <p>You agree not to:</p>
         <ul class="list-disc pl-5 mt-2 space-y-2">
-            <li>Use the Services for any unlawful purpose or to violate local, national, or international regulations.</li>
-            <li>Attempt to interfere with, disrupt, or compromise the integrity or security of our servers or networks.</li>
-            <li>Attempt to extract source code, scrape data, or bypass any access controls or security mechanisms.</li>
+            <li>Use the Services for any unlawful purpose or in violation of applicable law.</li>
+            <li>Interfere with, disrupt, or attempt to compromise the security of our apps, relays, servers, or networks.</li>
+            <li>Extract source code, scrape content, reproduce copyrighted puzzle books, or bypass access controls.</li>
             <li>Harass, exploit, or cause harm to any individual, especially minors.</li>
         </ul>
 
-        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">6. Health, Fitness &amp; Informational Disclaimers</h2>
-        <p>
-            Certain apps provided by Prxcess Apps offer health, lifestyle, or athletic information:
-        </p>
+        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">7. Health, Fitness &amp; Informational Disclaimers</h2>
         <ul class="list-disc pl-5 mt-2 space-y-2">
-            <li><strong>Caffeine &amp; Sleep Insights (BrewBalance):</strong> BrewBalance provides informational tracking of caffeine intake and sleep metrics. It is not a medical device, diagnosis tool, or substitute for professional medical advice. Always consult a healthcare professional regarding medical questions or sleep disorders.</li>
-            <li><strong>Athletic Training (ProTouch Academy):</strong> Football drills and training suggestions are for athletic educational purposes. Ensure appropriate safety precautions and warmup before engaging in physical exertion.</li>
+            <li><strong>BrewBalance:</strong> Provides informational tracking of caffeine intake and sleep metrics. It is not a medical device or substitute for professional medical advice.</li>
+            <li><strong>ProTouch Academy:</strong> Training drills and coaching suggestions are educational only. Take appropriate safety precautions and warm up before physical activity.</li>
         </ul>
 
-        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">7. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">8. Disclaimer of Warranties &amp; Limitation of Liability</h2>
         <p>
-            The Services are provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, whether express or implied. To the maximum extent permitted by applicable law, Prxcess Studio and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your access to, use of, or inability to use the Services, or any loss of local data due to device damage or operating system clears.
+            The Services are provided "AS IS" and "AS AVAILABLE" without warranties of any kind, express or implied. To the maximum extent permitted by law, <strong>Eshelby Strategic Holdings, trading as Prxcess Group</strong>, shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of, or inability to use, the Services, or loss of local on-device data due to device damage or browser/OS resets.
         </p>
 
-        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">8. Termination &amp; Data Deletion</h2>
+        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">9. Termination &amp; Data Deletion</h2>
         <p>
-            You may stop using our Services at any time. For registered accounts, you may delete your account and associated data directly within the respective app or via our <a href="privacy/" class="text-secondary hover:underline font-bold">Privacy Policy page</a>. We reserve the right to suspend or terminate accounts that violate these Terms.
+            You may stop using our Services at any time. For registered accounts, deletion instructions and Kindo's instant deletion tool are available on our <a href="privacy/" class="text-secondary hover:underline font-bold">Privacy Policy page</a>. We may suspend or terminate access where these Terms are breached.
         </p>
 
-        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">9. Changes to These Terms</h2>
+        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">10. Governing Law &amp; Jurisdiction</h2>
         <p>
-            We may update these Terms from time to time to reflect new apps, regulatory changes, or product improvements. Any revisions will be published on this page with an updated revision date. Continued use of the Services following updates constitutes your acceptance of the revised Terms.
+            These Terms are governed by and construed in accordance with the laws of <strong>England and Wales</strong>, and any disputes relating to these Terms or the Services will be subject to the exclusive jurisdiction of the courts of England and Wales.
         </p>
 
-        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">10. Contact Us</h2>
+        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">11. Changes to These Terms</h2>
         <p>
-            For questions, legal inquiries, or support regarding these Terms, please contact us at:
+            We may update these Terms from time to time to reflect new products, divisions, or legal requirements. Revisions will be posted on this page with an updated date. Continued use constitutes acceptance of the revised Terms.
         </p>
-        <div class="mt-4 p-4 rounded-xl bg-surface-variant border border-white/5 inline-block">
-            <p class="text-white font-bold">Prxcess Studio</p>
-            <p class="text-on-surface-variant text-sm mt-1">Email: <a href="mailto:support@prxcess.com" class="text-primary hover:underline font-bold">support@prxcess.com</a></p>
-            <p class="text-on-surface-variant text-sm">Location: London, UK</p>
+
+        <h2 class="text-2xl text-white font-bold font-display-lg mt-8 mb-4">12. Contact Us</h2>
+        <div class="mt-4 p-5 rounded-2xl bg-surface-variant border border-white/10 inline-block">
+            <p class="text-white font-bold">Eshelby Strategic Holdings, trading as Prxcess Group</p>
+            <p class="text-on-surface-variant text-sm mt-2">General &amp; legal enquiries: <a href="mailto:support@prxcess.com" class="text-primary hover:underline font-bold">support@prxcess.com</a></p>
+            <p class="text-on-surface-variant text-sm mt-1">Kindo enquiries: <a href="mailto:kindo@prxcess.com" class="text-primary hover:underline font-bold">kindo@prxcess.com</a></p>
+            <p class="text-on-surface-variant text-sm mt-1">Location: London, UK</p>
         </div>
     </div>
 </main>
@@ -167,16 +170,29 @@
 <!-- Footer -->
 <footer class="w-full py-12 border-t border-white/5 bg-surface relative z-10 mt-auto">
     <div class="flex flex-col md:flex-row justify-between items-center px-6 md:px-12 max-w-[1280px] mx-auto gap-8">
-        <div class="font-display-lg text-2xl font-extrabold text-white">Prxcess<span class="text-primary">.</span></div>
+        <a href="/" class="font-display-lg text-2xl font-extrabold text-white">Prxcess<span class="text-primary">.</span></a>
         <div class="flex flex-wrap justify-center gap-8">
+            <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="apps/">Prxcess Apps</a>
+            <a class="text-on-surface-variant hover:text-[#fbbf24] transition-colors font-label-sm text-xs uppercase tracking-wider" href="publishing/">Prxcess Publishing</a>
             <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="privacy/">Privacy Policy</a>
-            <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="terms.html">Terms of Service</a>
+            <a class="text-primary hover:text-white transition-colors font-label-sm text-xs uppercase tracking-wider" href="terms.html">Terms of Service</a>
         </div>
-        <div class="text-on-surface-variant font-label-sm text-xs opacity-60">
-            © 2026 Prxcess Studio. All rights reserved.
+        <div class="text-on-surface-variant font-label-sm text-xs opacity-70 text-center md:text-right">
+            © 2026 Eshelby Strategic Holdings, trading as Prxcess Group. All rights reserved.
         </div>
     </div>
 </footer>
 </div>
+
+<script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const menuIcon = document.getElementById('mobile-menu-icon');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+        const closeMenu = () => { mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); if (menuIcon) menuIcon.textContent = 'menu'; };
+        menuBtn.addEventListener('click', () => { const isOpen = !mobileMenu.classList.toggle('hidden'); menuBtn.setAttribute('aria-expanded', String(isOpen)); if (menuIcon) menuIcon.textContent = isOpen ? 'close' : 'menu'; });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', closeMenu));
+    }
+</script>
 </body>
 </html>

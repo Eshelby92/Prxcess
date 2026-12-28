@@ -3,132 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Prxcess is the umbrella group behind Prxcess Apps (software, utilities &amp; digital games) and Prxcess Puzzles (physical puzzle books &amp; card games on Amazon).">
-    <meta name="keywords" content="Prxcess, Prxcess Group, Prxcess Apps, Prxcess Puzzles, Mobile App Development, Browser Puzzles, Word Games, React Native, Firebase, SnapMo, MusiCool, Kindo, Investor Platform, Shunkwiler Estimating Studio, Turnstyle, Sounds Like Decode The Phrase, BrewBalance, ProTouch Academy">
-    <meta name="author" content="Prxcess Group">
-    
+    <meta name="description" content="Prxcess is the umbrella group behind Prxcess Apps (software, utilities &amp; digital games) and Prxcess Publishing (screen-free puzzle books on Amazon).">
+    <meta name="keywords" content="Prxcess, Prxcess Group, Prxcess Apps, Prxcess Publishing, Kindo, SnapMo, MusiCool, Investor Platform, Shunkwiler Studio, Turnstyle, BrewBalance, Sounds Like, ProTouch Academy, Puzzle Books">
+    <meta name="author" content="Eshelby Strategic Holdings, trading as Prxcess Group">
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://prxcess.com/">
-    <meta property="og:title" content="Prxcess | Apps, Puzzles &amp; Digital Superpowers">
-    <meta property="og:description" content="Prxcess is the umbrella group behind Prxcess Apps and Prxcess Puzzles — crafting high-velocity applications and clever interactive games.">
+    <meta property="og:title" content="Prxcess | Building Things Worth Using.">
+    <meta property="og:description" content="Prxcess is the umbrella group behind Prxcess Apps and Prxcess Publishing.">
     <meta property="og:image" content="https://prxcess.com/Prxcess_Header_Image_compressed.jpg">
-    
+
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://prxcess.com/">
-    <meta property="twitter:title" content="Prxcess | Apps, Puzzles &amp; Digital Superpowers">
-    <meta property="twitter:description" content="Prxcess is the umbrella group behind Prxcess Apps and Prxcess Puzzles — crafting high-velocity applications and clever interactive games.">
+    <meta property="twitter:title" content="Prxcess | Building Things Worth Using.">
+    <meta property="twitter:description" content="Prxcess is the umbrella group behind Prxcess Apps and Prxcess Publishing.">
     <meta property="twitter:image" content="https://prxcess.com/Prxcess_Header_Image_compressed.jpg">
 
-    <title>Prxcess | Apps, Puzzles &amp; Digital Superpowers</title>
+    <title>Prxcess | Building Things Worth Using.</title>
     <link rel="icon" type="image/png" href="favicon.png?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Geist:wght@400;500;700&family=Space+Mono:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script id="tailwind-config">
-    try{
+    try {
       tailwind.config = {
         darkMode: "class",
         theme: {
           extend: {
             colors: {
-                "primary": "#f056ff",
-                "secondary": "#00f0ff",
-                "tertiary": "#ff3366",
-                "surface": "#080808",
-                "surface-variant": "#141414",
-                "on-surface": "#ffffff",
-                "on-surface-variant": "#a3a3a3",
-                "primary-container": "#9d00ff",
-                "on-primary-container": "#ffffff",
-                "secondary-container": "#0088ff",
+              "primary": "#f056ff",
+              "secondary": "#00f0ff",
+              "surface": "#080808",
+              "surface-variant": "#141414",
+              "on-surface": "#ffffff",
+              "on-surface-variant": "#a3a3a3",
+              "primary-container": "#9d00ff"
             },
             fontFamily: {
-                "display-lg": ["Sora"],
-                "body-lg": ["Geist"],
-                "headline-lg": ["Sora"],
-                "headline-md": ["Sora"],
-                "body-md": ["Geist"],
-                "label-sm": ["Space Mono"]
+              "display-lg": ["Sora"],
+              "body-lg": ["Geist"],
+              "headline-lg": ["Sora"],
+              "headline-md": ["Sora"],
+              "body-md": ["Geist"],
+              "label-sm": ["Space Mono"]
             }
           }
         }
-      }
-    }catch(_e){}
+      };
+    } catch (_e) {}
     </script>
     <style>
-        /* Base Styles & Premium Utilities */
-        html, body { background-color: #080808; overflow-x: hidden; width: 100%; position: relative; scroll-behavior: smooth; }
+        html, body { background-color: #080808; overflow-x: hidden; width: 100%; scroll-behavior: smooth; }
         ::selection { background: rgba(240, 86, 255, 0.3); color: white; }
-        
-        /* Glass Card Effect */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-        }
-        .glass-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: radial-gradient(
-                600px circle at var(--mouse-x, 0) var(--mouse-y, 0), 
-                rgba(240, 86, 255, 0.1),
-                transparent 40%
-            );
-            z-index: 0;
-            pointer-events: none;
-            transition: opacity 0.5s;
-            opacity: 0;
-        }
-        .glass-card:hover::before { opacity: 1; }
 
-        /* Animations */
-        .float-animation { animation: float 6s ease-in-out infinite; }
-        .float-animation-delayed { animation: float 6s ease-in-out infinite; animation-delay: 3s; }
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
-        }
-
-        .text-gradient-primary {
-            background: linear-gradient(135deg, #f056ff, #00f0ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .text-gradient-secondary {
-            background: linear-gradient(135deg, #00f0ff, #0088ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .text-gradient-puzzle {
-            background: linear-gradient(135deg, #f59e0b, #ec4899);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Scroll Reveal System (snappy & GPU-friendly) */
-        .reveal { opacity: 0; transition: opacity 0.45s ease-out, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
-        .reveal-up { transform: translateY(24px); }
-        .reveal-left { transform: translateX(-24px); }
-        .reveal-right { transform: translateX(24px); }
-        .reveal.is-visible { opacity: 1; transform: translate(0, 0); }
-        
-        .delay-100 { transition-delay: 80ms; }
-        .delay-200 { transition-delay: 140ms; }
-        .delay-300 { transition-delay: 200ms; }
-
-        /* Lightweight static ambient background (replaces heavy moving blur blob) */
         .ambient-bg {
             position: fixed;
             inset: 0;
@@ -140,100 +68,167 @@
                 radial-gradient(45% 40% at 50% 90%, rgba(157, 0, 255, 0.09), transparent 70%);
         }
 
-        @keyframes shimmer {
-            100% { transform: translateX(100%); }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 28px rgba(0, 0, 0, 0.28);
         }
 
-        .custom-scrollbar::-webkit-scrollbar { height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); border-radius: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+        .text-gradient-primary {
+            background: linear-gradient(135deg, #f056ff, #00f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-gradient-secondary {
+            background: linear-gradient(135deg, #00f0ff, #0088ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-gradient-puzzle {
+            background: linear-gradient(135deg, #f59e0b, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .reveal { opacity: 0; transition: opacity 0.45s ease-out, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-up { transform: translateY(24px); }
+        .reveal-left { transform: translateX(-24px); }
+        .reveal-right { transform: translateX(24px); }
+        .reveal.is-visible { opacity: 1; transform: translate(0, 0); }
+        .delay-100 { transition-delay: 80ms; }
+        .delay-200 { transition-delay: 140ms; }
+        .delay-300 { transition-delay: 200ms; }
     </style>
 </head>
 <body class="font-body-md text-body-md text-on-surface antialiased bg-[#080808]">
 <div id="top" class="w-full overflow-x-hidden relative min-h-screen">
 
-<!-- Lightweight Static Ambient Background -->
 <div class="ambient-bg"></div>
+<div class="fixed inset-0 z-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px); background-size: 30px 30px;"></div>
 
-<!-- Background Grid Pattern -->
-<div class="fixed inset-0 z-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 30px 30px;"></div>
-
-<!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 bg-surface/30 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-md border-b border-white/5">
     <div class="flex justify-between items-center h-20 px-6 md:px-12 max-w-[1280px] mx-auto">
-        <a href="#top" class="flex items-center gap-2.5 group">
-            <span class="font-display-lg text-2xl font-extrabold tracking-tighter text-white">Prxcess<span class="text-primary">.</span></span>
-            <span class="hidden sm:inline-block font-label-sm text-[10px] uppercase tracking-widest text-on-surface-variant border border-white/15 bg-white/5 px-2 py-0.5 rounded-md">Group</span>
-        </a>
-        
-        <!-- Desktop Navigation -->
+        <a href="#top" class="font-display-lg text-2xl font-extrabold tracking-tighter text-white">Prxcess<span class="text-primary">.</span></a>
+
+        <!-- Desktop Navigation (Apps & Publishing only) -->
         <div class="hidden md:flex items-center gap-8">
-            <a href="#divisions" class="text-on-surface-variant hover:text-white transition-colors font-body-md">Divisions</a>
-            <a href="#apps" class="text-primary font-bold font-body-md hover:text-white transition-colors">Apps</a>
-            <a href="puzzles/" class="text-[#f59e0b] font-bold font-body-md hover:text-white transition-colors">Puzzles</a>
-            <a href="#capabilities" class="text-on-surface-variant hover:text-white transition-colors font-body-md">Capabilities</a>
+            <a href="apps/" class="text-primary font-bold font-body-md hover:text-white transition-colors">Apps</a>
+            <a href="publishing/" class="text-[#f59e0b] font-bold font-body-md hover:text-white transition-colors">Publishing</a>
         </div>
-        
-        <a href="#contact" class="bg-gradient-to-r from-primary to-primary-container text-white px-6 py-2.5 rounded-full font-bold active:scale-95 hover:scale-105 hover:shadow-[0_0_20px_rgba(240,86,255,0.4)] transition-all duration-300">
-            Contact
-        </a>
+
+        <div class="flex items-center gap-3">
+            <a href="#contact" class="hidden md:inline-block bg-gradient-to-r from-primary to-primary-container text-white px-6 py-2.5 rounded-full font-bold active:scale-95 hover:opacity-90 transition-all">
+                Contact
+            </a>
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden w-11 h-11 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                <span id="mobile-menu-icon" class="material-symbols-outlined text-2xl">menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-surface/95 backdrop-blur-lg">
+        <div class="flex flex-col px-6 py-4 space-y-1">
+            <a href="apps/" class="mobile-nav-link py-3 px-3 rounded-xl text-primary font-bold hover:bg-white/5 transition-colors font-body-md">Apps</a>
+            <a href="publishing/" class="mobile-nav-link py-3 px-3 rounded-xl text-[#fbbf24] font-bold hover:bg-white/5 transition-colors font-body-md">Publishing</a>
+            <a href="#contact" class="mobile-nav-link mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-container text-white font-bold text-center">Contact</a>
+        </div>
     </div>
 </nav>
 
 <!-- Hero Section -->
 <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden z-10">
     <div class="relative z-10 max-w-[1280px] mx-auto px-6 text-center flex flex-col items-center">
-        <span class="reveal reveal-up inline-block font-label-sm text-xs text-secondary bg-secondary/10 px-5 py-2 rounded-full border border-secondary/30 mb-8 uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(0,240,255,0.15)]">
-            The Prxcess Group
-        </span>
+        <div class="reveal reveal-up font-display-lg text-3xl md:text-4xl font-extrabold tracking-tighter text-white mb-6">
+            Prxcess<span class="text-primary">.</span>
+        </div>
         <h1 class="reveal reveal-up delay-100 font-display-lg text-5xl md:text-7xl lg:text-8xl mb-6 leading-tight text-white font-extrabold tracking-tight">
-            Engineering <br> <span class="text-gradient-primary">Digital Superpowers</span>
+            Building Things <br> <span class="text-gradient-primary">Worth Using.</span>
         </h1>
         <p class="reveal reveal-up delay-200 font-body-lg text-lg md:text-xl text-on-surface-variant max-w-2xl mx-auto mb-10 leading-relaxed">
-            Prxcess is the umbrella group powering focused digital and physical divisions — from high-utility apps and interactive games to puzzle books and card games.
+            Prxcess is the umbrella group powering focused digital and physical divisions — from high-utility apps and interactive games to screen-free puzzle books.
         </p>
         <div class="reveal reveal-up delay-300 flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-xl mx-auto">
-            <a href="#apps" class="w-full sm:w-auto px-8 py-4 bg-white text-black rounded-xl font-bold text-lg hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:scale-105 transition-all active:scale-95 flex items-center justify-center gap-2">
+            <a href="apps/" class="w-full sm:w-auto px-8 py-4 bg-white text-black rounded-xl font-bold text-lg hover:scale-105 transition-transform active:scale-95 flex items-center justify-center gap-2">
                 Prxcess Apps <span class="material-symbols-outlined">arrow_forward</span>
             </a>
-            <a href="puzzles/" class="w-full sm:w-auto px-8 py-4 bg-[#f59e0b]/15 text-[#fbbf24] border border-[#f59e0b]/40 rounded-xl font-bold text-lg hover:bg-[#f59e0b]/25 hover:border-[#f59e0b]/70 hover:scale-105 transition-all active:scale-95 flex items-center justify-center gap-2 backdrop-blur-md">
-                Prxcess Puzzles <span class="material-symbols-outlined">extension</span>
+            <a href="publishing/" class="w-full sm:w-auto px-8 py-4 bg-[#b45309] text-white rounded-xl font-bold text-lg hover:bg-[#92400e] hover:scale-105 transition-all active:scale-95 flex items-center justify-center gap-2">
+                Prxcess Publishing <span class="material-symbols-outlined">menu_book</span>
             </a>
         </div>
     </div>
-    
-    <!-- Decorative Elements -->
+
     <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
         <span class="material-symbols-outlined text-white text-3xl">keyboard_double_arrow_down</span>
     </div>
 </section>
 
+                    <!-- Decorative Elements -->
+                    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+                        <span class="material-symbols-outlined text-white text-3xl">keyboard_double_arrow_down</span>
+                    </div>
+                </section>
+
 <!-- Divisions Section -->
-<section id="divisions" class="pt-24 pb-8 md:pt-32 md:pb-12 relative z-10">
+<section id="divisions" class="pt-20 pb-8 md:pt-28 md:pb-12 relative z-10">
     <div class="max-w-[1280px] mx-auto px-6 md:px-12">
         <div class="text-center mb-14 reveal reveal-up">
-            <span class="inline-block font-label-sm text-xs text-secondary bg-secondary/10 px-4 py-1.5 rounded-full border border-secondary/25 mb-5 uppercase tracking-widest">Group Architecture</span>
+            <span class="inline-block font-label-sm text-xs bg-[#0284c7] text-white px-4 py-1.5 rounded-full mb-5 uppercase tracking-widest">Group Architecture</span>
             <h2 class="font-display-lg text-4xl md:text-5xl text-white font-bold tracking-tight">One Group. <span class="text-gradient-primary">Two Divisions.</span></h2>
             <p class="text-on-surface-variant font-body-lg text-lg max-w-2xl mx-auto mt-4">Prxcess operates as the parent alias for distinct product arms — designed to expand cleanly as new ventures launch.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <!-- Division 1: Prxcess Apps -->
-            <a href="#apps" class="glass-card rounded-[32px] p-8 md:p-12 border-white/10 hover:border-primary/50 transition-all duration-500 group reveal reveal-left flex flex-col justify-between">
+            <a href="apps/" class="glass-card rounded-[32px] p-8 md:p-12 border-white/10 hover:border-primary/50 transition-all duration-300 group reveal reveal-left flex flex-col justify-between">
                 <div class="relative z-10">
                     <div class="flex items-center justify-between mb-8">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-secondary p-[1px] shadow-[0_0_25px_rgba(240,86,255,0.25)]">
-                            <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
-                                <span class="material-symbols-outlined text-primary text-3xl">apps</span>
-                            </div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#a21caf] flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-3xl">apps</span>
                         </div>
-                        <span class="font-label-sm text-[11px] uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/30">9 Active Apps</span>
+                        <span class="font-label-sm text-[11px] uppercase tracking-widest bg-[#a21caf] text-white px-3 py-1 rounded-full">9 Active Apps</span>
                     </div>
                     <h3 class="font-display-lg text-3xl text-white font-bold mb-3">Prxcess <span class="text-gradient-primary">Apps</span></h3>
-                    <p class="text-on-surface-variant font-body-md text-base leading-relaxed mb-8">
-                        High-utility mobile and web software plus interactive digital games — from family companions, kids studios, and puzzle web apps to property fintech and AI estimating platforms.
+                    <p class="text-on-surface-variant font-body-md text-base leading-relaxed mb-6">
+                        High-utility mobile and web software plus interactive digital games — from family companions and kids studios to property fintech and AI estimating platforms.
                     </p>
+                    <div class="relative rounded-2xl overflow-hidden border border-white/10 mb-6 h-36 bg-gradient-to-br from-[#07070b] via-[#120b1f] to-[#061820] flex items-center justify-between px-5 group-hover:scale-[1.03] transition-transform duration-300">
+                        <div class="relative z-10 flex-shrink-0 pr-3">
+                            <div class="font-display-lg text-xl font-extrabold text-white leading-[1.08] tracking-tight">Prxcess<br>Apps</div>
+                            <p class="text-[10px] text-white/70 mt-1.5 leading-snug max-w-[105px]">Value first.<br>Built to be used.</p>
+                        </div>
+                        <div class="relative flex items-center justify-end flex-1 h-full">
+                            <!-- Left angled card: SnapMo -->
+                            <div class="w-24 sm:w-28 h-[88px] rounded-lg overflow-hidden border border-white/20 shadow-[0_10px_25px_rgba(0,0,0,0.6)] -mr-10 -rotate-6 -translate-y-1 bg-black flex-shrink-0">
+                                <img src="assets/snapmo/1_snapmo_studio.png" alt="SnapMo" class="w-full h-full object-cover" />
+                            </div>
+                            <!-- Front center elevated card: S.C. Hornby Investor Platform -->
+                            <div class="relative z-20 w-28 sm:w-32 h-[102px] rounded-lg overflow-hidden border border-[#968147]/70 shadow-[0_14px_32px_rgba(0,0,0,0.8)] bg-gradient-to-br from-[#0e261b] via-[#1b4332] to-[#0a1a13] flex flex-col justify-between p-2.5 flex-shrink-0">
+                                <div class="flex items-center justify-between">
+                                    <img src="assets/investor/sc-hornby-wordmark.png" alt="S.C. Hornby" class="h-2.5 brightness-0 invert opacity-95" />
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-[11px] font-extrabold text-[#e4cfa0] leading-none">£7.8M</div>
+                                    <div class="text-[8px] text-white/60 leading-none">Retained Assets</div>
+                                    <div class="grid grid-cols-2 gap-1 pt-1">
+                                        <div class="h-1.5 rounded-full bg-emerald-400"></div>
+                                        <div class="h-1.5 rounded-full bg-[#e4cfa0]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Right angled card: Kindo -->
+                            <div class="w-24 sm:w-28 h-[88px] rounded-lg overflow-hidden border border-white/20 shadow-[0_10px_25px_rgba(0,0,0,0.6)] -ml-10 rotate-6 translate-y-1 bg-black flex-shrink-0">
+                                <img src="assets/kindo/screens/01-today.webp" alt="Kindo" class="w-full h-full object-cover object-top" />
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="relative z-10 flex items-center justify-between pt-6 border-t border-white/10">
                     <span class="text-sm font-bold text-white group-hover:text-primary transition-colors">Explore Apps</span>
@@ -241,66 +236,61 @@
                 </div>
             </a>
 
-            <!-- Division 2: Prxcess Puzzles -->
-            <a href="puzzles/" class="glass-card rounded-[32px] p-8 md:p-12 border-white/10 hover:border-[#f59e0b]/50 transition-all duration-300 group reveal reveal-right flex flex-col justify-between">
+            <!-- Division 2: Prxcess Publishing -->
+            <a href="publishing/" class="glass-card rounded-[32px] p-8 md:p-12 border-white/10 hover:border-[#b45309]/70 transition-all duration-300 group reveal reveal-right flex flex-col justify-between">
                 <div class="relative z-10">
                     <div class="flex items-center justify-between mb-8">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#f59e0b] to-[#ec4899] p-[1px] shadow-[0_0_25px_rgba(245,158,11,0.25)]">
-                            <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
-                                <span class="material-symbols-outlined text-[#fbbf24] text-3xl">extension</span>
-                            </div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#b45309] flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-3xl">menu_book</span>
                         </div>
-                        <span class="font-label-sm text-[11px] uppercase tracking-widest text-[#fbbf24] bg-[#f59e0b]/10 px-3 py-1 rounded-full border border-[#f59e0b]/30">Amazon · Physical</span>
+                        <span class="font-label-sm text-[11px] uppercase tracking-widest bg-[#b45309] text-white px-3 py-1 rounded-full">8 Books · Amazon</span>
                     </div>
-                    <h3 class="font-display-lg text-3xl text-white font-bold mb-3">Prxcess <span class="text-gradient-puzzle">Puzzles</span></h3>
+                    <h3 class="font-display-lg text-3xl text-white font-bold mb-3">Prxcess <span class="text-gradient-puzzle">Publishing</span></h3>
                     <p class="text-on-surface-variant font-body-md text-base leading-relaxed mb-6">
-                        Physical puzzle books and tabletop card games — featuring <em>Best of British</em> and the <em>Beside the Seaside</em> word search series, launching soon on Amazon.
+                        Screen-free print books built to keep thinking skills sharp — starting with puzzle books for adults and kids. All purchased via Amazon, with <em>Best of British</em> (Adults &amp; Kids) publishing now.
                     </p>
-                    <div class="rounded-2xl overflow-hidden border border-white/10 mb-6">
-                        <img src="assets/puzzles/banner.webp" alt="Prxcess Puzzles book lineup" class="w-full h-36 object-cover object-center group-hover:scale-[1.03] transition-transform duration-300" />
+                    <div class="rounded-2xl overflow-hidden border border-white/10 mb-6 h-36 bg-[#07070b]">
+                        <img src="assets/puzzles/puzzles-banner.webp" alt="Prxcess Publishing book lineup" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300" />
                     </div>
                 </div>
                 <div class="relative z-10 flex items-center justify-between pt-6 border-t border-white/10">
-                    <span class="text-sm font-bold text-white group-hover:text-[#fbbf24] transition-colors">Explore Puzzles</span>
-                    <span class="material-symbols-outlined text-[#fbbf24] group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
+                    <span class="text-sm font-bold text-white group-hover:text-[#f59e0b] transition-colors">Explore Publishing</span>
+                    <span class="material-symbols-outlined text-[#f59e0b] group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
                 </div>
             </a>
         </div>
     </div>
 </section>
 
-<!-- Philosophy Section -->
-<section id="philosophy" class="pt-24 pb-12 md:pt-32 md:pb-16 relative z-10">
+<!-- Our Mantra Section -->
+<section id="mantra" class="pt-16 pb-8 md:pt-24 md:pb-12 relative z-10">
     <div class="max-w-[1280px] mx-auto px-6 md:px-12">
-        <div class="glass-card rounded-[40px] p-8 md:p-16 relative overflow-hidden group border-white/10 hover:border-primary/30 transition-colors duration-500 reveal reveal-up shadow-[0_0_50px_rgba(0,0,0,0.3)]">
-            <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary/10 blur-[80px] rounded-full group-hover:scale-150 transition-transform duration-1000 z-0"></div>
-            <div class="absolute top-10 left-10 w-64 h-64 bg-secondary/10 blur-[80px] rounded-full opacity-50 z-0"></div>
-            
-            <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+        <div class="glass-card rounded-[40px] p-8 md:p-16 border-white/10 reveal reveal-up">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
                 <div class="md:col-span-5">
-                    <span class="inline-block font-label-sm text-xs text-primary bg-primary/10 px-4 py-2 rounded-full border border-primary/20 mb-6 uppercase tracking-widest">Our Mantra</span>
-                    <h2 class="font-display-lg text-4xl md:text-5xl text-white mb-6 font-bold tracking-tight">Utility <span class="text-white/50">First.</span></h2>
+                    <span class="inline-block font-label-sm text-xs bg-[#a21caf] text-white px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest">Our Mantra</span>
+                    <h2 class="font-display-lg text-4xl md:text-5xl text-white mb-6 font-bold tracking-tight">Value <span class="text-white/50">First.</span></h2>
                     <p class="text-on-surface-variant font-body-lg text-lg leading-relaxed">
-                        We are obsessed with building apps that are fundamentally <strong class="text-white">USEFUL</strong> above all else. Our goal is to solve real problems beautifully.
+                        Whether it's an app, a platform, or a printed book, everything we make has to earn its place — <strong class="text-white">useful by design</strong>, enjoyable to use, and worth every penny.
                     </p>
                 </div>
                 <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div class="bg-black/40 p-8 rounded-3xl border border-white/5 backdrop-blur-sm hover:bg-white/5 transition-colors">
-                        <div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center mb-6 text-secondary">
-                            <span class="material-symbols-outlined text-2xl">all_inclusive</span>
+                    <div class="bg-black/40 p-8 rounded-3xl border border-white/5">
+                        <div class="w-12 h-12 bg-[#0284c7] rounded-xl flex items-center justify-center mb-6 text-white">
+                            <span class="material-symbols-outlined text-2xl">handyman</span>
                         </div>
-                        <h3 class="font-headline-md text-xl text-white mb-3 font-bold">Uncompromising Free Tiers</h3>
+                        <h3 class="font-headline-md text-xl text-white mb-3 font-bold">Built for Real Life</h3>
                         <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">
-                            A good quality free version is our baseline. We believe core utility should be completely accessible without friction.
+                            Practical, thoughtful products that solve a genuine problem, spark curiosity, or make everyday time better spent.
                         </p>
                     </div>
-                    <div class="bg-black/40 p-8 rounded-3xl border border-white/5 backdrop-blur-sm hover:bg-white/5 transition-colors">
-                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary">
-                            <span class="material-symbols-outlined text-2xl">loyalty</span>
+                    <div class="bg-black/40 p-8 rounded-3xl border border-white/5">
+                        <div class="w-12 h-12 bg-[#a21caf] rounded-xl flex items-center justify-center mb-6 text-white">
+                            <span class="material-symbols-outlined text-2xl">verified</span>
                         </div>
-                        <h3 class="font-headline-md text-xl text-white mb-3 font-bold">Worthy Subscriptions</h3>
+                        <h3 class="font-headline-md text-xl text-white mb-3 font-bold">Fair &amp; Honest Value</h3>
                         <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">
-                            When you upgrade, it means something. We pair premium tiers with amazing incentives and reliable support to ensure immense value.
+                            No filler, no dark patterns. Whether something is free, subscribed, or bought outright, it should always deliver more than it asks.
                         </p>
                     </div>
                 </div>
@@ -309,858 +299,161 @@
     </div>
 </section>
 
-<!-- Prxcess Apps Section -->
-<section id="apps" class="py-24 md:py-32 relative z-10">
+<!-- Highlights Across the Group -->
+<section id="highlights" class="py-20 md:py-28 relative z-10">
     <div class="max-w-[1280px] mx-auto px-6 md:px-12">
-        <div class="mb-24 text-center reveal reveal-up">
-            <span class="inline-block font-label-sm text-xs text-primary bg-primary/10 px-4 py-1.5 rounded-full border border-primary/25 mb-5 uppercase tracking-widest">Division 01</span>
-            <h2 class="font-display-lg text-4xl md:text-5xl text-white mb-4 font-bold">Prxcess <span class="text-gradient-primary">Apps</span></h2>
-            <p class="text-on-surface-variant font-body-lg text-lg max-w-2xl mx-auto mb-10">Utility-first mobile and web applications engineered for families, creators, and high-growth businesses.</p>
-            
-            <!-- App Navigation Pills (descending completion order) -->
-            <div class="flex flex-wrap justify-center gap-3 md:gap-4 max-w-5xl mx-auto">
-                <a href="#app-kindo" class="px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-white hover:bg-primary/20 hover:border-primary/50 transition-all font-body-md text-sm">Kindo</a>
-                <a href="#app-snapmo" class="px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-white hover:bg-[#f43f5e]/20 hover:border-[#f43f5e]/50 transition-all font-body-md text-sm">SnapMo</a>
-                <a href="#app-musicool" class="px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-white hover:bg-[#00f0ff]/20 hover:border-[#00f0ff]/50 transition-all font-body-md text-sm">MusiCool</a>
-                <a href="#app-investor" class="px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-white hover:bg-[#968147]/20 hover:border-[#968147]/50 transition-all font-body-md text-sm">Investor Platform</a>
-                <a href="#app-shunkwiler" class="px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-white hover:bg-[#bfa37c]/20 hover:border-[#bfa37c]/50 transition-all font-body-md text-sm">Shunkwiler Studio</a>
-                <a href="#app-turnstyle" class="px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-white hover:bg-[#f59e0b]/20 hover:border-[#f59e0b]/50 transition-all font-body-md text-sm">Turnstyle</a>
-                <a href="#app-brewbalance" class="px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-white hover:bg-[#ffb000]/20 hover:border-[#ffb000]/50 transition-all font-body-md text-sm">BrewBalance</a>
-                <a href="#app-soundslike" class="px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-white hover:bg-[#a855f7]/20 hover:border-[#a855f7]/50 transition-all font-body-md text-sm">Sounds Like</a>
-                <a href="#app-protouch" class="px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-white hover:bg-[#00ff88]/20 hover:border-[#00ff88]/50 transition-all font-body-md text-sm">ProTouch Academy</a>
-            </div>
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal reveal-up">
+            <span class="inline-block font-label-sm text-xs bg-[#0284c7] text-white px-4 py-1.5 rounded-full mb-5 uppercase tracking-widest">Group Highlights</span>
+            <h2 class="font-display-lg text-4xl md:text-5xl text-white font-bold tracking-tight">A Mix of <span class="text-gradient-primary">Everything.</span></h2>
+            <p class="text-on-surface-variant font-body-lg text-lg mt-4">A snapshot of flagship software and screen-free print books across both divisions.</p>
         </div>
 
-        <!-- App 1: Kindo -->
-        <div id="app-kindo" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-32 pt-24 -mt-24">
-            <div class="lg:col-span-5 space-y-8 reveal reveal-left">
-                <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-secondary p-[1px] shadow-[0_0_30px_rgba(240,86,255,0.3)] overflow-hidden">
-                        <img src="https://kindo-app-9579d.web.app/kindo-icon.png" alt="Kindo Logo" class="w-full h-full object-cover rounded-2xl" />
-                    </div>
-                    <div>
-                        <span class="inline-block font-label-sm text-[11px] text-primary bg-primary/10 px-3 py-0.5 rounded-full border border-primary/30 uppercase tracking-widest mb-1">Family &amp; Utilities</span>
-                        <h2 class="font-headline-lg text-4xl text-white font-bold">Kindo</h2>
-                    </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Kindo (App) -->
+            <a href="apps/#app-kindo" class="glass-card rounded-3xl overflow-hidden border-white/10 hover:border-primary/40 transition-all duration-200 hover:-translate-y-1 flex flex-col reveal reveal-up">
+                <div class="aspect-video bg-[#121212] overflow-hidden">
+                    <img src="assets/kindo/screens/01-today.webp" alt="Kindo family companion app" class="w-full h-full object-cover object-top" />
                 </div>
-                <div>
-                    <h3 class="text-xl text-primary font-bold mb-3">The Ultimate Family Companion</h3>
-                    <p class="font-body-lg text-lg text-on-surface-variant leading-relaxed">Currently in internal testing, Kindo combines chores, rewards, calendar integrations, shopping lists, and timers to improve family harmony through beautifully synchronized tools.</p>
+                <div class="p-6 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-label-sm text-[10px] uppercase tracking-wider bg-[#a21caf] text-white px-2.5 py-0.5 rounded-full">Prxcess Apps</span>
+                        <span class="font-label-sm text-[11px] text-white/75 font-bold">90%</span>
+                    </div>
+                    <h3 class="font-headline-md text-xl text-white font-bold mb-1">Kindo</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">The ultimate family companion — chores, rewards, calendar, recipes, and timers synced across devices.</p>
                 </div>
-                
-                <div class="glass-card p-4 rounded-xl inline-block border-secondary/30 hover:border-secondary/60 hover:shadow-[0_0_20px_rgba(0,240,255,0.2)] transition-all group w-full max-w-sm">
-                    <div class="flex items-center gap-4 mb-3">
-                        <span class="material-symbols-outlined text-secondary text-3xl group-hover:scale-110 transition-transform">android</span>
-                        <div>
-                            <p class="font-label-sm text-xs text-secondary uppercase tracking-wider mb-1">Testing</p>
-                            <p class="font-body-md text-sm font-bold text-white">Coming Soon to Play Store</p>
-                        </div>
-                    </div>
-                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-primary to-secondary w-[90%] relative">
-                            <div class="absolute top-0 bottom-0 left-0 w-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
-                        </div>
-                    </div>
-                    <p class="text-right text-xs text-secondary mt-1 font-bold">90%</p>
-                </div>
-                
-                <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">
-                    <div class="space-y-1">
-                        <h4 class="text-primary font-bold text-xl">Real-Time</h4>
-                        <p class="text-on-surface-variant text-sm">Updates on every device</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-secondary font-bold text-xl">Private</h4>
-                        <p class="text-on-surface-variant text-sm">Only people a parent approves</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-end group reveal reveal-right">
-                <div class="relative w-full max-w-3xl">
-                    <div class="absolute inset-0 bg-primary/20 blur-[100px] rounded-full scale-110 group-hover:bg-primary/40 transition-colors duration-700"></div>
-                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden float-animation border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] group-hover:scale-[1.02] transition-transform duration-500">
-                        <img id="kindo-main-img" src="assets/kindo/screens/01-today.webp" alt="Kindo: The family's day at a glance" class="w-full h-full object-cover object-top transition-all duration-500" />
-                        
-                        <!-- Navigation Arrows -->
-                        <button onclick="prevKindoImg()" aria-label="Previous screenshot" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:border-primary z-30">
-                            <span class="material-symbols-outlined">chevron_left</span>
-                        </button>
-                        <button onclick="nextKindoImg()" aria-label="Next screenshot" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary hover:border-primary z-30">
-                            <span class="material-symbols-outlined">chevron_right</span>
-                        </button>
-                    </div>
-                </div>
+            </a>
 
-                <p id="kindo-caption" class="relative text-white font-bold text-sm text-center mt-6 w-full max-w-3xl">The family's day at a glance</p>
-
-                <!-- Thumbnails -->
-                <div class="flex gap-3 overflow-x-auto mt-4 pb-4 custom-scrollbar w-full max-w-3xl justify-start">
-                    <img onclick="setKindoImg(0)" src="assets/kindo/screens/01-today.webp" alt="The family's day at a glance" title="The family's day at a glance" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-primary kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(1)" src="assets/kindo/screens/02-child-page.webp" alt="A page each child can make their own" title="A page each child can make their own" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(2)" src="assets/kindo/screens/03-approvals.webp" alt="Parents approve chores in one tap" title="Parents approve chores in one tap" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(3)" src="assets/kindo/screens/04-chores.webp" alt="Chores and stars for each child" title="Chores and stars for each child" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(4)" src="assets/kindo/screens/05-rewards.webp" alt="Rewards to spend stars on" title="Rewards to spend stars on" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(5)" src="assets/kindo/screens/06-calendar.webp" alt="A shared family calendar" title="A shared family calendar" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(6)" src="assets/kindo/screens/07-timers.webp" alt="Routines for mornings and bedtimes" title="Routines for mornings and bedtimes" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(7)" src="assets/kindo/screens/08-shopping.webp" alt="A shared shopping list" title="A shared shopping list" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(8)" src="assets/kindo/screens/09-recipes.webp" alt="Recipe finder" title="Recipe finder" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(9)" src="assets/kindo/screens/10-activities.webp" alt="100 activities to do together" title="100 activities to do together" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(10)" src="assets/kindo/screens/11-games.webp" alt="Games to play together" title="Games to play together" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setKindoImg(11)" src="assets/kindo/screens/12-evening.webp" alt="Dims itself in the evening" title="Dims itself in the evening" loading="lazy" class="h-16 md:h-20 aspect-video rounded-lg object-cover object-top cursor-pointer border-2 border-transparent hover:border-white/50 kindo-thumb transition-all hover:scale-105 flex-shrink-0" />
+            <!-- SnapMo (App) -->
+            <a href="apps/#app-snapmo" class="glass-card rounded-3xl overflow-hidden border-white/10 hover:border-[#e11d48]/50 transition-all duration-200 hover:-translate-y-1 flex flex-col reveal reveal-up">
+                <div class="aspect-video bg-[#121212] overflow-hidden">
+                    <img src="assets/snapmo/1_snapmo_studio.png" alt="SnapMo stop-motion animation studio" class="w-full h-full object-cover" />
                 </div>
-            </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-label-sm text-[10px] uppercase tracking-wider bg-[#e11d48] text-white px-2.5 py-0.5 rounded-full">Prxcess Apps</span>
+                        <span class="font-label-sm text-[11px] text-white/75 font-bold">85%</span>
+                    </div>
+                    <h3 class="font-headline-md text-xl text-white font-bold mb-1">SnapMo</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">A playful, 100% on-device stop-motion animation studio for kids with 1080p export and SFX.</p>
+                </div>
+            </a>
+
+            <!-- Best of British (Publishing) -->
+            <a href="publishing/#adults" class="glass-card rounded-3xl overflow-hidden border-white/10 hover:border-[#b45309]/60 transition-all duration-200 hover:-translate-y-1 flex flex-col reveal reveal-up">
+                <div class="aspect-video bg-[#edf1f5] overflow-hidden flex items-center justify-center p-3">
+                    <img src="assets/puzzles/best-of-british-book.webp" alt="Best of British puzzle book" class="h-full w-auto object-contain" />
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-label-sm text-[10px] uppercase tracking-wider bg-[#b45309] text-white px-2.5 py-0.5 rounded-full">Prxcess Publishing</span>
+                        <span class="font-label-sm text-[10px] bg-[#059669] text-white px-2 py-0.5 rounded-full font-bold">Publishing Now</span>
+                    </div>
+                    <h3 class="font-headline-md text-xl text-white font-bold mb-1">Best of British</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">Large-print mixed puzzle book for adults &amp; kids edition — purchased via Amazon.</p>
+                </div>
+            </a>
+
+            <!-- Investor Platform (App) -->
+            <a href="apps/#app-investor" class="glass-card rounded-3xl overflow-hidden border-white/10 hover:border-[#968147]/60 transition-all duration-200 hover:-translate-y-1 flex flex-col reveal reveal-up">
+                <div class="aspect-video bg-gradient-to-br from-[#0e1f17] via-[#132a1f] to-[#0a140f] p-6 flex flex-col items-center justify-center text-center">
+                    <img src="assets/investor/sc-hornby-wordmark.png" alt="S.C. Hornby" class="h-7 brightness-0 invert mb-3" />
+                    <span class="font-label-sm text-xs text-[#e4cfa0]">£7.8M Assets · £1.7M Holdings · 8–12% Notes</span>
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-label-sm text-[10px] uppercase tracking-wider bg-[#856d35] text-white px-2.5 py-0.5 rounded-full">Prxcess Apps</span>
+                        <span class="font-label-sm text-[11px] text-white/75 font-bold">80%</span>
+                    </div>
+                    <h3 class="font-headline-md text-xl text-white font-bold mb-1">Investor Platform</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">White-label dual portal for property loan note holders and directors with vector PDF certificates.</p>
+                </div>
+            </a>
+
+            <!-- Shunkwiler Studio (App) -->
+            <a href="apps/#app-shunkwiler" class="glass-card rounded-3xl overflow-hidden border-white/10 hover:border-[#4D56E0]/60 transition-all duration-200 hover:-translate-y-1 flex flex-col reveal reveal-up">
+                <div class="aspect-video bg-gradient-to-br from-[#0C0E30] via-[#121445] to-[#0a0c24] p-6 flex flex-col items-center justify-center text-center">
+                    <img src="assets/shunkwiler/logo-horizontal-white.png" alt="Shunkwiler Renovations" class="h-9 object-contain mb-3" />
+                    <span class="font-label-sm text-xs text-[#c7d2fe]">AI Estimating · 5-Component Costing</span>
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-label-sm text-[10px] uppercase tracking-wider bg-[#4f46e5] text-white px-2.5 py-0.5 rounded-full">Prxcess Apps</span>
+                        <span class="font-label-sm text-[11px] text-white/75 font-bold">75%</span>
+                    </div>
+                    <h3 class="font-headline-md text-xl text-white font-bold mb-1">Shunkwiler Studio</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">Walkthrough transcripts &amp; photos converted into structured renovation proposals and CCS spreadsheets.</p>
+                </div>
+            </a>
+
+            <!-- Beside the Seaside (Publishing) -->
+            <a href="publishing/#adults" class="glass-card rounded-3xl overflow-hidden border-white/10 hover:border-[#0284c7]/60 transition-all duration-200 hover:-translate-y-1 flex flex-col reveal reveal-up">
+                <div class="aspect-video bg-[#e6f0f7] overflow-hidden">
+                    <img src="assets/puzzles/seaside-trio.webp" alt="Beside the Seaside puzzle book series" class="w-full h-full object-cover" />
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-label-sm text-[10px] uppercase tracking-wider bg-[#0284c7] text-white px-2.5 py-0.5 rounded-full">Prxcess Publishing</span>
+                        <span class="font-label-sm text-[10px] text-white/65 font-bold">Via Amazon</span>
+                    </div>
+                    <h3 class="font-headline-md text-xl text-white font-bold mb-1">Beside the Seaside</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">Coastal puzzle books alongside our Football &amp; Video Games series for adults and kids.</p>
+                </div>
+            </a>
         </div>
 
-        <!-- App 2: SnapMo -->
-        <div id="app-snapmo" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-32 pt-24 -mt-24">
-            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-start order-2 lg:order-1 group reveal reveal-left">
-                <div class="relative w-full max-w-3xl">
-                    <div class="absolute inset-0 bg-[#f43f5e]/20 blur-[100px] rounded-full scale-110 group-hover:bg-[#f43f5e]/40 transition-colors duration-700"></div>
-                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden float-animation border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] group-hover:scale-[1.02] transition-transform duration-500">
-                        <img id="snapmo-main-img" src="assets/snapmo/1_snapmo_studio.png" alt="SnapMo Studio" class="w-full h-full object-cover object-center transition-all duration-500" />
-                        
-                        <!-- Slide Caption Overlay -->
-                        <div class="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/10 flex items-center justify-between text-xs pointer-events-none transition-all duration-300">
-                            <div>
-                                <span class="text-white/60 font-label-sm uppercase tracking-wider text-[10px]">Showcase Spotlight</span>
-                                <p id="snapmo-caption-title" class="text-white font-bold text-sm">Animation Studio &amp; Filmstrip</p>
-                            </div>
-                            <span id="snapmo-counter" class="text-[#f43f5e] font-label-sm font-bold bg-[#f43f5e]/15 px-2.5 py-1 rounded-md border border-[#f43f5e]/30">1 / 5</span>
-                        </div>
-
-                        <!-- Navigation Arrows -->
-                        <button onclick="prevSnapmoImg()" aria-label="Previous screenshot" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#f43f5e] hover:border-[#f43f5e] z-30">
-                            <span class="material-symbols-outlined">chevron_left</span>
-                        </button>
-                        <button onclick="nextSnapmoImg()" aria-label="Next screenshot" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#f43f5e] hover:border-[#f43f5e] z-30">
-                            <span class="material-symbols-outlined">chevron_right</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Thumbnails -->
-                <div class="flex gap-3 overflow-x-auto mt-6 pb-4 custom-scrollbar w-full max-w-3xl justify-start">
-                    <img onclick="setSnapmoImg(0)" src="assets/snapmo/1_snapmo_studio.png" title="Animation Studio & Filmstrip" class="h-16 md:h-20 aspect-video rounded-lg object-cover cursor-pointer border-2 border-[#f43f5e] snapmo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setSnapmoImg(1)" src="assets/snapmo/2_snapmo_intro_card.png" title="Hollywood Title & Intro Scene" class="h-16 md:h-20 aspect-video rounded-lg object-cover cursor-pointer border-2 border-transparent hover:border-white/50 snapmo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setSnapmoImg(2)" src="assets/snapmo/3_snapmo_screening_room.png" title="Screening Room Playback" class="h-16 md:h-20 aspect-video rounded-lg object-cover cursor-pointer border-2 border-transparent hover:border-white/50 snapmo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setSnapmoImg(3)" src="assets/snapmo/4_snapmo_music_sfx.png" title="Soundtrack & SFX Studio" class="h-16 md:h-20 aspect-video rounded-lg object-cover cursor-pointer border-2 border-transparent hover:border-white/50 snapmo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setSnapmoImg(4)" src="assets/snapmo/5_snapmo_export_celebration.png" title="1080p Export & Celebration" class="h-16 md:h-20 aspect-video rounded-lg object-cover cursor-pointer border-2 border-transparent hover:border-white/50 snapmo-thumb transition-all hover:scale-105 flex-shrink-0" />
-                </div>
-            </div>
-
-            <div class="lg:col-span-5 space-y-8 order-1 lg:order-2 reveal reveal-right">
-                <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#f43f5e] via-[#8b5cf6] to-[#06b6d4] p-[1px] shadow-[0_0_30px_rgba(244,63,94,0.35)]">
-                        <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[#f43f5e] text-3xl" style="font-variation-settings: 'FILL' 1;">movie</span>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="inline-block font-label-sm text-[11px] text-[#f43f5e] bg-[#f43f5e]/10 px-3 py-0.5 rounded-full border border-[#f43f5e]/30 uppercase tracking-widest mb-1">Kids Educational</span>
-                        <h2 class="font-headline-lg text-4xl text-white font-bold">SnapMo</h2>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-xl text-[#f43f5e] font-bold mb-3">A simple, playful yet powerful stop-motion animation studio for kids</h3>
-                    <p class="font-body-lg text-lg text-on-surface-variant leading-relaxed">SnapMo makes it easy and fun for children to turn clay, toys, LEGO, and drawings into stop-motion animation movies on phones, tablets, and web browsers.</p>
-                </div>
-                
-                <div class="glass-card p-4 rounded-xl inline-block border-[#22c55e]/30 hover:border-[#22c55e]/60 hover:shadow-[0_0_20px_rgba(34,197,94,0.2)] transition-all group w-full max-w-sm">
-                    <div class="flex items-center gap-4 mb-3">
-                        <span class="material-symbols-outlined text-[#22c55e] text-3xl group-hover:scale-110 transition-transform">verified</span>
-                        <div>
-                            <p class="font-label-sm text-xs text-[#22c55e] font-bold uppercase tracking-wider mb-0.5">RELEASE READY</p>
-                            <p class="font-body-md text-sm font-bold text-white">Signed APK &amp; Google Play Bundle (AAB)</p>
-                        </div>
-                    </div>
-                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-[#22c55e] via-[#06b6d4] to-[#8b5cf6] w-[85%] relative">
-                            <div class="absolute top-0 bottom-0 left-0 w-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-center text-xs mt-1.5 font-bold">
-                        <span class="text-on-surface-variant/70 font-normal">Internal Testing</span>
-                        <span class="text-[#22c55e]">85%</span>
-                    </div>
-                </div>
-                
-                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
-                    <div class="space-y-1">
-                        <h4 class="text-[#f43f5e] font-bold text-base md:text-lg">100% On-Device</h4>
-                        <p class="text-on-surface-variant text-xs">Zero Cloud Latency &amp; Private (IndexedDB)</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-[#8b5cf6] font-bold text-base md:text-lg">Full HD 1080p</h4>
-                        <p class="text-on-surface-variant text-xs">16 Mbps Native Video Export</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-[#06b6d4] font-bold text-base md:text-lg">25 Songs + SFX</h4>
-                        <p class="text-on-surface-variant text-xs">Procedural Audio Engine</p>
-                    </div>
-                </div>
-            </div>
+        <div class="flex flex-col sm:flex-row justify-center gap-4 mt-12">
+            <a href="apps/" class="px-7 py-3.5 rounded-xl bg-white text-black font-bold hover:bg-primary hover:text-white transition-colors inline-flex items-center justify-center gap-2">
+                View All 9 Apps <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+            <a href="publishing/" class="px-7 py-3.5 rounded-xl bg-[#b45309] text-white font-bold hover:bg-[#92400e] transition-colors inline-flex items-center justify-center gap-2">
+                View All 8 Books <span class="material-symbols-outlined text-sm">menu_book</span>
+            </a>
         </div>
-
-        <!-- App 3: MusiCool -->
-        <div id="app-musicool" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-32 pt-24 -mt-24">
-            <div class="lg:col-span-5 space-y-8 reveal reveal-left">
-                <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#00f0ff] to-[#9d00ff] p-[1px] shadow-[0_0_30px_rgba(0,240,255,0.35)]">
-                        <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[#00f0ff] text-3xl" style="font-variation-settings: 'FILL' 1;">music_note</span>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="inline-block font-label-sm text-[11px] text-[#00f0ff] bg-[#00f0ff]/10 px-3 py-0.5 rounded-full border border-[#00f0ff]/30 uppercase tracking-widest mb-1">Kids Educational</span>
-                        <h2 class="font-headline-lg text-4xl text-white font-bold">MusiCool</h2>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-xl text-[#00f0ff] font-bold mb-3">The Musical Sight-Reading &amp; Notation Academy</h3>
-                    <p class="font-body-lg text-lg text-on-surface-variant leading-relaxed">Engineered specifically for young musicians, MusiCool transforms sheet music into an intuitive, gamified adventure through 14 sight-reading, rhythm, and ear-training modules powered by real-time Web Audio synthesis and adaptive skill calibration.</p>
-                </div>
-                
-                <div class="glass-card p-4 rounded-xl inline-block border-[#00f0ff]/30 hover:border-[#00f0ff]/60 hover:shadow-[0_0_20px_rgba(0,240,255,0.2)] transition-all group w-full max-w-sm">
-                    <div class="flex items-center gap-4 mb-3">
-                        <span class="material-symbols-outlined text-[#00f0ff] text-3xl group-hover:scale-110 transition-transform">speed</span>
-                        <div>
-                            <p class="font-label-sm text-xs text-[#00f0ff] font-bold uppercase tracking-wider mb-0.5">Internal Testing</p>
-                            <p class="font-body-md text-sm font-bold text-white">Web &amp; Mobile App</p>
-                        </div>
-                    </div>
-                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-[#00f0ff] to-[#9d00ff] w-[85%] relative">
-                            <div class="absolute top-0 bottom-0 left-0 w-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-center text-xs mt-1.5 font-bold">
-                        <span class="text-on-surface-variant/70 font-normal">Internal Testing</span>
-                        <span class="text-[#00f0ff]">85%</span>
-                    </div>
-                </div>
-                
-                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
-                    <div class="space-y-1">
-                        <h4 class="text-[#00f0ff] font-bold text-base md:text-lg">14 Modules</h4>
-                        <p class="text-on-surface-variant text-xs">Sight-reading &amp; ear games</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-primary font-bold text-base md:text-lg">Adaptive AI</h4>
-                        <p class="text-on-surface-variant text-xs">5-stage skill calibration</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-secondary font-bold text-base md:text-lg">Zero Latency</h4>
-                        <p class="text-on-surface-variant text-xs">Web Audio synthesizer</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-end group reveal reveal-right">
-                <div class="relative w-full max-w-3xl">
-                    <div class="absolute inset-0 bg-[#00f0ff]/20 blur-[100px] rounded-full scale-110 group-hover:bg-[#00f0ff]/40 transition-colors duration-700"></div>
-                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden float-animation-delayed border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] group-hover:scale-[1.02] transition-transform duration-500">
-                        <img id="musicool-main-img" src="assets/musicool/slide1_daily_training.png" alt="MusiCool Preview" class="w-full h-full object-cover object-center transition-all duration-500" />
-                        
-                        <!-- Slide Caption Overlay -->
-                        <div class="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/10 flex items-center justify-between text-xs pointer-events-none transition-all duration-300">
-                            <div>
-                                <span class="text-white/60 font-label-sm uppercase tracking-wider text-[10px]">Showcase Spotlight</span>
-                                <p id="musicool-caption-title" class="text-white font-bold text-sm">Daily Training &amp; Skill Calibration</p>
-                            </div>
-                            <span id="musicool-counter" class="text-[#00f0ff] font-label-sm font-bold bg-[#00f0ff]/15 px-2.5 py-1 rounded-md border border-[#00f0ff]/30">1 / 5</span>
-                        </div>
-
-                        <!-- Navigation Arrows -->
-                        <button onclick="prevMusicoolImg()" aria-label="Previous screenshot" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#00f0ff] hover:text-black z-30">
-                            <span class="material-symbols-outlined">chevron_left</span>
-                        </button>
-                        <button onclick="nextMusicoolImg()" aria-label="Next screenshot" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#00f0ff] hover:text-black z-30">
-                            <span class="material-symbols-outlined">chevron_right</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Thumbnails -->
-                <div class="flex gap-3 overflow-x-auto mt-6 pb-4 custom-scrollbar w-full max-w-3xl justify-start">
-                    <img onclick="setMusicoolImg(0)" src="assets/musicool/slide1_daily_training.png" title="Daily Training & Skill Calibration" class="h-16 md:h-20 aspect-video rounded-lg object-cover cursor-pointer border-2 border-[#00f0ff] musicool-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setMusicoolImg(1)" src="assets/musicool/slide2_games_library.png" title="14-Game Arcade Catalog" class="h-16 md:h-20 aspect-video rounded-lg object-cover cursor-pointer border-2 border-transparent hover:border-white/50 musicool-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setMusicoolImg(2)" src="assets/musicool/slide3_keyboard_staff.png" title="Dual Grand Staff & Piano Visualizer" class="h-16 md:h-20 aspect-video rounded-lg object-cover cursor-pointer border-2 border-transparent hover:border-white/50 musicool-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setMusicoolImg(3)" src="assets/musicool/slide4_sight_reading_highway.png" title="Sight-Reading Highway Real-Time Lane" class="h-16 md:h-20 aspect-video rounded-lg object-cover cursor-pointer border-2 border-transparent hover:border-white/50 musicool-thumb transition-all hover:scale-105 flex-shrink-0" />
-                    <img onclick="setMusicoolImg(4)" src="assets/musicool/slide5_achievements.png" title="Achievement Sticker Album" class="h-16 md:h-20 aspect-video rounded-lg object-cover cursor-pointer border-2 border-transparent hover:border-white/50 musicool-thumb transition-all hover:scale-105 flex-shrink-0" />
-                </div>
-            </div>
-        </div>
-
-        <!-- App 4: Investor Platform (80%) -->
-        <div id="app-investor" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-32 pt-24 -mt-24">
-            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-start order-2 lg:order-1 group reveal reveal-left">
-                <div class="relative w-full max-w-3xl">
-                    <div class="absolute inset-0 bg-[#265640]/30 blur-[100px] rounded-full scale-110 group-hover:bg-[#968147]/25 transition-colors duration-700"></div>
-                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden float-animation border-[#968147]/30 shadow-[0_0_50px_rgba(0,0,0,0.55)] group-hover:scale-[1.02] transition-transform duration-500 bg-gradient-to-br from-[#0e1f17] via-[#132a1f] to-[#0a140f] p-5 md:p-7 flex flex-col justify-between">
-                        <!-- Top Bar -->
-                        <div class="flex items-center justify-between border-b border-[#968147]/25 pb-3">
-                            <img src="assets/investor/sc-hornby-wordmark.png" alt="S.C. Hornby" class="h-5 md:h-6 brightness-0 invert opacity-95" />
-                            <div class="flex items-center gap-2">
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#968147]/20 border border-[#968147]/40 text-[#e4cfa0] font-label-sm text-[10px] uppercase tracking-wider">Dual Portal</span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-label-sm text-[10px] uppercase tracking-wider">Staging Live</span>
-                            </div>
-                        </div>
-                        <!-- KPI Grid -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto py-3">
-                            <div class="rounded-xl bg-black/35 border border-white/10 p-3">
-                                <p class="text-[10px] font-label-sm text-[#e4cfa0]/80 uppercase tracking-wider">Retained Assets</p>
-                                <p class="text-lg md:text-xl font-bold text-white mt-0.5">£7.8M</p>
-                                <p class="text-[10px] text-white/50">41 residential units</p>
-                            </div>
-                            <div class="rounded-xl bg-black/35 border border-white/10 p-3">
-                                <p class="text-[10px] font-label-sm text-[#e4cfa0]/80 uppercase tracking-wider">Investor Funds</p>
-                                <p class="text-lg md:text-xl font-bold text-emerald-300 mt-0.5">£1.7M</p>
-                                <p class="text-[10px] text-white/50">Managed holdings</p>
-                            </div>
-                            <div class="rounded-xl bg-black/35 border border-white/10 p-3">
-                                <p class="text-[10px] font-label-sm text-[#e4cfa0]/80 uppercase tracking-wider">Active GDV</p>
-                                <p class="text-lg md:text-xl font-bold text-white mt-0.5">£11.3M</p>
-                                <p class="text-[10px] text-white/50">50+ plots in build</p>
-                            </div>
-                            <div class="rounded-xl bg-black/35 border border-white/10 p-3">
-                                <p class="text-[10px] font-label-sm text-[#e4cfa0]/80 uppercase tracking-wider">Loan Notes</p>
-                                <p class="text-lg md:text-xl font-bold text-[#e4cfa0] mt-0.5">8–12%</p>
-                                <p class="text-[10px] text-white/50">Senior to growth</p>
-                            </div>
-                        </div>
-                        <!-- Tranche Rows -->
-                        <div class="space-y-2 border-t border-white/10 pt-3">
-                            <div class="flex items-center justify-between text-xs bg-white/5 px-3 py-2 rounded-lg border border-white/5">
-                                <span class="text-white font-semibold">Option 1 · Senior Secured (1st Charge)</span>
-                                <span class="text-[#e4cfa0] font-label-sm font-bold">Up to 8.0% p.a.</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs bg-white/5 px-3 py-2 rounded-lg border border-white/5">
-                                <span class="text-white font-semibold">Option 1b · Junior Secured &amp; Option 2 · Growth</span>
-                                <span class="text-emerald-300 font-label-sm font-bold">10.0% – 12.0% p.a.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lg:col-span-5 space-y-8 order-1 lg:order-2 reveal reveal-right">
-                <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#265640] to-[#968147] p-[1px] shadow-[0_0_30px_rgba(150,129,71,0.3)]">
-                        <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[#e4cfa0] text-3xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="inline-block font-label-sm text-[11px] text-[#e4cfa0] bg-[#968147]/15 px-3 py-0.5 rounded-full border border-[#968147]/35 uppercase tracking-widest mb-1">FinTech &amp; Property</span>
-                        <h2 class="font-headline-lg text-4xl text-white font-bold">Investor Platform</h2>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-xl text-[#e4cfa0] font-bold mb-3">Institutional Loan Note &amp; Portfolio Portal</h3>
-                    <p class="font-body-lg text-lg text-on-surface-variant leading-relaxed">Built for S.C. Hornby Ltd on a multi-tenant white-label architecture, unifying investor dashboards, allocation requests, vector PDF loan note certificates, yield simulation, and director control panels into one streamlined platform.</p>
-                </div>
-                
-                <div class="glass-card p-4 rounded-xl inline-block border-[#968147]/35 hover:border-[#e4cfa0]/60 hover:shadow-[0_0_20px_rgba(150,129,71,0.2)] transition-all group w-full max-w-sm">
-                    <div class="flex items-center gap-4 mb-3">
-                        <span class="material-symbols-outlined text-[#e4cfa0] text-3xl group-hover:scale-110 transition-transform">verified_user</span>
-                        <div>
-                            <p class="font-label-sm text-xs text-[#e4cfa0] font-bold uppercase tracking-wider mb-0.5">Staging Preview</p>
-                            <p class="font-body-md text-sm font-bold text-white"><a href="https://investor-platform-a15a0.web.app" target="_blank" class="hover:underline">Live Staging Web App · Go-Live Apr 2027</a></p>
-                        </div>
-                    </div>
-                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-[#265640] via-[#4ea078] to-[#e4cfa0] w-[80%] relative">
-                            <div class="absolute top-0 bottom-0 left-0 w-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-center text-xs mt-1.5 font-bold">
-                        <span class="text-on-surface-variant/70 font-normal">React 19 · Firebase · Multi-Tenant</span>
-                        <span class="text-[#e4cfa0]">80%</span>
-                    </div>
-                </div>
-                
-                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
-                    <div class="space-y-1">
-                        <h4 class="text-[#e4cfa0] font-bold text-base md:text-lg">Dual Portal</h4>
-                        <p class="text-on-surface-variant text-xs">Investors &amp; Directors</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-emerald-300 font-bold text-base md:text-lg">White-Label</h4>
-                        <p class="text-on-surface-variant text-xs">Multi-Org Branding</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-white font-bold text-base md:text-lg">Vector PDFs</h4>
-                        <p class="text-on-surface-variant text-xs">Deeds &amp; Certificates</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- App 5: Shunkwiler Estimating Studio (75%) -->
-        <div id="app-shunkwiler" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-32 pt-24 -mt-24">
-            <div class="lg:col-span-5 space-y-8 reveal reveal-left">
-                <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#4D56E0] to-[#BFA37C] p-[1px] shadow-[0_0_30px_rgba(77,86,224,0.35)]">
-                        <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[#BFA37C] text-3xl" style="font-variation-settings: 'FILL' 1;">architecture</span>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="inline-block font-label-sm text-[11px] text-[#BFA37C] bg-[#BFA37C]/10 px-3 py-0.5 rounded-full border border-[#BFA37C]/30 uppercase tracking-widest mb-1">Construction &amp; AI</span>
-                        <h2 class="font-headline-lg text-4xl text-white font-bold">Shunkwiler Studio</h2>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-xl text-[#BFA37C] font-bold mb-3">AI Estimating Platform for Renovators</h3>
-                    <p class="font-body-lg text-lg text-on-surface-variant leading-relaxed">Built for Shunkwiler Renovations, converting on-site Plaud walkthrough transcripts and CompanyCam photos into deterministic 5-component estimates backed by a centralized, code-free pricing database, SOP rules, branded PDF proposals, and CCS Excel exports.</p>
-                </div>
-                
-                <div class="glass-card p-4 rounded-xl inline-block border-[#4D56E0]/40 hover:border-[#BFA37C]/60 hover:shadow-[0_0_20px_rgba(77,86,224,0.25)] transition-all group w-full max-w-sm">
-                    <div class="flex items-center gap-4 mb-3">
-                        <span class="material-symbols-outlined text-[#818cf8] text-3xl group-hover:scale-110 transition-transform">cloud_done</span>
-                        <div>
-                            <p class="font-label-sm text-xs text-[#818cf8] font-bold uppercase tracking-wider mb-0.5">Cloud Deployed</p>
-                            <p class="font-body-md text-sm font-bold text-white">Local + Firebase Web Studio</p>
-                        </div>
-                    </div>
-                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-[#4D56E0] to-[#BFA37C] w-[75%] relative">
-                            <div class="absolute top-0 bottom-0 left-0 w-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-center text-xs mt-1.5 font-bold">
-                        <span class="text-on-surface-variant/70 font-normal">5-Component Costing Engine</span>
-                        <span class="text-[#BFA37C]">75%</span>
-                    </div>
-                </div>
-                
-                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
-                    <div class="space-y-1">
-                        <h4 class="text-[#818cf8] font-bold text-base md:text-lg">AI Ingest</h4>
-                        <p class="text-on-surface-variant text-xs">Transcripts &amp; Photos</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-[#BFA37C] font-bold text-base md:text-lg">5-Part Build</h4>
-                        <p class="text-on-surface-variant text-xs">Labor, CM, CCS &amp; Subs</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-white font-bold text-base md:text-lg">1-Click PDF</h4>
-                        <p class="text-on-surface-variant text-xs">Proposals &amp; .xlsx CCS</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-end group reveal reveal-right">
-                <div class="relative w-full max-w-3xl">
-                    <div class="absolute inset-0 bg-[#4D56E0]/25 blur-[100px] rounded-full scale-110 group-hover:bg-[#BFA37C]/20 transition-colors duration-700"></div>
-                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden float-animation-delayed border-[#4D56E0]/30 shadow-[0_0_50px_rgba(0,0,0,0.55)] group-hover:scale-[1.02] transition-transform duration-500 bg-gradient-to-br from-[#0C0E30] via-[#121445] to-[#0a0c24] p-5 md:p-7 flex flex-col justify-between">
-                        <!-- Top Bar -->
-                        <div class="flex items-center justify-between border-b border-[#BFA37C]/30 pb-3">
-                            <img src="assets/shunkwiler/logo-horizontal-white.png" alt="Shunkwiler Renovations" class="h-6 md:h-7 object-contain opacity-95" />
-                            <span class="px-2.5 py-0.5 rounded-full bg-[#4D56E0]/25 border border-[#818cf8]/40 text-[#c7d2fe] font-label-sm text-[10px] uppercase tracking-wider">Estimating Studio</span>
-                        </div>
-                        <!-- Stage Pipeline Pills -->
-                        <div class="flex flex-wrap gap-1.5 py-2">
-                            <span class="px-2 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] text-white/60">4. Prelim SOW</span>
-                            <span class="px-2 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] text-white/60">5. Prelim CCS</span>
-                            <span class="px-2 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] text-white/60">6. Trade Quotes</span>
-                            <span class="px-2 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] text-white/60">7. Gap Review</span>
-                            <span class="px-2 py-1 rounded-md bg-[#4D56E0]/40 border border-[#BFA37C]/60 text-[10px] text-white font-bold">8. Formal Proposal</span>
-                        </div>
-                        <!-- 5-Component Breakdown -->
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 my-auto">
-                            <div class="rounded-xl bg-black/30 border border-white/10 p-3">
-                                <p class="text-[10px] font-label-sm text-[#BFA37C] uppercase">Crew-Day Labor</p>
-                                <p class="text-sm font-bold text-white mt-0.5">2-Person &amp; 1-Person</p>
-                                <p class="text-[10px] text-white/50">Locked to task library</p>
-                            </div>
-                            <div class="rounded-xl bg-black/30 border border-white/10 p-3">
-                                <p class="text-[10px] font-label-sm text-[#BFA37C] uppercase">CM &amp; CCS</p>
-                                <p class="text-sm font-bold text-white mt-0.5">Materials &amp; Allowances</p>
-                                <p class="text-[10px] text-white/50">Zero double-counting</p>
-                            </div>
-                            <div class="rounded-xl bg-black/30 border border-white/10 p-3 col-span-2 sm:col-span-1">
-                                <p class="text-[10px] font-label-sm text-[#BFA37C] uppercase">Subcontractors</p>
-                                <p class="text-sm font-bold text-white mt-0.5">Auto Markup Rules</p>
-                                <p class="text-[10px] text-white/50">Margin protected</p>
-                            </div>
-                        </div>
-                        <!-- Footer Export Strip -->
-                        <div class="flex items-center justify-between text-[11px] border-t border-white/10 pt-3">
-                            <span class="text-white/70">Central Database · 7 Live Rule Modules</span>
-                            <div class="flex gap-2">
-                                <span class="px-2.5 py-1 rounded-md bg-white/10 text-white font-semibold">CCS .xlsx</span>
-                                <span class="px-2.5 py-1 rounded-md bg-[#BFA37C]/25 border border-[#BFA37C]/50 text-[#f3e5cf] font-semibold">Branded PDF</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- App 6: Turnstyle (70%) -->
-        <div id="app-turnstyle" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-32 pt-24 -mt-24">
-            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-start order-2 lg:order-1 reveal reveal-left">
-                <div class="relative w-full max-w-3xl">
-                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden border-[#f59e0b]/35 bg-[#0b1120] p-5 md:p-7 flex flex-col justify-between transition-transform duration-300 hover:scale-[1.01]">
-                        <div class="flex items-center justify-between border-b border-slate-700/70 pb-3">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                                <span class="font-label-sm text-xs font-bold text-amber-400 tracking-wider uppercase">TURNSTYLE // LIVE SYNC</span>
-                            </div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 font-label-sm text-[10px]">2-PLAYER CO-OP</span>
-                        </div>
-                        <div class="my-auto py-3 space-y-4">
-                            <div class="grid grid-cols-7 gap-1.5">
-                                <div class="h-1.5 rounded-full bg-emerald-400"></div>
-                                <div class="h-1.5 rounded-full bg-emerald-400"></div>
-                                <div class="h-1.5 rounded-full bg-emerald-400"></div>
-                                <div class="h-1.5 rounded-full bg-emerald-400"></div>
-                                <div class="h-1.5 rounded-full bg-amber-400"></div>
-                                <div class="h-1.5 rounded-full bg-slate-700"></div>
-                                <div class="h-1.5 rounded-full bg-slate-700"></div>
-                            </div>
-                            <div class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-4 flex flex-col gap-3">
-                                <div class="flex justify-between items-center text-[11px] font-label-sm">
-                                    <span class="text-slate-400">FREQUENCY LOCK</span>
-                                    <span class="text-amber-300 font-bold">3.8 MHz</span>
-                                </div>
-                                <div class="w-full h-2 bg-slate-800 rounded-full relative overflow-hidden">
-                                    <div class="absolute left-0 top-0 bottom-0 w-[68%] bg-gradient-to-r from-sky-400 to-amber-400 rounded-full"></div>
-                                </div>
-                                <div class="flex justify-between items-center pt-1">
-                                    <div class="flex gap-2">
-                                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-label-sm">SW-1 ON</span>
-                                        <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-600 text-slate-400 text-[10px] font-label-sm">SW-2 OFF</span>
-                                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-label-sm">SW-3 ON</span>
-                                    </div>
-                                    <span class="text-[10px] font-label-sm text-sky-300">DUAL-KEY READY</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between text-[11px] text-slate-300 border-t border-slate-800 pt-3">
-                            <span>3D Card Flip · Signal Tuning · Host Control</span>
-                            <span class="font-label-sm text-amber-400 font-bold">7 PHASES</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lg:col-span-5 space-y-8 order-1 lg:order-2 reveal reveal-right">
-                <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#f59e0b] to-[#38bdf8] p-[1px]">
-                        <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[#f59e0b] text-3xl" style="font-variation-settings: 'FILL' 1;">vpn_key</span>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="inline-block font-label-sm text-[11px] text-[#f59e0b] bg-[#f59e0b]/10 px-3 py-0.5 rounded-full border border-[#f59e0b]/30 uppercase tracking-widest mb-1">Interactive Game App</span>
-                        <h2 class="font-headline-lg text-4xl text-white font-bold">Turnstyle</h2>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-xl text-[#f59e0b] font-bold mb-3">A Real-Time Cooperative Browser Puzzle</h3>
-                    <p class="font-body-lg text-lg text-on-surface-variant leading-relaxed">A mobile-first, 7-phase escape-room minigame designed for two players on separate devices. Powered by dual-relay WebSocket MQTT sync, it blends interactive 3D card inspection, cipher decoding, tactile analog signal tuning, and synchronized dual-key release.</p>
-                </div>
-                
-                <div class="glass-card p-4 rounded-xl inline-block border-[#f59e0b]/30 w-full max-w-sm">
-                    <div class="flex items-center gap-4 mb-3">
-                        <span class="material-symbols-outlined text-[#f59e0b] text-3xl">sports_esports</span>
-                        <div>
-                            <p class="font-label-sm text-xs text-[#f59e0b] font-bold uppercase tracking-wider mb-0.5">Playable Build</p>
-                            <p class="font-body-md text-sm font-bold text-white">Single-File Zero-Install Web Game</p>
-                        </div>
-                    </div>
-                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-[#f59e0b] to-[#38bdf8] w-[70%] relative">
-                            <div class="absolute top-0 bottom-0 left-0 w-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-center text-xs mt-1.5 font-bold">
-                        <span class="text-on-surface-variant/70 font-normal">Live MQTT Sync</span>
-                        <span class="text-[#f59e0b]">70%</span>
-                    </div>
-                </div>
-                
-                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
-                    <div class="space-y-1">
-                        <h4 class="text-[#f59e0b] font-bold text-base md:text-lg">7 Phases</h4>
-                        <p class="text-on-surface-variant text-xs">Layered puzzle arc</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-[#38bdf8] font-bold text-base md:text-lg">Live Sync</h4>
-                        <p class="text-on-surface-variant text-xs">Dual-relay WebSocket</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-emerald-300 font-bold text-base md:text-lg">No Install</h4>
-                        <p class="text-on-surface-variant text-xs">Instant mobile play</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- App 7: BrewBalance (60%) -->
-        <div id="app-brewbalance" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-32 pt-24 -mt-24">
-            <div class="lg:col-span-5 space-y-8 reveal reveal-left">
-                <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#ffb000] to-[#ff5500] p-[1px] shadow-[0_0_30px_rgba(255,176,0,0.3)]">
-                        <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[#ffb000] text-3xl" style="font-variation-settings: 'FILL' 1;">local_cafe</span>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="inline-block font-label-sm text-[11px] text-[#ffb000] bg-[#ffb000]/10 px-3 py-0.5 rounded-full border border-[#ffb000]/30 uppercase tracking-widest mb-1">Health &amp; Lifestyle</span>
-                        <h2 class="font-headline-lg text-4xl text-white font-bold">BrewBalance</h2>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-xl text-[#ffb000] font-bold mb-3">Your personal caffeine tracker</h3>
-                    <p class="font-body-lg text-lg text-on-surface-variant leading-relaxed">A sleek, modern mobile application designed to help users understand how their daily caffeine habits impact their sleep quality. Log your intake, scan items, and find nearby coffee shops.</p>
-                </div>
-                
-                <div class="glass-card p-4 rounded-xl inline-block border-[#ffb000]/30 w-full max-w-sm">
-                    <div class="flex items-center gap-4 mb-3">
-                        <span class="material-symbols-outlined text-[#ffb000] text-3xl">public</span>
-                        <div>
-                            <p class="font-label-sm text-xs text-[#ffb000] uppercase tracking-wider mb-1">Pre-Production</p>
-                            <p class="font-body-md text-sm font-bold text-white"><a href="https://brewbalance-6c77b.web.app" target="_blank" class="hover:underline">Live Web App</a></p>
-                        </div>
-                    </div>
-                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-[#ffb000] to-[#ff5500] w-[60%] relative">
-                            <div class="absolute top-0 bottom-0 left-0 w-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
-                        </div>
-                    </div>
-                    <p class="text-right text-xs text-[#ffb000] mt-1 font-bold">60%</p>
-                </div>
-                
-                <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">
-                    <div class="space-y-1">
-                        <h4 class="text-[#ffb000] font-bold text-xl">Smart Scan</h4>
-                        <p class="text-on-surface-variant text-sm">Barcode Database</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-[#ff5500] font-bold text-xl">Location</h4>
-                        <p class="text-on-surface-variant text-sm">Coffee Shop Finder</p>
-                    </div>
-                </div>
-            </div>
-            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-end reveal reveal-right">
-                <div class="relative w-full max-w-3xl">
-                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden border-white/10 transition-transform duration-300 hover:scale-[1.01]">
-                        <img src="assets/brewbalance_mockup.png" class="w-full h-full object-cover object-center" alt="BrewBalance Mockup" />
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- App 8: Sounds Like: Decode The Phrase (35%) -->
-        <div id="app-soundslike" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-32 pt-24 -mt-24">
-            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-start order-2 lg:order-1 reveal reveal-left">
-                <div class="relative w-full max-w-3xl">
-                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden border-[#a855f7]/35 bg-gradient-to-br from-[#160b24] via-[#1f1033] to-[#0f081a] p-6 md:p-8 flex flex-col justify-between transition-transform duration-300 hover:scale-[1.01]">
-                        <div class="flex items-center justify-between">
-                            <span class="px-3 py-1 rounded-full bg-[#a855f7]/20 border border-[#a855f7]/40 text-[#d8b4fe] font-label-sm text-[10px] uppercase tracking-wider">Phonetic Word Game</span>
-                            <span class="font-label-sm text-xs text-[#f472b6] font-bold">SOUND IT OUT 🔊</span>
-                        </div>
-                        <div class="my-auto text-center space-y-5">
-                            <div class="flex flex-wrap justify-center gap-2 md:gap-3">
-                                <span class="px-4 py-2.5 rounded-xl bg-white/10 border border-[#a855f7]/40 text-white font-display-lg font-extrabold text-xl md:text-2xl tracking-wide shadow-inner">WUN</span>
-                                <span class="px-4 py-2.5 rounded-xl bg-white/10 border border-[#ec4899]/40 text-white font-display-lg font-extrabold text-xl md:text-2xl tracking-wide shadow-inner">MORE</span>
-                                <span class="px-4 py-2.5 rounded-xl bg-white/10 border border-[#a855f7]/40 text-white font-display-lg font-extrabold text-xl md:text-2xl tracking-wide shadow-inner">THYME</span>
-                            </div>
-                            <div class="inline-flex items-center gap-2 text-white/50 text-xs font-label-sm">
-                                <span class="material-symbols-outlined text-sm text-[#ec4899]">arrow_downward</span>
-                                <span>DECODE THE HIDDEN PHRASE</span>
-                                <span class="material-symbols-outlined text-sm text-[#ec4899]">arrow_downward</span>
-                            </div>
-                            <div class="inline-block px-6 py-2.5 rounded-full bg-gradient-to-r from-[#a855f7]/30 to-[#ec4899]/30 border border-white/20 text-white font-bold tracking-widest text-sm md:text-base">
-                                _ _ _ &nbsp; _ _ _ _ &nbsp; _ _ _ _
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between text-[11px] text-white/60 border-t border-white/10 pt-3">
-                            <span>Daily Challenges · Streak Tracking</span>
-                            <span class="font-label-sm text-[#d8b4fe]">IN DEVELOPMENT</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lg:col-span-5 space-y-8 order-1 lg:order-2 reveal reveal-right">
-                <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#a855f7] to-[#ec4899] p-[1px]">
-                        <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[#d8b4fe] text-3xl" style="font-variation-settings: 'FILL' 1;">record_voice_over</span>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="inline-block font-label-sm text-[11px] text-[#d8b4fe] bg-[#a855f7]/15 px-3 py-0.5 rounded-full border border-[#a855f7]/35 uppercase tracking-widest mb-1">Word Game App</span>
-                        <h2 class="font-headline-lg text-3xl md:text-4xl text-white font-bold leading-tight">Sounds Like: <span class="text-[#d8b4fe]">Decode The Phrase</span></h2>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-xl text-[#ec4899] font-bold mb-3">Say it fast. Crack the phrase.</h3>
-                    <p class="font-body-lg text-lg text-on-surface-variant leading-relaxed">A fast, cheeky word-based guessing game where players read phonetic gibberish aloud and race to decode the real hidden phrase before the timer runs out. Built for quick solo rounds and laugh-out-loud group play.</p>
-                </div>
-                
-                <div class="glass-card p-4 rounded-xl inline-block border-[#a855f7]/30 w-full max-w-sm">
-                    <div class="flex items-center gap-4 mb-3">
-                        <span class="material-symbols-outlined text-[#d8b4fe] text-3xl">forum</span>
-                        <div>
-                            <p class="font-label-sm text-xs text-[#d8b4fe] uppercase tracking-wider mb-1">In Development</p>
-                            <p class="font-body-md text-sm font-bold text-white">Web &amp; Mobile Word Game</p>
-                        </div>
-                    </div>
-                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-[#a855f7] to-[#ec4899] w-[35%] relative">
-                            <div class="absolute top-0 bottom-0 left-0 w-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
-                        </div>
-                    </div>
-                    <p class="text-right text-xs text-[#d8b4fe] mt-1 font-bold">35%</p>
-                </div>
-                
-                <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">
-                    <div class="space-y-1">
-                        <h4 class="text-[#d8b4fe] font-bold text-xl">Phonetic</h4>
-                        <p class="text-on-surface-variant text-sm">Audio-First Clues</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-[#ec4899] font-bold text-xl">Party Ready</h4>
-                        <p class="text-on-surface-variant text-sm">Solo &amp; Group Modes</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- App 9: ProTouch Academy (10%) -->
-        <div id="app-protouch" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-12 pt-24 -mt-24">
-            <div class="lg:col-span-5 space-y-8 reveal reveal-left">
-                <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#00ff88] to-secondary-container p-[1px] shadow-[0_0_30px_rgba(0,255,136,0.3)]">
-                        <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[#00ff88] text-3xl" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="inline-block font-label-sm text-[11px] text-[#00ff88] bg-[#00ff88]/10 px-3 py-0.5 rounded-full border border-[#00ff88]/30 uppercase tracking-widest mb-1">Sports &amp; Training</span>
-                        <h2 class="font-headline-lg text-4xl text-white font-bold">ProTouch Academy</h2>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-xl text-[#00ff88] font-bold mb-3">Elite Football Coaching at Home</h3>
-                    <p class="font-body-lg text-lg text-on-surface-variant leading-relaxed">Building the next generation of footballers by delivering academy-level coaching straight to your pocket. A seamless blend of interactive training modules, AI-driven performance analysis, and tactical masterclasses.</p>
-                </div>
-                
-                <div class="glass-card p-4 rounded-xl inline-block border-[#00ff88]/30 hover:border-[#00ff88]/60 hover:shadow-[0_0_20px_rgba(0,255,136,0.2)] transition-all group w-full max-w-sm">
-                    <div class="flex items-center gap-4 mb-3">
-                        <span class="material-symbols-outlined text-[#00ff88] text-3xl group-hover:scale-110 transition-transform">android</span>
-                        <div>
-                            <p class="font-label-sm text-xs text-[#00ff88] uppercase tracking-wider mb-1">In Development</p>
-                            <p class="font-body-md text-sm font-bold text-white">Google Play Store</p>
-                        </div>
-                    </div>
-                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-[#00ff88] to-secondary-container w-[10%] relative">
-                            <div class="absolute top-0 bottom-0 left-0 w-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
-                        </div>
-                    </div>
-                    <p class="text-right text-xs text-[#00ff88] mt-1 font-bold">10%</p>
-                </div>
-                
-                <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">
-                    <div class="space-y-1">
-                        <h4 class="text-[#00ff88] font-bold text-xl">AI-Powered</h4>
-                        <p class="text-on-surface-variant text-sm">Motion Analysis</p>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-secondary font-bold text-xl">150+</h4>
-                        <p class="text-on-surface-variant text-sm">Pro Drills</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-end group reveal reveal-right">
-                <div class="relative w-full max-w-md">
-                    <div class="absolute inset-0 bg-[#00ff88]/20 blur-[100px] rounded-full scale-110 group-hover:bg-[#00ff88]/40 transition-colors duration-700"></div>
-                    <div class="relative glass-card aspect-[9/16] rounded-[40px] overflow-hidden float-animation-delayed border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] group-hover:scale-[1.02] transition-transform duration-500">
-                        <div class="w-full h-full bg-cover bg-center" style="background-image: url('assets/football_app.png')"></div>
-                        <div class="absolute top-1/3 -left-6 md:-left-10 glass-card p-4 rounded-xl backdrop-blur-3xl border-[#00ff88]/40 w-[180px] group-hover:-translate-x-2 group-hover:-translate-y-2 transition-transform duration-500 z-20">
-                            <p class="text-xs text-[#00ff88] font-bold mb-1 tracking-wider">DRIBBLE SPEED</p>
-                            <p class="text-3xl font-bold text-white tracking-tighter">24.5<span class="text-lg text-white/50 ml-1">km/h</span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
     </div>
 </section>
 
-<!-- Bento Grid Capabilities Section -->
-<section id="capabilities" class="py-24 bg-surface-variant/20 relative z-10 border-y border-white/5">
+<!-- How We Work Section -->
+<section id="approach" class="py-24 bg-surface-variant/20 relative z-10 border-y border-white/5">
     <div class="max-w-[1280px] mx-auto px-6 md:px-12">
-        <div class="mb-16 reveal reveal-up">
-            <h2 class="font-display-lg text-4xl md:text-5xl text-white mb-4 font-bold">Technical <span class="text-gradient-secondary">Capabilities</span></h2>
+        <div class="mb-14 reveal reveal-up">
+            <h2 class="font-display-lg text-4xl md:text-5xl text-white mb-4 font-bold">How We <span class="text-gradient-secondary">Work</span></h2>
             <div class="h-1 w-24 bg-gradient-to-r from-secondary to-primary rounded-full"></div>
-            <p class="text-on-surface-variant mt-6 font-body-lg text-lg max-w-2xl">The stack and principles behind our high-quality applications.</p>
+            <p class="text-on-surface-variant mt-6 font-body-lg text-lg max-w-2xl">Whether it's software, a game, or a printed book, every venture follows the same three principles.</p>
         </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <!-- Large Feature -->
-            <div class="md:col-span-2 md:row-span-2 glass-card p-8 md:p-10 rounded-3xl group hover:border-primary/50 transition-colors duration-500 flex flex-col justify-between overflow-hidden relative reveal reveal-up">
-                <div class="relative z-10">
-                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary">
-                        <span class="material-symbols-outlined text-3xl">devices</span>
-                    </div>
-                    <h3 class="font-headline-md text-2xl text-white mb-4 font-bold">Cross-Platform Excellence</h3>
-                    <p class="text-on-surface-variant font-body-md text-lg max-w-md leading-relaxed">
-                        We build robust, seamless applications that feel truly native on both iOS and Android. By leveraging modern cross-platform frameworks, we maintain a single, powerful codebase while ensuring top-tier performance and intuitive user experiences.
-                    </p>
-                </div>
-                <div class="mt-10 flex gap-3 relative z-10 flex-wrap">
-                    <div class="px-4 py-2 bg-black/50 rounded-lg border border-white/10 font-label-sm text-xs text-primary shadow-inner">React Native</div>
-                    <div class="px-4 py-2 bg-black/50 rounded-lg border border-white/10 font-label-sm text-xs text-secondary shadow-inner">Expo</div>
-                    <div class="px-4 py-2 bg-black/50 rounded-lg border border-white/10 font-label-sm text-xs text-[#00ff88] shadow-inner">Node.js</div>
-                </div>
-                <div class="absolute -right-20 -top-20 w-80 h-80 bg-primary/10 blur-[80px] rounded-full group-hover:scale-150 transition-transform duration-1000"></div>
-            </div>
 
-            <!-- Small Feature 1 -->
-            <div class="md:col-span-1 glass-card p-8 rounded-3xl hover:bg-white/5 hover:border-secondary/30 transition-all group relative overflow-hidden reveal reveal-up delay-100">
-                <div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform">
-                    <span class="material-symbols-outlined text-2xl">database</span>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div
+                                    class="glass-card p-8 md:p-10 rounded-3xl hover:border-primary/40 transition-colors reveal reveal-up">
+                                    <div
+                                        class="w-12 h-12 bg-[#a21caf] rounded-xl flex items-center justify-center mb-6 text-white">
+                                        <span class="material-symbols-outlined text-2xl">lightbulb</span>
+                                    </div>
+                                    <h3 class="font-headline-md text-xl text-white mb-3 font-bold">Spot a Real Gap</h3>
+                                    <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">
+                                        We start with everyday friction — something that wastes time, lacks polish, or
+                                        could simply be made much better.
+                                    </p>
+                                </div>
+
+            <div class="glass-card p-8 md:p-10 rounded-3xl hover:border-secondary/40 transition-colors reveal reveal-up delay-100">
+                <div class="w-12 h-12 bg-[#0284c7] rounded-xl flex items-center justify-center mb-6 text-white">
+                    <span class="material-symbols-outlined text-2xl">tune</span>
                 </div>
-                <h3 class="font-headline-md text-xl text-white mb-3 font-bold">Reliable Backends</h3>
+                <h3 class="font-headline-md text-xl text-white mb-3 font-bold">Keep It Simple</h3>
                 <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">
-                    Secure, scalable, and real-time data synchronization using Firebase and robust cloud infrastructure.
+                    Clear design, thoughtful details, and zero filler — so every product feels effortless the moment you pick it up.
                 </p>
             </div>
 
-            <!-- Small Feature 2 -->
-            <div class="md:col-span-1 glass-card p-8 rounded-3xl hover:bg-white/5 hover:border-[#ff6b00]/30 transition-all group relative overflow-hidden reveal reveal-up delay-200">
-                <div class="w-12 h-12 bg-[#ff6b00]/10 rounded-xl flex items-center justify-center mb-6 text-[#ff6b00] group-hover:scale-110 transition-transform">
-                    <span class="material-symbols-outlined text-2xl">touch_app</span>
+            <div class="glass-card p-8 md:p-10 rounded-3xl hover:border-[#b45309]/60 transition-colors reveal reveal-up delay-200">
+                <div class="w-12 h-12 bg-[#b45309] rounded-xl flex items-center justify-center mb-6 text-white">
+                    <span class="material-symbols-outlined text-2xl">rocket_launch</span>
                 </div>
-                <h3 class="font-headline-md text-xl text-white mb-3 font-bold">Intuitive UX</h3>
+                <h3 class="font-headline-md text-xl text-white mb-3 font-bold">Ship &amp; Improve</h3>
                 <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">
-                    Frictionless navigation and user flows that make complex utilities feel simple and highly accessible.
+                    Launch quickly into real hands, listen to honest feedback, and keep sharpening every release that follows.
                 </p>
-            </div>
-
-            <!-- Wide Feature -->
-            <div class="md:col-span-2 glass-card p-8 rounded-3xl relative overflow-hidden group flex flex-col sm:flex-row items-center justify-between hover:border-primary/30 transition-colors reveal reveal-up delay-100">
-                <div class="relative z-10 max-w-sm">
-                    <h3 class="font-headline-md text-xl text-white mb-3 font-bold">Premium App Aesthetics</h3>
-                    <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">
-                        Crafting beautiful, modern interfaces with fluid layouts that delight users without getting in the way of utility.
-                    </p>
-                </div>
-                <div class="relative z-10 mt-6 sm:mt-0 flex gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-black/50 flex items-center justify-center border border-primary/40 text-primary group-hover:animate-pulse"><span class="material-symbols-outlined">palette</span></div>
-                    <div class="w-12 h-12 rounded-xl bg-black/50 flex items-center justify-center border border-secondary/40 text-secondary group-hover:animate-pulse" style="animation-delay: 200ms"><span class="material-symbols-outlined">auto_awesome</span></div>
-                </div>
-                <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-secondary/10 blur-[60px] rounded-full group-hover:scale-150 transition-transform duration-1000"></div>
             </div>
         </div>
     </div>
@@ -1170,85 +463,40 @@
 <section id="contact" class="py-24 relative z-10">
     <div class="max-w-[1280px] mx-auto px-6 md:px-12">
         <div class="glass-card rounded-[40px] p-8 md:p-16 overflow-hidden relative border-white/10 reveal reveal-up">
-            <!-- Background Decoration -->
-            <div class="absolute top-0 right-0 w-full h-full opacity-20 pointer-events-none">
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#f056ff_0,transparent_60%)]"></div>
-            </div>
-            
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 <div>
-                    <h2 class="font-display-lg text-4xl md:text-5xl text-white mb-6 font-bold tracking-tight">Partner with <span class="text-gradient-primary">Prxcess</span></h2>
+                    <h2 class="font-display-lg text-4xl md:text-5xl text-white mb-6 font-bold tracking-tight">Build with <span class="text-gradient-primary">Prxcess</span></h2>
                     <p class="text-on-surface-variant text-body-lg text-lg mb-10 leading-relaxed max-w-md">
-                        Have an incredible app idea? We partner with visionary developers and creators to build, launch, and grow amazing apps under the Prxcess banner on a revenue-share model.
+                        Got an idea we could build with you? Whether it's an app, a digital platform, a book, or something new entirely — get in touch and let's explore what's possible.
                     </p>
-                    
-                    <div class="space-y-6">
-                        <div class="flex items-center gap-5 p-4 rounded-2xl hover:bg-white/5 transition-colors max-w-md border border-transparent hover:border-white/10">
-                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-5 p-3 rounded-2xl max-w-md">
+                            <div class="w-12 h-12 rounded-full bg-[#a21caf] flex items-center justify-center text-white">
                                 <span class="material-symbols-outlined">mail</span>
                             </div>
                             <span class="text-white font-body-md text-lg">alex@prxcess.com</span>
                         </div>
-                        <div class="flex items-center gap-5 p-4 rounded-2xl hover:bg-white/5 transition-colors max-w-md border border-transparent hover:border-white/10">
-                            <div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+                        <div class="flex items-center gap-5 p-3 rounded-2xl max-w-md">
+                            <div class="w-12 h-12 rounded-full bg-[#0284c7] flex items-center justify-center text-white">
                                 <span class="material-symbols-outlined">location_on</span>
                             </div>
                             <span class="text-white font-body-md text-lg">London</span>
                         </div>
                     </div>
                 </div>
-                
-                <form class="space-y-5 bg-black/40 p-8 rounded-3xl border border-white/5 backdrop-blur-md" onsubmit="submitPitchForm(event)">
-                    <h3 class="text-xl text-white font-bold mb-6">Pitch your idea</h3>
+
+                <form class="space-y-5 bg-black/40 p-8 rounded-3xl border border-white/5" onsubmit="submitPitchForm(event)">
+                    <h3 class="text-xl text-white font-bold mb-4">Pitch your idea</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <input name="name" required class="w-full bg-surface/50 border border-white/10 rounded-xl px-5 py-4 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-on-surface-variant/50" placeholder="Your Name" type="text">
-                        <input name="email" required class="w-full bg-surface/50 border border-white/10 rounded-xl px-5 py-4 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-on-surface-variant/50" placeholder="Email Address" type="email">
+                        <input name="name" required class="w-full bg-surface/60 border border-white/10 rounded-xl px-5 py-4 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-on-surface-variant/50" placeholder="Your Name" type="text">
+                        <input name="email" required class="w-full bg-surface/60 border border-white/10 rounded-xl px-5 py-4 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-on-surface-variant/50" placeholder="Email Address" type="email">
                     </div>
-                    <textarea name="idea" required class="w-full bg-surface/50 border border-white/10 rounded-xl px-5 py-4 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-on-surface-variant/50 resize-none" placeholder="Tell us about your app idea" rows="4"></textarea>
-                    <button type="submit" class="w-full py-4 bg-white text-black font-bold rounded-xl hover:bg-primary hover:text-white transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(240,86,255,0.4)] flex justify-center items-center gap-2 group">
-                        Send Proposal <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">send</span>
+                    <textarea name="idea" required class="w-full bg-surface/60 border border-white/10 rounded-xl px-5 py-4 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-on-surface-variant/50 resize-none" placeholder="Tell us about your idea" rows="4"></textarea>
+                    <button type="submit" class="w-full py-4 bg-white text-black font-bold rounded-xl hover:bg-primary hover:text-white transition-colors flex justify-center items-center gap-2 group">
+                        Start a Conversation <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">send</span>
                     </button>
-                </form>
-
-                <script>
-                    function submitPitchForm(e) {
-                        e.preventDefault();
-                        const btn = e.target.querySelector('button[type="submit"]');
-                        const originalBtnContent = btn.innerHTML;
-                        btn.innerHTML = 'Sending...';
-                        btn.disabled = true;
-
-                        fetch("https://formsubmit.co/ajax/alex@prxcess.com", {
-                            method: "POST",
-                            headers: { 
-                                'Content-Type': 'application/json',
-                                'Accept': 'application/json'
-                            },
-                            body: JSON.stringify({
-                                name: e.target.name.value,
-                                email: e.target.email.value,
-                                idea: e.target.idea.value,
-                                _subject: "New App Pitch Submission!"
-                            })
-                        })
-                        .then(response => response.json())
-                        .then(data => {
-                            btn.innerHTML = 'Sent Successfully! <span class="material-symbols-outlined text-sm">check_circle</span>';
-                            e.target.reset();
-                            setTimeout(() => {
-                                btn.innerHTML = originalBtnContent;
-                                btn.disabled = false;
-                            }, 4000);
-                        })
-                        .catch(error => {
-                            btn.innerHTML = 'Error Sending. Try Again.';
-                            btn.disabled = false;
-                            setTimeout(() => {
-                                btn.innerHTML = originalBtnContent;
-                            }, 4000);
-                        });
-                    }
-                </script>
+                    </form>
             </div>
         </div>
     </div>
@@ -1257,192 +505,80 @@
 <!-- Footer -->
 <footer class="w-full py-12 border-t border-white/5 bg-surface relative z-10">
     <div class="flex flex-col md:flex-row justify-between items-center px-6 md:px-12 max-w-[1280px] mx-auto gap-8">
-        <div class="flex items-center gap-2.5">
-            <span class="font-display-lg text-2xl font-extrabold text-white">Prxcess<span class="text-primary">.</span></span>
-            <span class="font-label-sm text-[10px] uppercase tracking-widest text-on-surface-variant border border-white/15 bg-white/5 px-2 py-0.5 rounded-md">Group</span>
-        </div>
+        <a href="#top" class="font-display-lg text-2xl font-extrabold text-white">Prxcess<span class="text-primary">.</span></a>
         <div class="flex flex-wrap justify-center gap-8">
-            <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="#apps">Prxcess Apps</a>
-            <a class="text-on-surface-variant hover:text-[#fbbf24] transition-colors font-label-sm text-xs uppercase tracking-wider" href="puzzles/">Prxcess Puzzles</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="apps/">Prxcess Apps</a>
+            <a class="text-on-surface-variant hover:text-[#fbbf24] transition-colors font-label-sm text-xs uppercase tracking-wider" href="publishing/">Prxcess Publishing</a>
             <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="privacy/">Privacy Policy</a>
             <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="terms.html">Terms of Service</a>
         </div>
-        <div class="text-on-surface-variant font-label-sm text-xs opacity-60">
-            © 2026 Prxcess Group. All rights reserved.
+        <div class="text-on-surface-variant font-label-sm text-xs opacity-70 text-center md:text-right">
+            © 2026 Eshelby Strategic Holdings, trading as Prxcess Group. All rights reserved.
         </div>
     </div>
 </footer>
 
 <script>
-    // Lightweight Glass Card Spotlight (rAF-throttled)
-    document.querySelectorAll('.glass-card').forEach(card => {
-        let rafId = null;
-        card.addEventListener('pointermove', (e) => {
-            if (rafId) return;
-            rafId = requestAnimationFrame(() => {
-                const rect = card.getBoundingClientRect();
-                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-                rafId = null;
-            });
-        }, { passive: true });
-    });
+    function submitPitchForm(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        const originalBtnContent = btn.innerHTML;
+        btn.innerHTML = 'Sending...';
+        btn.disabled = true;
 
-    // Scroll Reveal Intersection Observer (snappy threshold)
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.08
-    };
+        fetch("https://formsubmit.co/ajax/alex@prxcess.com", {
+            method: "POST",
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+                name: e.target.name.value,
+                email: e.target.email.value,
+                idea: e.target.idea.value,
+                _subject: "New Prxcess Enquiry!"
+            })
+        })
+        .then(response => response.json())
+        .then(() => {
+            btn.innerHTML = 'Sent Successfully! <span class="material-symbols-outlined text-sm">check_circle</span>';
+            e.target.reset();
+            setTimeout(() => { btn.innerHTML = originalBtnContent; btn.disabled = false; }, 4000);
+        })
+        .catch(() => {
+            btn.innerHTML = 'Error Sending. Try Again.';
+            btn.disabled = false;
+            setTimeout(() => { btn.innerHTML = originalBtnContent; }, 4000);
+        });
+    }
 
-    const observer = new IntersectionObserver((entries, observer) => {
+    // Mobile burger menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const menuIcon = document.getElementById('mobile-menu-icon');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+        const closeMenu = () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            if (menuIcon) menuIcon.textContent = 'menu';
+        };
+        menuBtn.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+            if (menuIcon) menuIcon.textContent = isOpen ? 'close' : 'menu';
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', closeMenu));
+    }
+
+    // Snappy scroll reveal
+    const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('is-visible');
                 observer.unobserve(entry.target);
             }
         });
-    }, observerOptions);
+    }, { root: null, rootMargin: '0px', threshold: 0.08 });
 
-    document.querySelectorAll('.reveal').forEach((el) => {
-        observer.observe(el);
-    });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 </script>
-
-    <script>
-        const kindoImages = [
-            { src: "assets/kindo/screens/01-today.webp", title: "The family's day at a glance" },
-            { src: "assets/kindo/screens/02-child-page.webp", title: "A page each child can make their own" },
-            { src: "assets/kindo/screens/03-approvals.webp", title: "Parents approve chores in one tap" },
-            { src: "assets/kindo/screens/04-chores.webp", title: "Chores and stars for each child" },
-            { src: "assets/kindo/screens/05-rewards.webp", title: "Rewards to spend stars on" },
-            { src: "assets/kindo/screens/06-calendar.webp", title: "A shared family calendar" },
-            { src: "assets/kindo/screens/07-timers.webp", title: "Routines for mornings and bedtimes" },
-            { src: "assets/kindo/screens/08-shopping.webp", title: "A shared shopping list" },
-            { src: "assets/kindo/screens/09-recipes.webp", title: "Recipe finder" },
-            { src: "assets/kindo/screens/10-activities.webp", title: "100 activities to do together" },
-            { src: "assets/kindo/screens/11-games.webp", title: "Games to play together" },
-            { src: "assets/kindo/screens/12-evening.webp", title: "Dims itself in the evening" }
-        ];
-        let currentKindoIndex = 0;
-        
-        function setKindoImg(index) {
-            currentKindoIndex = index;
-            const main = document.getElementById('kindo-main-img');
-            main.src = kindoImages[index].src;
-            main.alt = 'Kindo: ' + kindoImages[index].title;
-            document.getElementById('kindo-caption').textContent = kindoImages[index].title;
-            
-            const thumbs = document.querySelectorAll('.kindo-thumb');
-            thumbs.forEach((thumb, i) => {
-                if(i === index) {
-                    thumb.classList.remove('border-transparent', 'hover:border-white/50');
-                    thumb.classList.add('border-primary');
-                } else {
-                    thumb.classList.add('border-transparent', 'hover:border-white/50');
-                    thumb.classList.remove('border-primary');
-                }
-            });
-        }
-        
-        function prevKindoImg() {
-            let newIndex = currentKindoIndex - 1;
-            if(newIndex < 0) newIndex = kindoImages.length - 1;
-            setKindoImg(newIndex);
-        }
-        
-        function nextKindoImg() {
-            let newIndex = currentKindoIndex + 1;
-            if(newIndex >= kindoImages.length) newIndex = 0;
-            setKindoImg(newIndex);
-        }
-
-        // SnapMo Carousel
-        const snapmoImages = [
-            { src: "assets/snapmo/1_snapmo_studio.png", title: "Animation Studio & Filmstrip" },
-            { src: "assets/snapmo/2_snapmo_intro_card.png", title: "Hollywood Title & Intro Scene" },
-            { src: "assets/snapmo/3_snapmo_screening_room.png", title: "Screening Room Playback" },
-            { src: "assets/snapmo/4_snapmo_music_sfx.png", title: "Soundtrack & SFX Studio" },
-            { src: "assets/snapmo/5_snapmo_export_celebration.png", title: "1080p Export & Celebration" }
-        ];
-        let currentSnapmoIndex = 0;
-        
-        function setSnapmoImg(index) {
-            currentSnapmoIndex = index;
-            const imgEl = document.getElementById('snapmo-main-img');
-            const titleEl = document.getElementById('snapmo-caption-title');
-            const counterEl = document.getElementById('snapmo-counter');
-            if(imgEl) imgEl.src = snapmoImages[index].src;
-            if(titleEl) titleEl.textContent = snapmoImages[index].title;
-            if(counterEl) counterEl.textContent = `${index + 1} / ${snapmoImages.length}`;
-            
-            const thumbs = document.querySelectorAll('.snapmo-thumb');
-            thumbs.forEach((thumb, i) => {
-                if(i === index) {
-                    thumb.classList.remove('border-transparent', 'hover:border-white/50');
-                    thumb.classList.add('border-[#f43f5e]');
-                } else {
-                    thumb.classList.add('border-transparent', 'hover:border-white/50');
-                    thumb.classList.remove('border-[#f43f5e]');
-                }
-            });
-        }
-        
-        function prevSnapmoImg() {
-            let newIndex = currentSnapmoIndex - 1;
-            if(newIndex < 0) newIndex = snapmoImages.length - 1;
-            setSnapmoImg(newIndex);
-        }
-        
-        function nextSnapmoImg() {
-            let newIndex = currentSnapmoIndex + 1;
-            if(newIndex >= snapmoImages.length) newIndex = 0;
-            setSnapmoImg(newIndex);
-        }
-
-        // MusiCool Carousel
-        const musicoolImages = [
-            { src: "assets/musicool/slide1_daily_training.png", title: "Daily Training & Skill Calibration" },
-            { src: "assets/musicool/slide2_games_library.png", title: "14-Game Arcade Catalog" },
-            { src: "assets/musicool/slide3_keyboard_staff.png", title: "Dual Grand Staff & Piano Visualizer" },
-            { src: "assets/musicool/slide4_sight_reading_highway.png", title: "Sight-Reading Highway Real-Time Lane" },
-            { src: "assets/musicool/slide5_achievements.png", title: "Achievement Sticker Album" }
-        ];
-        let currentMusicoolIndex = 0;
-        
-        function setMusicoolImg(index) {
-            currentMusicoolIndex = index;
-            const imgEl = document.getElementById('musicool-main-img');
-            const titleEl = document.getElementById('musicool-caption-title');
-            const counterEl = document.getElementById('musicool-counter');
-            if(imgEl) imgEl.src = musicoolImages[index].src;
-            if(titleEl) titleEl.textContent = musicoolImages[index].title;
-            if(counterEl) counterEl.textContent = `${index + 1} / ${musicoolImages.length}`;
-            
-            const thumbs = document.querySelectorAll('.musicool-thumb');
-            thumbs.forEach((thumb, i) => {
-                if(i === index) {
-                    thumb.classList.remove('border-transparent', 'hover:border-white/50');
-                    thumb.classList.add('border-[#00f0ff]');
-                } else {
-                    thumb.classList.add('border-transparent', 'hover:border-white/50');
-                    thumb.classList.remove('border-[#00f0ff]');
-                }
-            });
-        }
-        
-        function prevMusicoolImg() {
-            let newIndex = currentMusicoolIndex - 1;
-            if(newIndex < 0) newIndex = musicoolImages.length - 1;
-            setMusicoolImg(newIndex);
-        }
-        
-        function nextMusicoolImg() {
-            let newIndex = currentMusicoolIndex + 1;
-            if(newIndex >= musicoolImages.length) newIndex = 0;
-            setMusicoolImg(newIndex);
-        }
-    </script>
 </div>
 </body>
 </html>

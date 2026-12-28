@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prxcess Publishing — screen-free print books designed to get you off screens and keep your thinking skills sharp. Puzzles for Adults and Kids available via Amazon.">
+    <meta name="keywords" content="Prxcess, Prxcess Group, Prxcess Publishing, Prxcess Puzzles, Puzzle Books, Screen-Free Puzzles, Large Print Sudoku, Word Search Books, Best of British, Beside the Seaside, Football Puzzle Book, Video Games Puzzle Book, Amazon KDP">
+    <meta name="author" content="Prxcess Group">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://prxcess.com/publishing/">
+    <meta property="og:title" content="Prxcess Publishing | Off Screens. Sharp Minds.">
+    <meta property="og:description" content="Screen-free puzzle books for adults and kids — crafted to keep thinking skills sharp. All available to purchase via Amazon.">
+    <meta property="og:image" content="https://prxcess.com/assets/puzzles/puzzles-banner.webp">
+
+    <title>Prxcess Publishing | Off Screens. Sharp Minds.</title>
+    <link rel="icon" type="image/png" href="../favicon.png?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Geist:wght@400;500;700&family=Space+Mono:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+    try{
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+                "primary": "#f056ff",
+                "secondary": "#00f0ff",
+                "surface": "#080808",
+                "surface-variant": "#141414",
+                "on-surface": "#ffffff",
+                "on-surface-variant": "#a3a3a3",
+            },
+            fontFamily: {
+                "display-lg": ["Sora"],
+                "body-lg": ["Geist"],
+                "headline-lg": ["Sora"],
+                "headline-md": ["Sora"],
+                "body-md": ["Geist"],
+                "label-sm": ["Space Mono"]
+            }
+          }
+        }
+      }
+    }catch(_e){}
+    </script>
+    <style>
+        html, body { background-color: #080808; overflow-x: hidden; width: 100%; scroll-behavior: smooth; }
+        ::selection { background: rgba(245, 158, 11, 0.35); color: white; }
+
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(60% 45% at 15% 10%, rgba(220, 38, 38, 0.11), transparent 70%),
+                radial-gradient(50% 40% at 85% 25%, rgba(14, 165, 233, 0.11), transparent 70%),
+                radial-gradient(45% 40% at 50% 90%, rgba(245, 158, 11, 0.08), transparent 70%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 28px rgba(0, 0, 0, 0.32);
+        }
+
+        .text-gradient-publishing {
+            background: linear-gradient(135deg, #fbbf24, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .reveal { opacity: 0; transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-up { transform: translateY(20px); }
+        .reveal.is-visible { opacity: 1; transform: translate(0, 0); }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-surface antialiased bg-[#080808]">
+<div id="top" class="w-full overflow-x-hidden relative min-h-screen">
+
+<div class="ambient-bg"></div>
+<div class="fixed inset-0 z-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-md border-b border-white/5">
+    <div class="flex justify-between items-center h-20 px-6 md:px-12 max-w-[1280px] mx-auto">
+        <a href="../" class="font-display-lg text-2xl font-extrabold tracking-tighter text-white">Prxcess<span class="text-[#f59e0b]">.</span></a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center gap-8">
+            <a href="../apps/" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Apps</a>
+            <a href="#top" class="text-[#fbbf24] font-bold font-body-md hover:text-white transition-colors">Publishing</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <a href="../#contact" class="hidden md:inline-block bg-gradient-to-r from-[#f59e0b] to-[#ef4444] text-white px-6 py-2.5 rounded-full font-bold active:scale-95 hover:opacity-90 transition-all">
+                Contact
+            </a>
+            <!-- Mobile Burger Button -->
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden w-11 h-11 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                <span id="mobile-menu-icon" class="material-symbols-outlined text-2xl">menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-surface/95 backdrop-blur-lg">
+        <div class="flex flex-col px-6 py-4 space-y-1">
+            <a href="../apps/" class="mobile-nav-link py-3 px-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-white/5 transition-colors font-body-md">Apps</a>
+            <a href="#top" class="mobile-nav-link py-3 px-3 rounded-xl text-[#fbbf24] font-bold hover:bg-white/5 transition-colors font-body-md">Publishing</a>
+            <a href="../#contact" class="mobile-nav-link mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#f59e0b] to-[#ef4444] text-white font-bold text-center">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="relative pt-28 pb-10 md:pt-32 md:pb-12 z-10">
+    <div class="max-w-[1280px] mx-auto px-6 md:px-12">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <a href="../" class="inline-flex items-center gap-1.5 font-label-sm text-xs text-on-surface-variant hover:text-white bg-white/5 px-4 py-1.5 rounded-full border border-white/10 uppercase tracking-widest transition-colors">
+                <span class="material-symbols-outlined text-sm">arrow_back</span> Prxcess Group · Division 02
+            </a>
+            <span class="inline-flex items-center gap-2 font-label-sm text-[11px] bg-[#b45309] text-white px-3.5 py-1 rounded-full uppercase tracking-widest">
+                <span class="material-symbols-outlined text-sm">storefront</span> All Books Purchased via Amazon
+            </span>
+        </div>
+
+        <div class="glass-card rounded-[32px] overflow-hidden border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6)] mb-12">
+            <img src="../assets/puzzles/puzzles-banner.webp" alt="Prxcess Puzzles — A bit of everything, so you never get bored." class="w-full h-auto block object-cover" />
+        </div>
+
+        <div class="text-center max-w-3xl mx-auto">
+            <span class="inline-block font-label-sm text-xs text-[#fbbf24] uppercase tracking-widest mb-3">Prxcess Publishing</span>
+            <h1 class="font-display-lg text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-5 leading-tight">
+                Off Screens. <span class="text-gradient-publishing">Sharp Minds.</span>
+            </h1>
+            <p class="font-body-lg text-lg md:text-xl text-on-surface-variant leading-relaxed mb-8">
+                Print books designed to pull people off screens and keep thinking skills sharp. British spelling throughout, five difficulty levels, and full answers at the back — <strong class="text-white">all purchased via Amazon</strong>.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="#adults" class="px-5 py-2.5 rounded-full bg-[#b45309] text-white hover:bg-[#92400e] transition-colors text-sm font-semibold">Puzzles · Adults (4)</a>
+                <a href="#kids" class="px-5 py-2.5 rounded-full bg-[#0284c7] text-white hover:bg-[#0369a1] transition-colors text-sm font-semibold">Puzzles · Kids (4)</a>
+                <a href="#look-inside" class="px-5 py-2.5 rounded-full bg-[#262626] text-white hover:bg-[#333333] border border-white/15 transition-colors text-sm font-semibold">Look Inside</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Category: Puzzles -->
+<section id="puzzles" class="py-10 md:py-16 relative z-10">
+    <div class="max-w-[1280px] mx-auto px-6 md:px-12 space-y-24">
+
+        <!-- Sub-category 1: Adult Puzzles -->
+        <div id="adults" class="pt-24 -mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-white/10">
+                <div>
+                    <span class="inline-block font-label-sm text-xs text-[#fbbf24] uppercase tracking-widest mb-2">Puzzles · Large Print</span>
+                    <h2 class="font-display-lg text-3xl md:text-4xl text-white font-bold">Adults</h2>
+                    <p class="text-on-surface-variant mt-1.5 text-sm md:text-base">100 puzzles · 134 large-print pages · Easy to very hard. <span class="text-emerald-300 font-semibold">Best of British</span> is publishing now — Amazon link coming shortly.</p>
+                </div>
+                <span class="font-label-sm text-xs text-white/55 uppercase tracking-wider">4 Books</span>
+            </div>
+            <div id="adults-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+
+        <!-- Sub-category 2: Kids Puzzles -->
+        <div id="kids" class="pt-24 -mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-white/10">
+                <div>
+                    <span class="inline-block font-label-sm text-xs text-[#38bdf8] uppercase tracking-widest mb-2">Puzzles · Ages 6–9</span>
+                    <h2 class="font-display-lg text-3xl md:text-4xl text-white font-bold">Kids</h2>
+                    <p class="text-on-surface-variant mt-1.5 text-sm md:text-base">60 screen-free puzzles per book with mazes, codes, quizzes, and colouring. <span class="text-emerald-300 font-semibold">Best of British (Kids)</span> is publishing now — Amazon link coming shortly.</p>
+                </div>
+                <span class="font-label-sm text-xs text-white/55 uppercase tracking-wider">4 Books</span>
+            </div>
+            <div id="kids-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+
+        <div class="glass-card rounded-2xl px-6 py-4 border-white/10 flex flex-wrap items-center justify-between gap-3 text-sm text-on-surface-variant">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[#fbbf24] text-base">auto_awesome</span> More themes already in development — including <strong class="text-white">London</strong>.</span>
+            <span class="font-label-sm text-[11px] uppercase tracking-wider text-white/60">Author: Prxcess Puzzles</span>
+        </div>
+    </div>
+</section>
+
+<!-- Look Inside Spread -->
+<section id="look-inside" class="py-14 md:py-20 relative z-10 border-t border-white/5 pt-24 -mt-12">
+    <div class="max-w-[1280px] mx-auto px-6 md:px-12">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal reveal-up">
+            <span class="inline-block font-label-sm text-xs text-[#38bdf8] uppercase tracking-widest mb-2">Inside the Pages</span>
+            <h2 class="font-display-lg text-3xl md:text-4xl text-white font-bold">Clear Grids. Zero Clutter.</h2>
+            <p class="text-on-surface-variant mt-3">Big, spacious layouts so every clue is a pleasure to solve with a pen or pencil.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+            <div class="lg:col-span-7 glass-card rounded-3xl overflow-hidden border-white/10 reveal reveal-up flex flex-col">
+                <img src="../assets/puzzles/open-book.webp" alt="Open spread of Best of British puzzle book showing Teatime word search and Nine lives sudoku" class="w-full h-full object-cover min-h-[260px]" />
+                <div class="px-5 py-3.5 bg-black/70 border-t border-white/10 flex items-center justify-between text-xs">
+                    <span class="text-white font-semibold">Best of British · Sample Spread</span>
+                    <span class="font-label-sm text-[#fbbf24]">Teatime &amp; Nine lives</span>
+                </div>
+            </div>
+            <div class="lg:col-span-5 glass-card rounded-3xl overflow-hidden border-white/10 reveal reveal-up flex flex-col">
+                <img src="../assets/puzzles/seaside-trio.webp" alt="Beside the Seaside series — Kids and Adults Large Print editions" class="w-full h-full object-cover min-h-[260px]" />
+                <div class="px-5 py-3.5 bg-black/70 border-t border-white/10 flex items-center justify-between text-xs">
+                    <span class="text-white font-semibold">Family Series Lineup</span>
+                    <span class="font-label-sm text-[#38bdf8]">Kids &amp; Adults</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-white/5 bg-surface relative z-10 mt-10">
+    <div class="flex flex-col md:flex-row justify-between items-center px-6 md:px-12 max-w-[1280px] mx-auto gap-8">
+        <a href="../" class="flex items-center gap-2.5">
+            <span class="font-display-lg text-2xl font-extrabold text-white">Prxcess<span class="text-primary">.</span></span>
+            <span class="font-label-sm text-[10px] uppercase tracking-widest text-on-surface-variant border border-white/15 bg-white/5 px-2 py-0.5 rounded-md">Group</span>
+        </a>
+        <div class="flex flex-wrap justify-center gap-8">
+            <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="../apps/">Prxcess Apps</a>
+            <a class="text-[#fbbf24] hover:text-white transition-colors font-label-sm text-xs uppercase tracking-wider" href="#top">Prxcess Publishing</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="../privacy/">Privacy Policy</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="../terms.html">Terms of Service</a>
+        </div>
+        <div class="text-on-surface-variant font-label-sm text-xs opacity-70 text-center md:text-right">
+            © 2026 Eshelby Strategic Holdings, trading as Prxcess Group. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+    const ADULT_BOOKS = [
+        {
+            theme: "Best of British",
+            badge: "Large Print",
+            accent: "#f87171",
+            img: "../assets/puzzles/best-of-british-book.webp",
+            puzzles: 100,
+            pages: 134,
+            level: "Easy → Very hard",
+            status: "publishing",
+            summary: "Word searches, sudoku, secret codes, word fits, scrambles, and quizzes."
+        },
+        {
+            theme: "Beside the Seaside",
+            badge: "Large Print",
+            accent: "#2dd4bf",
+            img: "../assets/puzzles/Beside-the-Seaside-adults-picture.webp",
+            puzzles: 100,
+            pages: 134,
+            level: "Easy → Very hard",
+            summary: "Coastal word searches, sudoku, sea sayings in code, word fits, and quizzes."
+        },
+        {
+            theme: "Football",
+            badge: "Large Print",
+            accent: "#4ade80",
+            img: "../assets/puzzles/Football-adults-picture.webp",
+            puzzles: 100,
+            pages: 134,
+            level: "Easy → Very hard",
+            summary: "Matchday word searches, sudoku, football sayings in code, and trivia quizzes."
+        },
+        {
+            theme: "Video Games",
+            badge: "Large Print",
+            accent: "#c084fc",
+            img: "../assets/puzzles/Video-Games-adults-picture.webp",
+            puzzles: 100,
+            pages: 134,
+            level: "Easy → Very hard",
+            summary: "Gaming word searches, sudoku, gamers’ sayings in code, and quizzes."
+        }
+    ];
+
+    const KIDS_BOOKS = [
+        {
+            theme: "Best of British",
+            badge: "Kids Ages 6–9",
+            accent: "#38bdf8",
+            img: "../assets/puzzles/Best-of-British-kids-picture.webp",
+            puzzles: 60,
+            pages: 90,
+            level: "Easy → Super hard",
+            status: "publishing",
+            summary: "Word searches, mazes, number puzzles, joke codes, scrambles, quizzes, and pictures to colour."
+        },
+        {
+            theme: "Beside the Seaside",
+            badge: "Kids Ages 6–9",
+            accent: "#38bdf8",
+            img: "../assets/puzzles/Beside-the-Seaside-kids-picture.webp",
+            puzzles: 60,
+            pages: 90,
+            level: "Easy → Super hard",
+            summary: "Beachy word searches, mazes, number puzzles, joke codes, scrambles, and pictures to colour."
+        },
+        {
+            theme: "Football",
+            badge: "Kids Ages 6–9",
+            accent: "#4ade80",
+            img: "../assets/puzzles/Football-kids-picture.webp",
+            puzzles: 60,
+            pages: 90,
+            level: "Easy → Super hard",
+            summary: "Football word searches, mazes, number puzzles, joke codes, scrambles, and pictures to colour."
+        },
+        {
+            theme: "Video Games",
+            badge: "Kids Ages 6–9",
+            accent: "#c084fc",
+            img: "../assets/puzzles/Video-Games-kids-picture.webp",
+            puzzles: 60,
+            pages: 90,
+            level: "Easy → Super hard",
+            summary: "Gamer word searches, mazes, number puzzles, joke codes, scrambles, and pictures to colour."
+        }
+    ];
+
+    function cardHTML(b) {
+        const badgeHTML = b.status === 'publishing'
+            ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#059669] text-white font-semibold">
+                   <span class="material-symbols-outlined text-sm">schedule</span> Publishing Now
+               </span>`
+            : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/80 font-semibold">
+                   <span class="material-symbols-outlined text-sm text-[#fbbf24]">storefront</span> Via Amazon
+               </span>`;
+        return `
+            <article class="glass-card rounded-3xl flex flex-col border-white/10 hover:border-white/25 transition-all duration-200 hover:-translate-y-1">
+                <div class="bg-[#edf1f5] aspect-square overflow-hidden flex items-center justify-center p-4">
+                    <img src="${b.img}" alt="${b.theme} puzzle book for ${b.badge}" loading="lazy" class="w-full h-full object-contain" />
+                </div>
+                <div class="p-5 flex flex-col flex-1">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="font-label-sm text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 border border-white/10" style="color:${b.accent}">${b.badge}</span>
+                        <span class="font-label-sm text-[10px] text-white/55">${b.pages} pp</span>
+                    </div>
+                    <h3 class="font-headline-lg text-xl text-white font-bold mb-1.5">${b.theme}</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed mb-5 flex-1">${b.summary}</p>
+                    <div class="flex items-center justify-between gap-2 pt-4 border-t border-white/10 text-xs">
+                        <div>
+                            <span class="text-white font-bold">${b.puzzles} puzzles</span>
+                            <span class="text-white/45 block">${b.level}</span>
+                        </div>
+                        ${badgeHTML}
+                    </div>
+                </div>
+            </article>
+        `;
+    }
+
+    document.getElementById('adults-grid').innerHTML = ADULT_BOOKS.map(cardHTML).join('');
+    document.getElementById('kids-grid').innerHTML = KIDS_BOOKS.map(cardHTML).join('');
+
+    // Mobile burger menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const menuIcon = document.getElementById('mobile-menu-icon');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+        const closeMenu = () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            if (menuIcon) menuIcon.textContent = 'menu';
+        };
+        menuBtn.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+            if (menuIcon) menuIcon.textContent = isOpen ? 'close' : 'menu';
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { root: null, rootMargin: '0px', threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>
+</div>
+</body>
+</html>
