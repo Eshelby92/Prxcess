@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Prxcess is a high-performance studio crafting high-velocity cross-platform applications for the next generation of digital pioneers.">
-    <meta name="keywords" content="Prxcess, Prxcess Apps, Mobile App Development, Cross-Platform Apps, React Native, Firebase, SnapMo, MusiCool, Kindo, Investor Platform, Shunkwiler Estimating Studio, Turnstyle, Sounds Like Decode The Phrase, BrewBalance, ProTouch Academy, Kids Educational Apps">
-    <meta name="author" content="Prxcess Studio">
+    <meta name="description" content="Prxcess is the umbrella group behind Prxcess Apps (software, utilities &amp; digital games) and Prxcess Puzzles (physical puzzle books &amp; card games on Amazon).">
+    <meta name="keywords" content="Prxcess, Prxcess Group, Prxcess Apps, Prxcess Puzzles, Mobile App Development, Browser Puzzles, Word Games, React Native, Firebase, SnapMo, MusiCool, Kindo, Investor Platform, Shunkwiler Estimating Studio, Turnstyle, Sounds Like Decode The Phrase, BrewBalance, ProTouch Academy">
+    <meta name="author" content="Prxcess Group">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://prxcess.com/">
-    <meta property="og:title" content="Prxcess Apps | Digital Superpowers">
-    <meta property="og:description" content="Prxcess is a high-performance studio crafting high-velocity applications for the next generation of digital pioneers.">
+    <meta property="og:title" content="Prxcess | Apps, Puzzles &amp; Digital Superpowers">
+    <meta property="og:description" content="Prxcess is the umbrella group behind Prxcess Apps and Prxcess Puzzles — crafting high-velocity applications and clever interactive games.">
     <meta property="og:image" content="https://prxcess.com/Prxcess_Header_Image_compressed.jpg">
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://prxcess.com/">
-    <meta property="twitter:title" content="Prxcess Apps | Digital Superpowers">
-    <meta property="twitter:description" content="Prxcess is a high-performance studio crafting high-velocity applications for the next generation of digital pioneers.">
+    <meta property="twitter:title" content="Prxcess | Apps, Puzzles &amp; Digital Superpowers">
+    <meta property="twitter:description" content="Prxcess is the umbrella group behind Prxcess Apps and Prxcess Puzzles — crafting high-velocity applications and clever interactive games.">
     <meta property="twitter:image" content="https://prxcess.com/Prxcess_Header_Image_compressed.jpg">
 
-    <title>Prxcess Apps | Digital Superpowers</title>
+    <title>Prxcess | Apps, Puzzles &amp; Digital Superpowers</title>
     <link rel="icon" type="image/png" href="favicon.png?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Geist:wght@400;500;700&family=Space+Mono:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -110,16 +110,35 @@
             background-clip: text;
         }
 
-        /* Scroll Reveal System */
-        .reveal { opacity: 0; transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
-        .reveal-up { transform: translateY(50px); }
-        .reveal-left { transform: translateX(-50px); }
-        .reveal-right { transform: translateX(50px); }
+        .text-gradient-puzzle {
+            background: linear-gradient(135deg, #f59e0b, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scroll Reveal System (snappy & GPU-friendly) */
+        .reveal { opacity: 0; transition: opacity 0.45s ease-out, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-up { transform: translateY(24px); }
+        .reveal-left { transform: translateX(-24px); }
+        .reveal-right { transform: translateX(24px); }
         .reveal.is-visible { opacity: 1; transform: translate(0, 0); }
         
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
-        .delay-300 { transition-delay: 300ms; }
+        .delay-100 { transition-delay: 80ms; }
+        .delay-200 { transition-delay: 140ms; }
+        .delay-300 { transition-delay: 200ms; }
+
+        /* Lightweight static ambient background (replaces heavy moving blur blob) */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(55% 40% at 15% 15%, rgba(240, 86, 255, 0.14), transparent 70%),
+                radial-gradient(50% 40% at 85% 25%, rgba(0, 240, 255, 0.11), transparent 70%),
+                radial-gradient(45% 40% at 50% 90%, rgba(157, 0, 255, 0.09), transparent 70%);
+        }
 
         @keyframes shimmer {
             100% { transform: translateX(100%); }
@@ -134,8 +153,8 @@
 <body class="font-body-md text-body-md text-on-surface antialiased bg-[#080808]">
 <div id="top" class="w-full overflow-x-hidden relative min-h-screen">
 
-<!-- Dynamic Mouse Follower Blob -->
-<div id="bgtrailer" class="fixed w-[600px] h-[600px] rounded-full bg-gradient-to-r from-primary/20 to-secondary/20 blur-[120px] opacity-0 md:opacity-40 pointer-events-none z-0 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-1000"></div>
+<!-- Lightweight Static Ambient Background -->
+<div class="ambient-bg"></div>
 
 <!-- Background Grid Pattern -->
 <div class="fixed inset-0 z-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 30px 30px;"></div>
@@ -143,13 +162,17 @@
 <!-- TopNavBar -->
 <nav class="fixed top-0 w-full z-50 bg-surface/30 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
     <div class="flex justify-between items-center h-20 px-6 md:px-12 max-w-[1280px] mx-auto">
-        <a href="#top" class="font-display-lg text-2xl font-extrabold tracking-tighter text-white">Prxcess<span class="text-primary">.</span></a>
+        <a href="#top" class="flex items-center gap-2.5 group">
+            <span class="font-display-lg text-2xl font-extrabold tracking-tighter text-white">Prxcess<span class="text-primary">.</span></span>
+            <span class="hidden sm:inline-block font-label-sm text-[10px] uppercase tracking-widest text-on-surface-variant border border-white/15 bg-white/5 px-2 py-0.5 rounded-md">Group</span>
+        </a>
         
         <!-- Desktop Navigation -->
-        <div class="hidden md:flex items-center gap-10">
+        <div class="hidden md:flex items-center gap-8">
+            <a href="#divisions" class="text-on-surface-variant hover:text-white transition-colors font-body-md">Divisions</a>
             <a href="#apps" class="text-primary font-bold font-body-md hover:text-white transition-colors">Apps</a>
+            <a href="puzzles/" class="text-[#f59e0b] font-bold font-body-md hover:text-white transition-colors">Puzzles</a>
             <a href="#capabilities" class="text-on-surface-variant hover:text-white transition-colors font-body-md">Capabilities</a>
-            <a href="#contact" class="text-on-surface-variant hover:text-white transition-colors font-body-md">Contact</a>
         </div>
         
         <a href="#contact" class="bg-gradient-to-r from-primary to-primary-container text-white px-6 py-2.5 rounded-full font-bold active:scale-95 hover:scale-105 hover:shadow-[0_0_20px_rgba(240,86,255,0.4)] transition-all duration-300">
@@ -162,17 +185,20 @@
 <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden z-10">
     <div class="relative z-10 max-w-[1280px] mx-auto px-6 text-center flex flex-col items-center">
         <span class="reveal reveal-up inline-block font-label-sm text-xs text-secondary bg-secondary/10 px-5 py-2 rounded-full border border-secondary/30 mb-8 uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(0,240,255,0.15)]">
-            Evolution in Development
+            The Prxcess Group
         </span>
         <h1 class="reveal reveal-up delay-100 font-display-lg text-5xl md:text-7xl lg:text-8xl mb-6 leading-tight text-white font-extrabold tracking-tight">
             Engineering <br> <span class="text-gradient-primary">Digital Superpowers</span>
         </h1>
         <p class="reveal reveal-up delay-200 font-body-lg text-lg md:text-xl text-on-surface-variant max-w-2xl mx-auto mb-10 leading-relaxed">
-            Prxcess is a high-performance studio crafting high-velocity applications for the next generation of digital pioneers.
+            Prxcess is the umbrella group powering focused digital and physical divisions — from high-utility apps and interactive games to puzzle books and card games.
         </p>
-        <div class="reveal reveal-up delay-300 flex flex-col md:flex-row gap-4 justify-center items-center w-full max-w-md mx-auto">
-            <a href="#apps" class="w-full md:w-auto px-8 py-4 bg-white text-black rounded-xl font-bold text-lg hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:scale-105 transition-all active:scale-95 flex items-center justify-center gap-2">
-                View Apps <span class="material-symbols-outlined">arrow_forward</span>
+        <div class="reveal reveal-up delay-300 flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-xl mx-auto">
+            <a href="#apps" class="w-full sm:w-auto px-8 py-4 bg-white text-black rounded-xl font-bold text-lg hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:scale-105 transition-all active:scale-95 flex items-center justify-center gap-2">
+                Prxcess Apps <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+            <a href="puzzles/" class="w-full sm:w-auto px-8 py-4 bg-[#f59e0b]/15 text-[#fbbf24] border border-[#f59e0b]/40 rounded-xl font-bold text-lg hover:bg-[#f59e0b]/25 hover:border-[#f59e0b]/70 hover:scale-105 transition-all active:scale-95 flex items-center justify-center gap-2 backdrop-blur-md">
+                Prxcess Puzzles <span class="material-symbols-outlined">extension</span>
             </a>
         </div>
     </div>
@@ -180,6 +206,66 @@
     <!-- Decorative Elements -->
     <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
         <span class="material-symbols-outlined text-white text-3xl">keyboard_double_arrow_down</span>
+    </div>
+</section>
+
+<!-- Divisions Section -->
+<section id="divisions" class="pt-24 pb-8 md:pt-32 md:pb-12 relative z-10">
+    <div class="max-w-[1280px] mx-auto px-6 md:px-12">
+        <div class="text-center mb-14 reveal reveal-up">
+            <span class="inline-block font-label-sm text-xs text-secondary bg-secondary/10 px-4 py-1.5 rounded-full border border-secondary/25 mb-5 uppercase tracking-widest">Group Architecture</span>
+            <h2 class="font-display-lg text-4xl md:text-5xl text-white font-bold tracking-tight">One Group. <span class="text-gradient-primary">Two Divisions.</span></h2>
+            <p class="text-on-surface-variant font-body-lg text-lg max-w-2xl mx-auto mt-4">Prxcess operates as the parent alias for distinct product arms — designed to expand cleanly as new ventures launch.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Division 1: Prxcess Apps -->
+            <a href="#apps" class="glass-card rounded-[32px] p-8 md:p-12 border-white/10 hover:border-primary/50 transition-all duration-500 group reveal reveal-left flex flex-col justify-between">
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-8">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-secondary p-[1px] shadow-[0_0_25px_rgba(240,86,255,0.25)]">
+                            <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary text-3xl">apps</span>
+                            </div>
+                        </div>
+                        <span class="font-label-sm text-[11px] uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/30">9 Active Apps</span>
+                    </div>
+                    <h3 class="font-display-lg text-3xl text-white font-bold mb-3">Prxcess <span class="text-gradient-primary">Apps</span></h3>
+                    <p class="text-on-surface-variant font-body-md text-base leading-relaxed mb-8">
+                        High-utility mobile and web software plus interactive digital games — from family companions, kids studios, and puzzle web apps to property fintech and AI estimating platforms.
+                    </p>
+                </div>
+                <div class="relative z-10 flex items-center justify-between pt-6 border-t border-white/10">
+                    <span class="text-sm font-bold text-white group-hover:text-primary transition-colors">Explore Apps</span>
+                    <span class="material-symbols-outlined text-primary group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Division 2: Prxcess Puzzles -->
+            <a href="puzzles/" class="glass-card rounded-[32px] p-8 md:p-12 border-white/10 hover:border-[#f59e0b]/50 transition-all duration-300 group reveal reveal-right flex flex-col justify-between">
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-8">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#f59e0b] to-[#ec4899] p-[1px] shadow-[0_0_25px_rgba(245,158,11,0.25)]">
+                            <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[#fbbf24] text-3xl">extension</span>
+                            </div>
+                        </div>
+                        <span class="font-label-sm text-[11px] uppercase tracking-widest text-[#fbbf24] bg-[#f59e0b]/10 px-3 py-1 rounded-full border border-[#f59e0b]/30">Amazon · Physical</span>
+                    </div>
+                    <h3 class="font-display-lg text-3xl text-white font-bold mb-3">Prxcess <span class="text-gradient-puzzle">Puzzles</span></h3>
+                    <p class="text-on-surface-variant font-body-md text-base leading-relaxed mb-6">
+                        Physical puzzle books and tabletop card games — featuring <em>Best of British</em> and the <em>Beside the Seaside</em> word search series, launching soon on Amazon.
+                    </p>
+                    <div class="rounded-2xl overflow-hidden border border-white/10 mb-6">
+                        <img src="assets/puzzles/banner.webp" alt="Prxcess Puzzles book lineup" class="w-full h-36 object-cover object-center group-hover:scale-[1.03] transition-transform duration-300" />
+                    </div>
+                </div>
+                <div class="relative z-10 flex items-center justify-between pt-6 border-t border-white/10">
+                    <span class="text-sm font-bold text-white group-hover:text-[#fbbf24] transition-colors">Explore Puzzles</span>
+                    <span class="material-symbols-outlined text-[#fbbf24] group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+        </div>
     </div>
 </section>
 
@@ -223,12 +309,13 @@
     </div>
 </section>
 
-<!-- Featured Apps Section -->
+<!-- Prxcess Apps Section -->
 <section id="apps" class="py-24 md:py-32 relative z-10">
     <div class="max-w-[1280px] mx-auto px-6 md:px-12">
         <div class="mb-24 text-center reveal reveal-up">
-            <h2 class="font-display-lg text-4xl md:text-5xl text-white mb-4 font-bold">Featured <span class="text-gradient-primary">Apps</span></h2>
-            <p class="text-on-surface-variant font-body-lg text-lg max-w-2xl mx-auto mb-10">A showcase of high-performance, beautiful mobile applications engineered for the future.</p>
+            <span class="inline-block font-label-sm text-xs text-primary bg-primary/10 px-4 py-1.5 rounded-full border border-primary/25 mb-5 uppercase tracking-widest">Division 01</span>
+            <h2 class="font-display-lg text-4xl md:text-5xl text-white mb-4 font-bold">Prxcess <span class="text-gradient-primary">Apps</span></h2>
+            <p class="text-on-surface-variant font-body-lg text-lg max-w-2xl mx-auto mb-10">Utility-first mobile and web applications engineered for families, creators, and high-growth businesses.</p>
             
             <!-- App Navigation Pills (descending completion order) -->
             <div class="flex flex-wrap justify-center gap-3 md:gap-4 max-w-5xl mx-auto">
@@ -714,26 +801,23 @@
 
         <!-- App 6: Turnstyle (70%) -->
         <div id="app-turnstyle" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-32 pt-24 -mt-24">
-            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-start order-2 lg:order-1 group reveal reveal-left">
+            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-start order-2 lg:order-1 reveal reveal-left">
                 <div class="relative w-full max-w-3xl">
-                    <div class="absolute inset-0 bg-[#f59e0b]/20 blur-[100px] rounded-full scale-110 group-hover:bg-[#38bdf8]/25 transition-colors duration-700"></div>
-                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden float-animation border-[#f59e0b]/30 shadow-[0_0_50px_rgba(0,0,0,0.55)] group-hover:scale-[1.02] transition-transform duration-500 bg-[#0b1120] p-5 md:p-7 flex flex-col justify-between">
-                        <!-- Top Tactical Header -->
+                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden border-[#f59e0b]/35 bg-[#0b1120] p-5 md:p-7 flex flex-col justify-between transition-transform duration-300 hover:scale-[1.01]">
                         <div class="flex items-center justify-between border-b border-slate-700/70 pb-3">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                                 <span class="font-label-sm text-xs font-bold text-amber-400 tracking-wider uppercase">TURNSTYLE // LIVE SYNC</span>
                             </div>
                             <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 font-label-sm text-[10px]">2-PLAYER CO-OP</span>
                         </div>
-                        <!-- Signal Tuner Visual -->
                         <div class="my-auto py-3 space-y-4">
                             <div class="grid grid-cols-7 gap-1.5">
                                 <div class="h-1.5 rounded-full bg-emerald-400"></div>
                                 <div class="h-1.5 rounded-full bg-emerald-400"></div>
                                 <div class="h-1.5 rounded-full bg-emerald-400"></div>
                                 <div class="h-1.5 rounded-full bg-emerald-400"></div>
-                                <div class="h-1.5 rounded-full bg-amber-400 animate-pulse"></div>
+                                <div class="h-1.5 rounded-full bg-amber-400"></div>
                                 <div class="h-1.5 rounded-full bg-slate-700"></div>
                                 <div class="h-1.5 rounded-full bg-slate-700"></div>
                             </div>
@@ -755,7 +839,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- Bottom Feature Strip -->
                         <div class="flex items-center justify-between text-[11px] text-slate-300 border-t border-slate-800 pt-3">
                             <span>3D Card Flip · Signal Tuning · Host Control</span>
                             <span class="font-label-sm text-amber-400 font-bold">7 PHASES</span>
@@ -766,13 +849,13 @@
 
             <div class="lg:col-span-5 space-y-8 order-1 lg:order-2 reveal reveal-right">
                 <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#f59e0b] to-[#38bdf8] p-[1px] shadow-[0_0_30px_rgba(245,158,11,0.35)]">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#f59e0b] to-[#38bdf8] p-[1px]">
                         <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
                             <span class="material-symbols-outlined text-[#f59e0b] text-3xl" style="font-variation-settings: 'FILL' 1;">vpn_key</span>
                         </div>
                     </div>
                     <div>
-                        <span class="inline-block font-label-sm text-[11px] text-[#f59e0b] bg-[#f59e0b]/10 px-3 py-0.5 rounded-full border border-[#f59e0b]/30 uppercase tracking-widest mb-1">Puzzle Minigame</span>
+                        <span class="inline-block font-label-sm text-[11px] text-[#f59e0b] bg-[#f59e0b]/10 px-3 py-0.5 rounded-full border border-[#f59e0b]/30 uppercase tracking-widest mb-1">Interactive Game App</span>
                         <h2 class="font-headline-lg text-4xl text-white font-bold">Turnstyle</h2>
                     </div>
                 </div>
@@ -781,9 +864,9 @@
                     <p class="font-body-lg text-lg text-on-surface-variant leading-relaxed">A mobile-first, 7-phase escape-room minigame designed for two players on separate devices. Powered by dual-relay WebSocket MQTT sync, it blends interactive 3D card inspection, cipher decoding, tactile analog signal tuning, and synchronized dual-key release.</p>
                 </div>
                 
-                <div class="glass-card p-4 rounded-xl inline-block border-[#f59e0b]/30 hover:border-[#f59e0b]/60 hover:shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all group w-full max-w-sm">
+                <div class="glass-card p-4 rounded-xl inline-block border-[#f59e0b]/30 w-full max-w-sm">
                     <div class="flex items-center gap-4 mb-3">
-                        <span class="material-symbols-outlined text-[#f59e0b] text-3xl group-hover:scale-110 transition-transform">sports_esports</span>
+                        <span class="material-symbols-outlined text-[#f59e0b] text-3xl">sports_esports</span>
                         <div>
                             <p class="font-label-sm text-xs text-[#f59e0b] font-bold uppercase tracking-wider mb-0.5">Playable Build</p>
                             <p class="font-body-md text-sm font-bold text-white">Single-File Zero-Install Web Game</p>
@@ -836,9 +919,9 @@
                     <p class="font-body-lg text-lg text-on-surface-variant leading-relaxed">A sleek, modern mobile application designed to help users understand how their daily caffeine habits impact their sleep quality. Log your intake, scan items, and find nearby coffee shops.</p>
                 </div>
                 
-                <div class="glass-card p-4 rounded-xl inline-block border-[#ffb000]/30 hover:border-[#ffb000]/60 hover:shadow-[0_0_20px_rgba(255,176,0,0.2)] transition-all group w-full max-w-sm">
+                <div class="glass-card p-4 rounded-xl inline-block border-[#ffb000]/30 w-full max-w-sm">
                     <div class="flex items-center gap-4 mb-3">
-                        <span class="material-symbols-outlined text-[#ffb000] text-3xl group-hover:scale-110 transition-transform">public</span>
+                        <span class="material-symbols-outlined text-[#ffb000] text-3xl">public</span>
                         <div>
                             <p class="font-label-sm text-xs text-[#ffb000] uppercase tracking-wider mb-1">Pre-Production</p>
                             <p class="font-body-md text-sm font-bold text-white"><a href="https://brewbalance-6c77b.web.app" target="_blank" class="hover:underline">Live Web App</a></p>
@@ -863,11 +946,10 @@
                     </div>
                 </div>
             </div>
-            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-end group reveal reveal-right">
+            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-end reveal reveal-right">
                 <div class="relative w-full max-w-3xl">
-                    <div class="absolute inset-0 bg-[#ffb000]/20 blur-[100px] rounded-full scale-110 group-hover:bg-[#ffb000]/40 transition-colors duration-700"></div>
-                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden float-animation-delayed border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] group-hover:scale-[1.02] transition-transform duration-500">
-                        <img src="assets/brewbalance_mockup.png" class="w-full h-full object-cover object-center transition-all duration-500" alt="BrewBalance Mockup" />
+                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden border-white/10 transition-transform duration-300 hover:scale-[1.01]">
+                        <img src="assets/brewbalance_mockup.png" class="w-full h-full object-cover object-center" alt="BrewBalance Mockup" />
                     </div>
                 </div>
             </div>
@@ -875,16 +957,13 @@
 
         <!-- App 8: Sounds Like: Decode The Phrase (35%) -->
         <div id="app-soundslike" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-32 pt-24 -mt-24">
-            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-start order-2 lg:order-1 group reveal reveal-left">
+            <div class="lg:col-span-7 flex flex-col justify-center lg:justify-start order-2 lg:order-1 reveal reveal-left">
                 <div class="relative w-full max-w-3xl">
-                    <div class="absolute inset-0 bg-[#a855f7]/25 blur-[100px] rounded-full scale-110 group-hover:bg-[#ec4899]/25 transition-colors duration-700"></div>
-                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden float-animation border-[#a855f7]/30 shadow-[0_0_50px_rgba(0,0,0,0.55)] group-hover:scale-[1.02] transition-transform duration-500 bg-gradient-to-br from-[#160b24] via-[#1f1033] to-[#0f081a] p-6 md:p-8 flex flex-col justify-between">
-                        <!-- Top Bar -->
+                    <div class="relative glass-card aspect-video rounded-2xl overflow-hidden border-[#a855f7]/35 bg-gradient-to-br from-[#160b24] via-[#1f1033] to-[#0f081a] p-6 md:p-8 flex flex-col justify-between transition-transform duration-300 hover:scale-[1.01]">
                         <div class="flex items-center justify-between">
                             <span class="px-3 py-1 rounded-full bg-[#a855f7]/20 border border-[#a855f7]/40 text-[#d8b4fe] font-label-sm text-[10px] uppercase tracking-wider">Phonetic Word Game</span>
                             <span class="font-label-sm text-xs text-[#f472b6] font-bold">SOUND IT OUT 🔊</span>
                         </div>
-                        <!-- Clue Display -->
                         <div class="my-auto text-center space-y-5">
                             <div class="flex flex-wrap justify-center gap-2 md:gap-3">
                                 <span class="px-4 py-2.5 rounded-xl bg-white/10 border border-[#a855f7]/40 text-white font-display-lg font-extrabold text-xl md:text-2xl tracking-wide shadow-inner">WUN</span>
@@ -900,7 +979,6 @@
                                 _ _ _ &nbsp; _ _ _ _ &nbsp; _ _ _ _
                             </div>
                         </div>
-                        <!-- Footer -->
                         <div class="flex items-center justify-between text-[11px] text-white/60 border-t border-white/10 pt-3">
                             <span>Daily Challenges · Streak Tracking</span>
                             <span class="font-label-sm text-[#d8b4fe]">IN DEVELOPMENT</span>
@@ -911,13 +989,13 @@
 
             <div class="lg:col-span-5 space-y-8 order-1 lg:order-2 reveal reveal-right">
                 <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#a855f7] to-[#ec4899] p-[1px] shadow-[0_0_30px_rgba(168,85,247,0.35)]">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#a855f7] to-[#ec4899] p-[1px]">
                         <div class="w-full h-full bg-surface rounded-2xl flex items-center justify-center">
                             <span class="material-symbols-outlined text-[#d8b4fe] text-3xl" style="font-variation-settings: 'FILL' 1;">record_voice_over</span>
                         </div>
                     </div>
                     <div>
-                        <span class="inline-block font-label-sm text-[11px] text-[#d8b4fe] bg-[#a855f7]/15 px-3 py-0.5 rounded-full border border-[#a855f7]/35 uppercase tracking-widest mb-1">Word Game</span>
+                        <span class="inline-block font-label-sm text-[11px] text-[#d8b4fe] bg-[#a855f7]/15 px-3 py-0.5 rounded-full border border-[#a855f7]/35 uppercase tracking-widest mb-1">Word Game App</span>
                         <h2 class="font-headline-lg text-3xl md:text-4xl text-white font-bold leading-tight">Sounds Like: <span class="text-[#d8b4fe]">Decode The Phrase</span></h2>
                     </div>
                 </div>
@@ -926,9 +1004,9 @@
                     <p class="font-body-lg text-lg text-on-surface-variant leading-relaxed">A fast, cheeky word-based guessing game where players read phonetic gibberish aloud and race to decode the real hidden phrase before the timer runs out. Built for quick solo rounds and laugh-out-loud group play.</p>
                 </div>
                 
-                <div class="glass-card p-4 rounded-xl inline-block border-[#a855f7]/30 hover:border-[#ec4899]/60 hover:shadow-[0_0_20px_rgba(168,85,247,0.2)] transition-all group w-full max-w-sm">
+                <div class="glass-card p-4 rounded-xl inline-block border-[#a855f7]/30 w-full max-w-sm">
                     <div class="flex items-center gap-4 mb-3">
-                        <span class="material-symbols-outlined text-[#d8b4fe] text-3xl group-hover:scale-110 transition-transform">forum</span>
+                        <span class="material-symbols-outlined text-[#d8b4fe] text-3xl">forum</span>
                         <div>
                             <p class="font-label-sm text-xs text-[#d8b4fe] uppercase tracking-wider mb-1">In Development</p>
                             <p class="font-body-md text-sm font-bold text-white">Web &amp; Mobile Word Game</p>
@@ -956,7 +1034,7 @@
         </div>
 
         <!-- App 9: ProTouch Academy (10%) -->
-        <div id="app-protouch" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-32 pt-24 -mt-24">
+        <div id="app-protouch" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-12 pt-24 -mt-24">
             <div class="lg:col-span-5 space-y-8 reveal reveal-left">
                 <div class="flex items-center gap-4">
                     <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#00ff88] to-secondary-container p-[1px] shadow-[0_0_30px_rgba(0,255,136,0.3)]">
@@ -1179,46 +1257,42 @@
 <!-- Footer -->
 <footer class="w-full py-12 border-t border-white/5 bg-surface relative z-10">
     <div class="flex flex-col md:flex-row justify-between items-center px-6 md:px-12 max-w-[1280px] mx-auto gap-8">
-        <div class="font-display-lg text-2xl font-extrabold text-white">Prxcess<span class="text-primary">.</span></div>
+        <div class="flex items-center gap-2.5">
+            <span class="font-display-lg text-2xl font-extrabold text-white">Prxcess<span class="text-primary">.</span></span>
+            <span class="font-label-sm text-[10px] uppercase tracking-widest text-on-surface-variant border border-white/15 bg-white/5 px-2 py-0.5 rounded-md">Group</span>
+        </div>
         <div class="flex flex-wrap justify-center gap-8">
+            <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="#apps">Prxcess Apps</a>
+            <a class="text-on-surface-variant hover:text-[#fbbf24] transition-colors font-label-sm text-xs uppercase tracking-wider" href="puzzles/">Prxcess Puzzles</a>
             <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="privacy/">Privacy Policy</a>
             <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider" href="terms.html">Terms of Service</a>
         </div>
         <div class="text-on-surface-variant font-label-sm text-xs opacity-60">
-            © 2026 Prxcess Studio. All rights reserved.
+            © 2026 Prxcess Group. All rights reserved.
         </div>
     </div>
 </footer>
 
 <script>
-    // Premium Glass Card Micro-interactions
+    // Lightweight Glass Card Spotlight (rAF-throttled)
     document.querySelectorAll('.glass-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-        });
+        let rafId = null;
+        card.addEventListener('pointermove', (e) => {
+            if (rafId) return;
+            rafId = requestAnimationFrame(() => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                rafId = null;
+            });
+        }, { passive: true });
     });
 
-    // Dynamic Mouse Follower
-    const blob = document.getElementById("bgtrailer");
-    if(blob) {
-        window.addEventListener('pointermove', event => { 
-            const { clientX, clientY } = event;
-            blob.animate({
-                left: `${clientX}px`,
-                top: `${clientY}px`
-            }, { duration: 4000, fill: "forwards", easing: "ease" });
-        });
-    }
-
-    // Scroll Reveal Intersection Observer
+    // Scroll Reveal Intersection Observer (snappy threshold)
     const observerOptions = {
         root: null,
         rootMargin: '0px',
-        threshold: 0.15
+        threshold: 0.08
     };
 
     const observer = new IntersectionObserver((entries, observer) => {
