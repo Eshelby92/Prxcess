@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paid Either Way — Free Reader Tools</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316325c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='18' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-text">Paid Either Way</span>
+      </a>
+      <span class="badge-tag">Reader Toolkit</span>
+    </div>
+  </header>
+
+  <!-- Password Gate -->
+  <main class="wrap gate-wrap" id="gate">
+    <div class="gate-card">
+      <span class="eyebrow">Readers Only</span>
+      <h1>Free tools for readers</h1>
+      <p class="lead">These calculators and checklists go with the book. The password is in the back of it, under <strong>Free Tools</strong>.</p>
+      <form id="gateForm" class="gate-form">
+        <label for="pw">Password
+          <input id="pw" type="password" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Enter password from the book">
+        </label>
+        <p class="error" id="pwErr" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-full">Open the tools</button>
+      </form>
+      <p class="gate-note">Private by design: what you type stays in your own browser. No accounts, no tracking, nothing sent anywhere.</p>
+      <noscript>
+        <p class="error">These tools need JavaScript switched on.</p>
+      </noscript>
+    </div>
+  </main>
+
+  <!-- Main Toolkit App -->
+  <main class="wrap" id="app" hidden>
+    <section id="home">
+      <div class="hero">
+        <span class="eyebrow">Companion Toolkit</span>
+        <h1>Free tools</h1>
+        <p class="lead">They do the sums from the book for you. What you type in stays on this phone or computer, and nobody else can see it.</p>
+      </div>
+
+      <div class="tool-grid">
+        <a class="tool-card tool-card-featured span-2" href="#/either">
+          <div class="tool-card-top">
+            <span class="chapter-pill chapter-pill-light">Start Here · Combined</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h2>Paid either way</h2>
+          <p>Hands on and hands off together — see when the money would stop if you did, and how to move the date.</p>
+        </a>
+
+        <a class="tool-card" href="#/active">
+          <div class="tool-card-top">
+            <span class="chapter-pill">Chapters 5–7</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h2>Hands-on booster</h2>
+          <p>Earn more from your job, a new job or something on the side.</p>
+        </a>
+
+        <a class="tool-card" href="#/passive">
+          <div class="tool-card-top">
+            <span class="chapter-pill">Chapters 8–12</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h2>Hands-off booster</h2>
+          <p>Get more coming in without you — idle cash, letting things out, and making once.</p>
+        </a>
+
+        <a class="tool-card" href="#/spreadsheet">
+          <div class="tool-card-top">
+            <span class="chapter-pill">Chapter 4</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h2>The spreadsheet</h2>
+          <p>What your money could look like in a few years, including the version where it goes wrong.</p>
+        </a>
+
+        <a class="tool-card" href="#/percentage">
+          <div class="tool-card-top">
+            <span class="chapter-pill">Chapter 3</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h2>Your percentage</h2>
+          <p>How much turns up without you, and how close you are to covering what you spend.</p>
+        </a>
+
+        <a class="tool-card" href="#/price">
+          <div class="tool-card-top">
+            <span class="chapter-pill">Chapter 7</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h2>What your time’s worth</h2>
+          <p>Your hourly rate, and what to charge for a job once real hours and materials are counted.</p>
+        </a>
+
+        <a class="tool-card" href="#/wants">
+          <div class="tool-card-top">
+            <span class="chapter-pill">Chapter 8</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h2>Match your wants</h2>
+          <p>What happens if you invest the same as you spend on something you don’t need.</p>
+        </a>
+
+        <a class="tool-card" href="#/queue">
+          <div class="tool-card-top">
+            <span class="chapter-pill">Chapter 11</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h2>Who gets paid first</h2>
+          <p>What you might get back if a company you’ve lent to goes bust.</p>
+        </a>
+
+        <a class="tool-card" href="#/lend">
+          <div class="tool-card-top">
+            <span class="chapter-pill">Chapter 11</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h2>Before you lend anybody anything</h2>
+          <p>The checklist of questions to ask before handing over cash — even if it’s a friend.</p>
+        </a>
+
+        <a class="tool-card" href="#/90days">
+          <div class="tool-card-top">
+            <span class="chapter-pill">Chapter 15</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h2>Your first 90 days</h2>
+          <p>The twelve weeks of hands-on and hands-off actions, to tick off as you go.</p>
+        </a>
+
+        <a class="tool-card" href="#/who">
+          <div class="tool-card-top">
+            <span class="chapter-pill chapter-pill-alt">Directory</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <h2>Who to talk to</h2>
+          <p>The free and official UK places worth checking first — zero affiliate links.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="either" hidden>
+      <div class="sec-head">
+        <span class="eyebrow">Combined Tool</span>
+        <h1>Paid either way</h1>
+        <p class="lead">If you stopped working tomorrow, when would the money stop? Use what lands in your account each month, after tax.</p>
+      </div>
+      <div class="panel">
+        <div class="grid">
+          <div class="field-col">
+            <h3 class="group-label">Hands On</h3>
+            <label for="ea">What work pays you (£ a month)<input type="number" min="0" id="ea" value="2500"></label>
+          </div>
+          <div class="field-col">
+            <h3 class="group-label">Hands Off</h3>
+            <label for="eb">What turns up without you (£ a month)<input type="number" min="0" id="eb" value="100"></label>
+          </div>
+          <h3 class="group-label group-divider">Living costs &amp; savings</h3>
+          <label for="ec">What it costs you to live (£ a month)<input type="number" min="0" id="ec" value="2200"></label>
+          <label for="ed">Savings you can get at (£)<input type="number" min="0" id="ed" value="3000"></label>
+        </div>
+        <div class="out" id="eOut" aria-live="polite"></div>
+      </div>
+
+      <div class="panel panel-spaced">
+        <h2>What if you changed a few things?</h2>
+        <p class="sublead">Test what extra income, lower spending, and regular investing could do to your timeline — both straight away and over the years.</p>
+        <div class="grid">
+          <div class="field-col">
+            <h3 class="group-label">Hands On</h3>
+            <label for="ee">Extra hands on (£ a month)<input type="number" min="0" id="ee" value="200"></label>
+          </div>
+          <div class="field-col">
+            <h3 class="group-label">Hands Off</h3>
+            <label for="ef">Extra hands off (£ a month)<input type="number" min="0" id="ef" value="50"></label>
+          </div>
+          <h3 class="group-label group-divider">Spending &amp; investing</h3>
+          <label for="eg">Cut from what you spend (£ a month)<input type="number" min="0" id="eg" value="50"></label>
+          <label for="eh">How much you’ll invest (£ a month)<input type="number" min="0" id="eh" value="150"></label>
+          <label for="ei">Estimated growth each year (%)<input type="number" min="0" id="ei" value="4" step="0.1" max="50"></label>
+          <label for="ej">For how many years<input type="number" min="1" max="50" id="ej" value="10"></label>
+        </div>
+        <div class="out" id="eOut2" aria-live="polite"></div>
+      </div>
+
+      <p class="hint">It assumes your savings earn nothing while you’re living off them, and that whatever you invest is left alone. The growth is a guess, and it could go down.</p>
+      <div class="action-row">
+        <a class="btn btn-primary" href="#/active">Boost hands on</a>
+        <a class="btn btn-secondary" href="#/passive">Boost hands off</a>
+      </div>
+    </section>
+
+    <section id="active" hidden>
+      <div class="sec-head">
+        <div class="sec-head-row">
+          <div>
+            <span class="eyebrow">Chapters 5, 6 &amp; 7</span>
+            <h1>Hands-on booster</h1>
+          </div>
+          <button type="button" class="btn btn-primary no-print" data-print="1">Print checklist</button>
+        </div>
+        <p class="print-only print-meta"><strong>Paid Either Way</strong> &nbsp;·&nbsp; Hands-on booster checklist</p>
+        <p class="lead">Start with the job you’ve already got, because you’re already giving it the hours.</p>
+      </div>
+
+      <div class="panel">
+        <h2>What a rise is worth</h2>
+        <div class="grid">
+          <label for="ba">What you’re paid now, before tax (£ a year)<input type="number" min="0" id="ba" value="30000"></label>
+          <label for="bb">What the same job pays elsewhere (£ a year)<input type="number" min="0" id="bb" value="33000"></label>
+        </div>
+        <div class="out" id="bOut" aria-live="polite"></div>
+      </div>
+
+      <div class="panel panel-spaced">
+        <h2>What to say</h2>
+        <div class="grid">
+          <label for="tx1">Something you’ve done this year<input type="text" id="tx1" maxlength="150"></label>
+          <label for="tx2">Something else, with a number if you’ve got one<input type="text" id="tx2" maxlength="150"></label>
+        </div>
+        <div class="out" id="bSay" aria-live="polite"></div>
+        <p class="hint">Say it, then stop talking. If it’s not now, ask when you can talk about it again and put the date in the diary while you’re sat there.</p>
+      </div>
+
+      <div class="panel panel-spaced">
+        <h2>In the job you’ve got</h2>
+        <ul class="list tick" id="actWork"></ul>
+      </div>
+      <div class="panel panel-spaced">
+        <h2>If you need a different job</h2>
+        <ul class="list tick" id="actJob"></ul>
+      </div>
+      <div class="panel panel-spaced">
+        <h2>If you want something on the side</h2>
+        <ul class="list tick" id="actBiz"></ul>
+      </div>
+
+      <div class="callout-inline">
+        <p>Work out what to charge with <a href="#/price">What your time’s worth</a>.</p>
+        <div class="callout-actions no-print">
+          <button type="button" class="btn btn-primary" data-print="1">Print checklist</button>
+          <button type="button" class="btn btn-secondary" data-clear="act">Untick them all</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="passive" hidden>
+      <div class="sec-head">
+        <div class="sec-head-row">
+          <div>
+            <span class="eyebrow">Chapters 8 to 12</span>
+            <h1>Hands-off booster</h1>
+          </div>
+          <button type="button" class="btn btn-primary no-print" data-print="1">Print checklist</button>
+        </div>
+        <p class="print-only print-meta"><strong>Paid Either Way</strong> &nbsp;·&nbsp; Hands-off booster checklist</p>
+        <p class="lead">Pick one and stick with it. They all cost you something first, either money or time.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Money that’s doing nothing</h2>
+        <div class="grid">
+          <label for="ca">Money sat there (£)<input type="number" min="0" id="ca" value="1000"></label>
+          <label for="cb">What it makes now (%)<input type="number" min="0" id="cb" value="0" step="0.1" max="50"></label>
+          <label class="span-2" for="cc">What it could make somewhere else (%)<input type="number" min="0" id="cc" value="4" step="0.1" max="50"></label>
+        </div>
+        <div class="out" id="cOut" aria-live="polite"></div>
+      </div>
+
+      <div class="panel panel-spaced">
+        <h2>Something you could let out</h2>
+        <div class="grid">
+          <label for="cd">What you’d charge (£ a month)<input type="number" min="0" id="cd" value="80"></label>
+          <label for="ce">What it’d cost you (£ a month)<input type="number" min="0" id="ce" value="10"></label>
+          <label for="cf">Months a year it’d be empty<input type="number" min="0" id="cf" value="2" max="12"></label>
+          <label for="cg">Tax on what’s left (%)<input type="number" min="0" id="cg" value="20" max="100"></label>
+        </div>
+        <div class="out" id="cOut2" aria-live="polite"></div>
+        <p class="hint">You might not pay tax on all of it, because there are allowances for lodgers and small amounts. A mortgage on a home you let out is taxed differently, so don’t put that in the costs here.</p>
+      </div>
+
+      <div class="panel panel-spaced">
+        <h2>Something you make once</h2>
+        <div class="grid">
+          <label for="ch">Hours to make it<input type="number" min="0" id="ch" value="40"></label>
+          <label for="ci">Money to make it (£)<input type="number" min="0" id="ci" value="50"></label>
+          <label for="cj">What you keep from each sale (£)<input type="number" min="0" id="cj" value="3"></label>
+          <label for="ck">Sales a month<input type="number" min="0" id="ck" value="10"></label>
+        </div>
+        <div class="out" id="cOut3" aria-live="polite"></div>
+      </div>
+
+      <div class="panel panel-spaced">
+        <h2>Get safe first</h2>
+        <ul class="list tick" id="pasSafe"></ul>
+      </div>
+      <div class="panel panel-spaced">
+        <h2>Get it going</h2>
+        <ul class="list tick" id="pasStart"></ul>
+      </div>
+      <div class="panel panel-spaced">
+        <h2>The holiday test</h2>
+        <p class="sublead">If it wouldn’t survive two weeks without you, it’s another job.</p>
+        <ul class="list tick" id="pasTest"></ul>
+      </div>
+
+      <div class="callout-inline">
+        <p>If you’re thinking of lending to anybody, <a href="#/lend">ask these first</a>. For anything big, talk to <a href="#/who">somebody who’s regulated</a>.</p>
+        <div class="callout-actions no-print">
+          <button type="button" class="btn btn-primary" data-print="1">Print checklist</button>
+          <button type="button" class="btn btn-secondary" data-clear="pas">Untick them all</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="spreadsheet" hidden>
+      <div class="sec-head">
+        <span class="eyebrow">Chapter 4</span>
+        <h1>The spreadsheet</h1>
+        <p class="lead">The numbers here are the example from the book. Put your own in.</p>
+      </div>
+      <div class="panel">
+        <div class="grid">
+          <label for="s0">I’m starting with (£)<input type="number" min="0" id="s0" value="1000"></label>
+          <label for="sm">I’ll add each month (£)<input type="number" min="0" id="sm" value="100"></label>
+          <label for="sr">It makes, each year (%)<input type="number" min="-50" max="50" step="0.1" id="sr" value="4"></label>
+          <label for="sy">For how many years<input type="number" min="1" max="50" id="sy" value="10"></label>
+          <label class="span-2" for="sb">It all goes wrong at the end of year (leave blank for never)<input type="number" min="1" max="50" id="sb" value="5"></label>
+        </div>
+        <div class="out" id="sOut" aria-live="polite"></div>
+      </div>
+
+      <div class="table-card">
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col">Start with</th>
+                <th scope="col">It makes</th>
+                <th scope="col">I add</th>
+                <th scope="col">End with</th>
+                <th scope="col">If it goes wrong</th>
+              </tr>
+            </thead>
+            <tbody id="sRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <a class="btn btn-primary" href="paid-either-way-spreadsheet.xlsx" download>Download the spreadsheet (.xlsx)</a>
+      </div>
+      <p class="hint">The download works in Excel and Google Sheets, and it’s got a column for bonuses. Neither version allows for tax, charges or rising prices, and real life goes up and down.</p>
+    </section>
+
+    <section id="percentage" hidden>
+      <div class="sec-head">
+        <span class="eyebrow">Chapter 3</span>
+        <h1>Your percentage</h1>
+        <p class="lead">Use the last 12 months, before tax, and take the costs out of anything hands off first.</p>
+      </div>
+      <div class="panel">
+        <div class="grid">
+          <label for="pa">Hands on: wages, bonus, side jobs (£ a year)<input type="number" min="0" id="pa" value="30000"></label>
+          <label for="pb">Hands off: interest, dividends, rent, sales (£ a year)<input type="number" min="0" id="pb" value="300"></label>
+        </div>
+        <div class="out" id="pOut" aria-live="polite"></div>
+      </div>
+
+      <div class="panel panel-spaced">
+        <h2>The one that comes sooner</h2>
+        <p class="sublead">You don’t need to replace what you earn, you need to replace what you spend. This time use what’s left after tax.</p>
+        <div class="grid">
+          <label for="pc">What it costs you to live (£ a month)<input type="number" min="0" id="pc" value="2000"></label>
+          <label for="pd">Hands off, after tax (£ a month)<input type="number" min="0" id="pd" value="20"></label>
+        </div>
+        <div class="out" id="pOut2" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="price" hidden>
+      <div class="sec-head">
+        <span class="eyebrow">Chapter 7</span>
+        <h1>What your time’s worth</h1>
+        <p class="lead">Work out a rough baseline hourly rate, then check what a job really pays before you quote.</p>
+      </div>
+      <div class="panel">
+        <div class="grid">
+          <label class="span-2" for="wa">What you’re paid in a year, before tax (£)<input type="number" min="0" id="wa" value="50000"></label>
+        </div>
+        <div class="out" id="wOut" aria-live="polite"></div>
+      </div>
+
+      <div class="panel panel-spaced">
+        <h2>What to charge for a job</h2>
+        <div class="grid">
+          <label for="wr">Your rate (£ an hour)<input type="number" min="0" id="wr" value="25"></label>
+          <label for="wh">Hours doing the job<input type="number" min="0" step="0.5" id="wh" value="3"></label>
+          <label for="we">Hours driving, messaging and so on<input type="number" min="0" step="0.5" id="we" value="2"></label>
+          <label for="wm">Materials (£)<input type="number" min="0" id="wm" value="40"></label>
+          <label class="span-2" for="wq">What you were going to say (£)<input type="number" min="0" id="wq" value="80"></label>
+        </div>
+        <div class="out" id="wOut2" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="wants" hidden>
+      <div class="sec-head">
+        <span class="eyebrow">Chapter 8</span>
+        <h1>Match your wants</h1>
+        <p class="lead">Whatever you spend on something you want and don’t need, invest the same amount.</p>
+      </div>
+      <div class="panel">
+        <div class="grid">
+          <label for="ma">What it costs (£)<input type="number" min="0" id="ma" value="300"></label>
+          <label for="mr">What the matching money makes each year (%)<input type="number" min="-50" max="50" step="0.1" id="mr" value="7"></label>
+        </div>
+        <div class="out" id="mOut" aria-live="polite"></div>
+      </div>
+      <p class="hint">Nobody can promise you a rate. Try a few, including a bad one.</p>
+    </section>
+
+    <section id="queue" hidden>
+      <div class="sec-head">
+        <span class="eyebrow">Chapter 11</span>
+        <h1>Who gets paid first</h1>
+        <p class="lead">This is the example from the book. It’s a rough idea, because real cases have more people in the queue.</p>
+      </div>
+      <div class="panel">
+        <div class="grid">
+          <label for="qa">What everything’s sold for (£)<input type="number" min="0" id="qa" value="1000000"></label>
+          <label for="qb">Owed to lenders in front of you (£)<input type="number" min="0" id="qb" value="700000"></label>
+          <label for="qc">Owed to everyone in the same place as you, including you (£)<input type="number" min="0" id="qc" value="500000"></label>
+          <label for="qd">Costs of sorting it out (£)<input type="number" min="0" id="qd" value="0"></label>
+          <label class="span-2" for="qe">What you lent (£)<input type="number" min="0" id="qe" value="1000"></label>
+        </div>
+        <div class="out" id="qOut" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="lend" hidden>
+      <div class="sec-head">
+        <div class="sec-head-row">
+          <div>
+            <span class="eyebrow">Chapter 11</span>
+            <h1>Before you lend anybody anything</h1>
+          </div>
+          <button type="button" class="btn btn-primary no-print" data-print="1">Print checklist</button>
+        </div>
+        <p class="print-only print-meta"><strong>Paid Either Way</strong> &nbsp;·&nbsp; Date: ____________________ &nbsp;·&nbsp; Borrower / company: ____________________</p>
+        <p class="lead">Eight questions to run through before you put money in. If they get funny about any of it, you’ve got your answer.</p>
+      </div>
+      <div class="panel">
+        <ul class="list tick" id="lendList"></ul>
+        <div class="action-row no-print">
+          <button type="button" class="btn btn-primary" data-print="1">Print checklist</button>
+          <button type="button" class="btn btn-secondary" data-clear="lend">Untick them all</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="90days" hidden>
+      <div class="sec-head">
+        <div class="sec-head-row">
+          <div>
+            <span class="eyebrow">Chapter 15</span>
+            <h1>Your first 90 days</h1>
+          </div>
+          <button type="button" class="btn btn-primary no-print" id="printDays">Print checklist</button>
+        </div>
+        <p class="print-only print-meta"><strong>Paid Either Way</strong> &nbsp;·&nbsp; Start date: ____________________ &nbsp;·&nbsp; Week 13 check-in: ____________________</p>
+        <p id="dCount" class="lead no-print"></p>
+        <div class="progress-track no-print" aria-hidden="true">
+          <div class="progress-fill" id="dBar"></div>
+        </div>
+      </div>
+      <div id="dList" class="days-wrap"></div>
+      <div class="callout-inline">
+        <p>In week 13, <a href="#/percentage">work out your percentage</a> again.</p>
+        <div class="callout-actions no-print">
+          <button type="button" class="btn btn-primary" data-print="1">Print checklist</button>
+          <button type="button" class="btn btn-secondary" data-clear="d">Untick them all</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="who" hidden>
+      <div class="sec-head">
+        <span class="eyebrow">Directory</span>
+        <h1>Who to talk to</h1>
+        <p class="lead">None of these pay me to say so.</p>
+      </div>
+
+      <div class="dir-group">
+        <h2>If money’s tight</h2>
+        <div class="link-grid">
+          <a class="link-card" href="https://www.stepchange.org" target="_blank" rel="noopener noreferrer">
+            <strong>StepChange</strong>
+            <span>Free debt advice</span>
+          </a>
+          <a class="link-card" href="https://www.citizensadvice.org.uk" target="_blank" rel="noopener noreferrer">
+            <strong>Citizens Advice</strong>
+            <span>Free help with debt, benefits, housing and work</span>
+          </a>
+          <a class="link-card" href="https://www.gov.uk/benefits-calculators" target="_blank" rel="noopener noreferrer">
+            <strong>Benefits calculators</strong>
+            <span>Find out what you’re entitled to</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="dir-group">
+        <h2>Pensions and advice</h2>
+        <div class="link-grid">
+          <a class="link-card" href="https://www.moneyhelper.org.uk" target="_blank" rel="noopener noreferrer">
+            <strong>MoneyHelper</strong>
+            <span>The government-backed service, with free guidance. It’s also where you’ll find Pension Wise if you’re over 50</span>
+          </a>
+          <a class="link-card" href="https://www.gov.uk/find-pension-contact-details" target="_blank" rel="noopener noreferrer">
+            <strong>Find a lost pension</strong>
+            <span>For the ones from old jobs</span>
+          </a>
+          <a class="link-card" href="https://www.unbiased.co.uk" target="_blank" rel="noopener noreferrer">
+            <strong>Unbiased</strong>
+            <span>Search for a financial adviser. You’ll pay for the advice, so ask how much first, and check them on the FCA register below</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="dir-group">
+        <h2>Before you hand over any money</h2>
+        <div class="link-grid">
+          <a class="link-card" href="https://register.fca.org.uk" target="_blank" rel="noopener noreferrer">
+            <strong>FCA register</strong>
+            <span>Check a firm’s authorised</span>
+          </a>
+          <a class="link-card" href="https://www.fca.org.uk/scamsmart" target="_blank" rel="noopener noreferrer">
+            <strong>ScamSmart</strong>
+            <span>Check whether an investment looks like a scam</span>
+          </a>
+          <a class="link-card" href="https://find-and-update.company-information.service.gov.uk" target="_blank" rel="noopener noreferrer">
+            <strong>Companies House</strong>
+            <span>Any UK limited company’s accounts, and who has a charge over its property</span>
+          </a>
+          <a class="link-card" href="https://www.fscs.org.uk" target="_blank" rel="noopener noreferrer">
+            <strong>FSCS</strong>
+            <span>What’s protected if a bank or firm goes bust</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="dir-group">
+        <h2>Tax and work</h2>
+        <div class="link-grid">
+          <a class="link-card" href="https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income" target="_blank" rel="noopener noreferrer">
+            <strong>Trading allowance</strong>
+            <span>What you can earn on the side before you have to tell HMRC</span>
+          </a>
+          <a class="link-card" href="https://www.gov.uk/register-for-self-assessment" target="_blank" rel="noopener noreferrer">
+            <strong>Register for Self Assessment</strong>
+            <span>If you need to do a tax return</span>
+          </a>
+          <a class="link-card" href="https://www.gov.uk/individual-savings-accounts" target="_blank" rel="noopener noreferrer">
+            <strong>ISAs</strong>
+            <span>This year’s limits and rules</span>
+          </a>
+          <a class="link-card" href="https://www.gov.uk/rent-room-in-your-home/the-rent-a-room-scheme" target="_blank" rel="noopener noreferrer">
+            <strong>Rent a Room</strong>
+            <span>If you’re thinking about a lodger</span>
+          </a>
+          <a class="link-card" href="https://www.acas.org.uk" target="_blank" rel="noopener noreferrer">
+            <strong>Acas</strong>
+            <span>Free advice about your rights at work</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>I’m not an independent financial adviser and I’m not pretending to be one. These are sums, not advice, and they can’t tell you what’ll really happen to your money.</p>
+      <p class="footer-meta">© 2026 Eshelby Strategic Holdings, trading as Prxcess Group.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
