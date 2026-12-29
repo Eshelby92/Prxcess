@@ -8,6 +8,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b5d4b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5d4b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='18' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -51,12 +52,23 @@
   <main class="wrap" id="app" hidden>
     <section id="home">
       <div class="hero">
-        <div>
+        <div class="hero-text">
           <h1>Free tools</h1>
           <p class="lead">They do the sums from the book for you. What you type in stays on this phone or computer, and nobody else can see it.</p>
           <a class="btn btn-light" href="#/either">Start with your own numbers</a>
         </div>
         <span class="stamp" aria-hidden="true">Paid</span>
+      </div>
+
+      <div class="recap recap-home">
+        <h2>Been a while since you read it?</h2>
+        <dl>
+          <div><dt>Hands on</dt><dd>Money you have to turn up for, like your wages. When you stop, it stops.</dd></div>
+          <div><dt>Hands off</dt><dd>Money that comes in whether you turned up or not, like interest, rent, or something you made once.</dd></div>
+          <div><dt>The two levers</dt><dd>You can bring more in, or you can let less out. Everything in the book is one of those.</dd></div>
+          <div><dt>Paid either way</dt><dd>Where you’re heading. If you work, great, and if you don’t, the money still comes in.</dd></div>
+        </dl>
+        <p>Every tool has its own reminder at the top, so you don’t need the book next to you.</p>
       </div>
 
       <div class="tool-group">
@@ -149,7 +161,7 @@
           <a class="tool-card" href="#/who">
             <span class="chapter-pill">Directory</span>
             <h3>Who to talk to</h3>
-            <p>The free and official UK places worth checking first. No affiliate links.</p>
+            <p>Free and official places for debt, pensions, scams, tax, and starting something of your own.</p>
           </a>
         </div>
       </div>
@@ -160,6 +172,11 @@
         <span class="eyebrow">Combined Tool</span>
         <h1>Paid either way</h1>
         <p class="lead">If you stopped working tomorrow, when would the money stop? Use what lands in your account each month, after tax.</p>
+      </div>
+      <div class="recap no-print">
+        <h2>Quick reminder</h2>
+        <p>This is the question the book starts with. Hands on is money you have to turn up for, like your wages. Hands off is money that comes in whether you turned up or not, like interest, rent or something you made once. You want both, so that if you work, great, and if you don’t, the money still comes in.</p>
+        <p><strong>Use it when</strong> you want to know where you stand, or something’s changed, like a pay rise or a new bill.</p>
       </div>
       <div class="panel">
         <div class="grid">
@@ -176,6 +193,7 @@
           <label for="ed">Savings you can get at (£)<input type="number" min="0" id="ed" value="3000"></label>
         </div>
         <div class="out" id="eOut" aria-live="polite"></div>
+        <div class="chart" id="chIn"></div>
       </div>
 
       <div class="panel panel-spaced">
@@ -197,6 +215,7 @@
           <label for="ej">For how many years<input type="number" min="1" max="50" id="ej" value="10"></label>
         </div>
         <div class="out" id="eOut2" aria-live="polite"></div>
+        <div class="chart" id="chCover"></div>
       </div>
 
       <p class="hint">It assumes your savings earn nothing while you’re living off them, and that whatever you invest is left alone. The growth is a guess, and it could go down.</p>
@@ -211,6 +230,11 @@
         <span class="eyebrow">The Two Levers</span>
         <h1>Where’s it all going?</h1>
         <p class="lead">You can bring more in, or you can let less out. This is for letting less out, and you can’t cut what you can’t see.</p>
+      </div>
+      <div class="recap no-print">
+        <h2>Quick reminder</h2>
+        <p>Most people give up the takeaway first, feel miserable and last three weeks, and the car’s still costing them a fortune. The book does it the other way round. Start with the things you only have to decide once, like debt, the car or a renewal, because they carry on saving you money whether you think about it or not.</p>
+        <p><strong>Use it when</strong> you don’t know where it all went last month, or you want some spare money to put to work.</p>
       </div>
 
       <div class="panel">
@@ -310,6 +334,11 @@
         </div>
         <p class="lead">Start with the job you’ve already got, because you’re already giving it the hours.</p>
       </div>
+      <div class="recap no-print">
+        <h2>Quick reminder</h2>
+        <p>Hands on means your job, a better job, or something on the side. It’s the quickest way to bring more in, and it pays for everything hands off. When your pay goes up, decide where the extra’s going before it lands, or you’ll just get used to having it.</p>
+        <p><strong>Use it when</strong> you haven’t asked for a rise in a while, you’re thinking of moving, or you want to get paid for something you’re good at.</p>
+      </div>
 
       <div class="panel">
         <h2>What a rise is worth</h2>
@@ -318,6 +347,7 @@
           <label for="bb">What the same job pays elsewhere (£ a year)<input type="number" min="0" id="bb" value="33000"></label>
         </div>
         <div class="out" id="bOut" aria-live="polite"></div>
+        <div class="chart" id="chPay"></div>
       </div>
 
       <div class="panel panel-spaced">
@@ -341,6 +371,7 @@
       <div class="panel panel-spaced">
         <h2>If you want something on the side</h2>
         <ul class="list tick" id="actBiz"></ul>
+        <p class="hint">Got an idea and nobody to talk it through with? <a href="https://helpbnk.com" target="_blank" rel="noopener noreferrer">HelpBnk</a> is Simon Squibb’s free community for people starting something. You can ask for help there, and help other people as well.</p>
       </div>
 
       <div class="callout-inline">
@@ -362,6 +393,11 @@
         </div>
         <p class="lead">Pick one and stick with it. They all cost you something first, either money or time.</p>
       </div>
+      <div class="recap no-print">
+        <h2>Quick reminder</h2>
+        <p>Hands off is money that isn’t tied to your hours. It’s slower than a wage, it costs you time or money first, and it can go wrong. The test is whether it would still pay you if you went away for two weeks and didn’t check your messages.</p>
+        <p><strong>Use it when</strong> you’ve got a bit of money or a couple of evenings spare, and you want to pick one thing to start.</p>
+      </div>
 
       <div class="panel">
         <h2>Money that’s doing nothing</h2>
@@ -371,6 +407,7 @@
           <label class="span-2" for="cc">What it could make somewhere else (%)<input type="number" min="0" id="cc" value="4" step="0.1" max="50"></label>
         </div>
         <div class="out" id="cOut" aria-live="polite"></div>
+        <div class="chart" id="chIdle"></div>
       </div>
 
       <div class="panel panel-spaced">
@@ -382,6 +419,7 @@
           <label for="cg">Tax on what’s left (%)<input type="number" min="0" id="cg" value="20" max="100"></label>
         </div>
         <div class="out" id="cOut2" aria-live="polite"></div>
+        <div class="chart" id="chLet"></div>
         <p class="hint">You might not pay tax on all of it, because there are allowances for lodgers and small amounts. A mortgage on a home you let out is taxed differently, so don’t put that in the costs here.</p>
       </div>
 
@@ -394,6 +432,7 @@
           <label for="ck">Sales a month<input type="number" min="0" id="ck" value="10"></label>
         </div>
         <div class="out" id="cOut3" aria-live="polite"></div>
+        <div class="chart" id="chOnce"></div>
       </div>
 
       <div class="panel panel-spaced">
@@ -425,6 +464,11 @@
         <h1>The spreadsheet</h1>
         <p class="lead">The numbers here are the example from the book. Put your own in.</p>
       </div>
+      <div class="recap no-print">
+        <h2>Quick reminder</h2>
+        <p>This is a few sums that show your money growing, and then the growth starting to grow as well. In the early years, what you put in matters more than what it earns. A higher rate usually comes with more risk, so there’s a column for it all going wrong too.</p>
+        <p><strong>Use it when</strong> you’re deciding how much to put away each month, or somebody’s offering you a good rate.</p>
+      </div>
       <div class="panel">
         <div class="grid">
           <label for="s0">I’m starting with (£)<input type="number" min="0" id="s0" value="1000"></label>
@@ -434,8 +478,10 @@
           <label class="span-2" for="sb">It all goes wrong at the end of year (leave blank for never)<input type="number" min="1" max="50" id="sb" value="5"></label>
         </div>
         <div class="out" id="sOut" aria-live="polite"></div>
+        <div class="chart" id="chGrow"></div>
       </div>
 
+      <p class="swipe no-print">Swipe the table sideways to see all of it.</p>
       <div class="table-card">
         <div class="scroll">
           <table>
@@ -466,12 +512,18 @@
         <h1>Your percentage</h1>
         <p class="lead">Use the last 12 months, before tax, and take the costs out of anything hands off first.</p>
       </div>
+      <div class="recap no-print">
+        <h2>Quick reminder</h2>
+        <p>It’s what you make hands off, divided by what you make hands on. At 1%, for every £100 you earn by turning up, £1 turns up by itself. Your salary can go up for years without this moving, which is why it’s worth looking at. If yours is nought, that’s a starting point and not a school report.</p>
+        <p><strong>Use it when</strong> you’re starting out, and then again every 90 days to see if it’s moved.</p>
+      </div>
       <div class="panel">
         <div class="grid">
           <label for="pa">Hands on: wages, bonus, side jobs (£ a year)<input type="number" min="0" id="pa" value="30000"></label>
           <label for="pb">Hands off: interest, dividends, rent, sales (£ a year)<input type="number" min="0" id="pb" value="300"></label>
         </div>
         <div class="out" id="pOut" aria-live="polite"></div>
+        <div class="chart" id="chHundred"></div>
       </div>
 
       <div class="panel panel-spaced">
@@ -482,6 +534,7 @@
           <label for="pd">Hands off, after tax (£ a month)<input type="number" min="0" id="pd" value="20"></label>
         </div>
         <div class="out" id="pOut2" aria-live="polite"></div>
+        <div class="chart" id="chSpend"></div>
       </div>
     </section>
 
@@ -490,6 +543,11 @@
         <span class="eyebrow">Chapter 7</span>
         <h1>What your time’s worth</h1>
         <p class="lead">Work out a rough baseline hourly rate, then check what a job really pays before you quote.</p>
+      </div>
+      <div class="recap no-print">
+        <h2>Quick reminder</h2>
+        <p>Most of us work for free without noticing. We forget the driving and the messages, or we get nervous and say a smaller number. This counts all of it, so you know what you’d really be getting an hour before you say yes.</p>
+        <p><strong>Use it when</strong> somebody asks what you’d charge, or you’re about to give up a Saturday.</p>
       </div>
       <div class="panel">
         <div class="grid">
@@ -508,6 +566,7 @@
           <label class="span-2" for="wq">What you were going to say (£)<input type="number" min="0" id="wq" value="80"></label>
         </div>
         <div class="out" id="wOut2" aria-live="polite"></div>
+        <div class="chart" id="chPrice"></div>
       </div>
     </section>
 
@@ -517,6 +576,11 @@
         <h1>Can I afford it?</h1>
         <p class="lead">Two rules for things you want but don’t need. Either one works on its own, and using both grows your money quicker.</p>
       </div>
+      <div class="recap no-print">
+        <h2>Quick reminder</h2>
+        <p>You should get to enjoy some of your money. These two rules stop your spending going up every time your money does. Rule one works from the first day, whatever you’ve got. Rule two comes in once your money’s making a decent amount.</p>
+        <p><strong>Use it when</strong> you’ve seen something you want, and before you’ve bought it.</p>
+      </div>
       <div class="panel">
         <h2>Rule one: imagine it costs double</h2>
         <p>Whatever you spend, invest the same amount.</p>
@@ -525,6 +589,7 @@
           <label for="mr">What the matching money makes each year (%)<input type="number" min="-50" max="50" step="0.1" id="mr" value="7"></label>
         </div>
         <div class="out" id="mOut" aria-live="polite"></div>
+        <div class="chart" id="chMatch"></div>
       </div>
       <div class="panel panel-spaced">
         <h2>Rule two: don’t spend more than your money makes</h2>
@@ -534,6 +599,7 @@
           <label for="ms">What you’ve already spent on wants this year (£)<input type="number" min="0" id="ms" value="0"></label>
         </div>
         <div class="out" id="mOut2" aria-live="polite"></div>
+        <div class="chart" id="chLimit"></div>
       </div>
       <p class="hint">Nobody can promise you a rate. Try a few, including a bad one.</p>
     </section>
@@ -544,6 +610,11 @@
         <h1>Who gets paid first</h1>
         <p class="lead">This is the example from the book. It’s a rough idea, because real cases have more people in the queue.</p>
       </div>
+      <div class="recap no-print">
+        <h2>Quick reminder</h2>
+        <p>When a company goes bust, there’s a queue. Lenders with a charge on the property go first, which is what “secured” means. Then it’s lenders without one, and the owners get whatever’s left. So a company owning a lot of property doesn’t tell you much until you know who’s in front of you.</p>
+        <p><strong>Use it when</strong> you’re thinking of lending to a company, or you already have.</p>
+      </div>
       <div class="panel">
         <div class="grid">
           <label for="qa">What everything’s sold for (£)<input type="number" min="0" id="qa" value="1000000"></label>
@@ -553,6 +624,7 @@
           <label class="span-2" for="qe">What you lent (£)<input type="number" min="0" id="qe" value="1000"></label>
         </div>
         <div class="out" id="qOut" aria-live="polite"></div>
+        <div class="chart" id="chQueue"></div>
       </div>
     </section>
 
@@ -566,6 +638,11 @@
         </div>
         <p class="print-only print-meta">Date: ____________________ &nbsp;·&nbsp; Borrower / company: ____________________</p>
         <p class="lead">Eight questions to run through before you put money in. If they get funny about any of it, you’ve got your answer.</p>
+      </div>
+      <div class="recap no-print">
+        <h2>Quick reminder</h2>
+        <p>A savings account is lending to a bank, and a loan note is lending to a company. If something pays more, it’s nearly always because there’s more chance of it going wrong. With a loan to a private company, you could lose the lot, and you usually can’t get out early.</p>
+        <p><strong>Use it when</strong> anybody asks you to put money in, especially if it’s a friend, because you’ll be tempted not to ask.</p>
       </div>
       <div class="panel">
         <ul class="list tick" id="lendList"></ul>
@@ -590,6 +667,11 @@
           <div class="progress-fill" id="dBar"></div>
         </div>
       </div>
+      <div class="recap no-print">
+        <h2>Quick reminder</h2>
+        <p>This is the plan at the end of the book. There’s one hands-on job and one hands-off job a week, and none of them should take more than an evening. Month one is seeing where you are, month two is earning a bit more, and month three is starting one thing.</p>
+        <p><strong>Use it when</strong> you’ve finished the book and you want to know what to do first.</p>
+      </div>
       <div id="dList" class="days-wrap"></div>
       <div class="callout-inline">
         <p>In week 13, <a href="#/percentage">work out your percentage</a> again.</p>
@@ -605,6 +687,11 @@
         <span class="eyebrow">Directory</span>
         <h1>Who to talk to</h1>
         <p class="lead">None of these pay me to say so.</p>
+      </div>
+      <div class="recap no-print">
+        <h2>Quick reminder</h2>
+        <p>The book tells you how things work, but it can’t tell you what to do with your own money. These are the people who can help with that, and with debt, scams, starting a business, tax and your rights at work. If you owe money, talk to somebody early.</p>
+        <p><strong>Use it when</strong> it’s a big decision, somebody’s rushing you, or things have gone wrong.</p>
       </div>
 
       <div class="dir-group">
@@ -662,6 +749,20 @@
           <a class="link-card" href="https://www.fscs.org.uk" target="_blank" rel="noopener noreferrer">
             <strong>FSCS</strong>
             <span>What’s protected if a bank or firm goes bust</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="dir-group">
+        <h2>Starting something of your own</h2>
+        <div class="link-grid">
+          <a class="link-card" href="https://helpbnk.com" target="_blank" rel="noopener noreferrer">
+            <strong>HelpBnk</strong>
+            <span>Simon Squibb’s free community for people with an idea or a small business. Good for working out what yours could be, and getting help from people who’ve done it</span>
+          </a>
+          <a class="link-card" href="https://www.gov.uk/set-up-business" target="_blank" rel="noopener noreferrer">
+            <strong>Set up a business</strong>
+            <span>The official steps, for when you’re ready to do it properly</span>
           </a>
         </div>
       </div>

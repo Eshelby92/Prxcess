@@ -101,6 +101,110 @@ function calcBoost() {
     : ['Nothing’s selling yet, so it’s a hobby for now.']));
 }
 
+// ---- charts. Wherever they appear, hands on is green and hands off is gold.
+const INK = { on: 'c-green', off: 'c-gold', bad: 'c-red', plain: 'c-grey' };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const svg = (tag, at, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in at) e.setAttribute(k, at[k]); if (text !== undefined) e.textContent = text; return e; };
+// One bar per row, all on the same scale. Each row is { label, parts: [{ name, value, ink }] }.
+function barRows(id, title, rows) {
+  const box = $(id), max = Math.max(...rows.map(r => r.parts.reduce((t, p) => t + p.value, 0)));
+  if (!(max > 0)) { box.replaceChildren(); return; }
+  box.replaceChildren(el('h3', 'chart-title', title), ...rows.map(r => {
+    const row = el('div', 'chart-row'), parts = r.parts.filter(p => p.value > 0), total = parts.reduce((t, p) => t + p.value, 0), head = el('div', 'chart-head'), track = el('div', 'track'), bar = el('div', 'stack');
+    head.append(el('span', '', r.label), el('strong', '', gbp(total)));
+    bar.style.width = `${total / max * 100}%`; track.append(bar); track.setAttribute('aria-hidden', 'true');
+    parts.forEach(p => { const s = el('span', p.ink); s.style.flexGrow = p.value / total; bar.append(s); });
+    row.append(head, track);
+    if (r.parts.length > 1) { const key = el('ul', 'chart-key'); parts.forEach(p => { const li = el('li'); li.append(el('i', p.ink), `${p.name} `, el('strong', '', gbp(p.value))); key.append(li); }); row.append(key); }
+    return row;
+  }));
+}
+const short = n => { const s = n < 0 ? '-' : '', v = Math.abs(n), f = (d, u) => `${s}£${+(v / d).toFixed(1)}${u}`; return v >= 1e9 ? f(1e9, 'bn') : v >= 1e6 ? f(1e6, 'm') : v >= 1e4 ? f(1e3, 'k') : `${s}£${Math.round(v).toLocaleString('en-GB')}`; };
+const plots = {};
+// Lines over time. Each series is { name, ink, v: [value at 0, 1, 2...] }. Point at it, or use the arrow keys, to read any year.
+function lineChart(id, title, unit, series, goal) {
+  plots[id] = { title, unit, series, goal };
+  drawLines(id);
+}
+function drawLines(id) {
+  const box = $(id), { title, unit, series, goal } = plots[id], W = box.clientWidth;
+  if (!W) return;
+  const n = series[0].v.length - 1, all = [0, ...series.flatMap(s => s.v), ...(goal ? [goal.value] : [])], lo = Math.min(...all), hi = Math.max(...all);
+  if (hi === lo) { box.replaceChildren(); return; }
+  const raw = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].find(m => m * mag >= raw) * mag;
+  const min = Math.floor(lo / step) * step, max = Math.ceil(hi / step) * step, H = 210, L = 54, r = 10, top = 10, X = i => L + i / n * (W - L - r), Y = v => top + (max - v) / (max - min) * H;
+  const s = svg('svg', { viewBox: `0 0 ${W} ${top + H + 42}`, role: 'img', tabindex: 0, 'aria-label': `${title}. After ${n} ${unit}s: ${series.map(q => `${q.name} ${gbp(q.v[n])}`).join(', ')}.` });
+  for (let k = 0; min + k * step <= max + step / 100; k++) { const v = min + k * step; s.append(svg('line', { x1: L, x2: W - r, y1: Y(v), y2: Y(v), class: Math.abs(v) < step / 100 ? 'axis' : 'gridline' }), svg('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, short(v))); }
+  const gap = [1, 2, 3, 5, 6, 10, 12, 20].find(g => n / g <= Math.max(3, (W - L) / 70)) || 20;
+  for (let i = 0; i <= n; i += gap) s.append(svg('text', { x: X(i), y: top + H + 19, 'text-anchor': 'middle' }, i));
+  s.append(svg('text', { x: (L + W - r) / 2, y: top + H + 38, 'text-anchor': 'middle' }, `${unit[0].toUpperCase()}${unit.slice(1)}s`));
+  series.forEach(q => s.append(svg('polyline', { points: q.v.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' '), class: 'line ' + q.ink })));
+  if (goal) s.append(svg('line', { x1: L, x2: W - r, y1: Y(goal.value), y2: Y(goal.value), class: 'goal' }), svg('text', { x: L + 6, y: Y(goal.value) - 7, class: 'goal-text' }, `${goal.name} ${gbp(goal.value)}`));
+  const hair = svg('line', { y1: top, y2: top + H, class: 'hair' }), dots = series.map(q => svg('circle', { r: 5, class: 'dot ' + q.ink })), when = el('p', 'chart-when'), key = el('ul', 'chart-key'), vals = series.map(q => { const li = el('li'), b = el('strong'); li.append(el('i', q.ink), `${q.name} `, b); key.append(li); return b; });
+  s.append(hair, ...dots);
+  let at = n;
+  const show = i => { at = i; hair.setAttribute('x1', X(i)); hair.setAttribute('x2', X(i)); when.textContent = i ? `After ${i} ${unit}${i === 1 ? '' : 's'}` : 'At the start'; series.forEach((q, k) => { dots[k].setAttribute('cx', X(i)); dots[k].setAttribute('cy', Y(q.v[i])); vals[k].textContent = gbp(q.v[i]); }); };
+  const point = e => { const b = s.getBoundingClientRect(); show(lim(Math.round(((e.clientX - b.left) * W / b.width - L) / (W - L - r) * n), 0, n)); };
+  s.addEventListener('pointermove', point); s.addEventListener('pointerdown', point); s.addEventListener('pointerleave', () => show(n));
+  s.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); show(lim(at + d, 0, n)); } });
+  show(n);
+  box.replaceChildren(el('h3', 'chart-title', title), when, key, s);
+}
+const years = (v0, n, next) => { const v = [v0]; for (let y = 1; y <= n; y++) v.push(next(v[y - 1], y)); return v; };
+function charts() {
+  const on = pos('ea'), off = pos('eb'), spend = pos('ec');
+  barRows('chIn', 'What comes in against what goes out', [
+    { label: 'Comes in each month', parts: [{ name: 'Hands on', value: on, ink: INK.on }, { name: 'Hands off', value: off, ink: INK.off }] },
+    { label: 'Goes out each month', parts: [{ name: 'Spending', value: spend, ink: INK.plain }] }]);
+  const off2 = off + pos('ef'), spend2 = Math.max(0, spend - pos('eg')), rate = lim(pos('ei'), 0, 50) / 100, yrs = Math.round(lim(val('ej') || 10, 1, 50)), inv = pos('eh'), can = inv <= on + pos('ee') + off2 - spend2;
+  barRows('chCover', 'What hands off would bring in each month', !spend2 ? [] : [
+    { label: 'Now', parts: [{ value: off, ink: INK.off }] },
+    { label: 'With your changes', parts: [{ value: off2, ink: INK.off }] },
+    ...(can ? [{ label: `In ${yrs} ${yrs === 1 ? 'year' : 'years'}`, parts: [{ value: off2 + pot(inv, rate, yrs) * rate / 12, ink: INK.off }] }] : []),
+    { label: 'What you’d spend', parts: [{ value: spend2, ink: INK.plain }] }]);
+  barRows('chPay', 'Your pay against the same job elsewhere', [
+    { label: 'What you’re paid now', parts: [{ value: pos('ba'), ink: INK.plain }] }, { label: 'What it pays elsewhere', parts: [{ value: pos('bb'), ink: INK.on }] }]);
+  const idle = pos('ca') / 100;
+  barRows('chIdle', 'What it makes in a year', [
+    { label: 'Where it is now', parts: [{ value: idle * lim(pos('cb'), 0, 50), ink: INK.plain }] }, { label: 'Somewhere else', parts: [{ value: idle * lim(pos('cc'), 0, 50), ink: INK.off }] }]);
+  const full = pos('cd') * 12, empty = pos('cd') * lim(pos('cf'), 0, 12), costs = pos('ce') * 12, left = full - empty - costs, tax = Math.max(0, left) * lim(pos('cg'), 0, 100) / 100;
+  barRows('chLet', 'Where a year’s money goes', left < 0 ? [
+    { label: 'Money that comes in', parts: [{ value: full - empty, ink: INK.off }] }, { label: 'What it costs you', parts: [{ value: costs, ink: INK.bad }] }] : [
+    { label: 'If it was never empty', parts: [{ name: 'You keep', value: left - tax, ink: INK.off }, { name: 'Empty months', value: empty, ink: INK.plain }, { name: 'Costs and tax', value: costs + tax, ink: INK.bad }] }]);
+  lineChart('chOnce', 'What you’ve made, after what you spent', 'month', [{ name: 'You’re up', ink: INK.off, v: Array.from({ length: 37 }, (_, i) => i * pos('cj') * pos('ck') - pos('ci')) }]);
+
+  const ny = Math.round(lim(val('sy'), 1, 50)), bust = Math.round(pos('sb')), rows = grow(pos('s0'), pos('sm'), lim(val('sr'), -50, 50) / 100, ny, bust);
+  lineChart('chGrow', 'How it could grow', 'year', [
+    { name: 'If it goes well', ink: INK.on, v: [pos('s0'), ...rows.map(r => r.end)] },
+    ...(bust && bust <= ny ? [{ name: 'If it goes wrong', ink: INK.bad, v: [pos('s0'), ...rows.map(r => r.wrong)] }] : []),
+    { name: 'What you put in', ink: INK.plain, v: [pos('s0'), ...rows.map(r => pos('s0') + pos('sm') * 12 * r.y)] }]);
+
+  barRows('chHundred', 'Hands on against hands off', [
+    { label: 'Hands on, in a year', parts: [{ value: pos('pa'), ink: INK.on }] }, { label: 'Hands off, in a year', parts: [{ value: pos('pb'), ink: INK.off }] }]);
+  const cost = pos('pc'), cover = pos('pd');
+  barRows('chSpend', 'How close you are', !cost ? [] : [
+    { label: 'What you spend each month', parts: [{ name: 'Covered by hands off', value: Math.min(cost, cover), ink: INK.off }, { name: 'Still to go', value: Math.max(0, cost - cover), ink: INK.plain }] }]);
+
+  const rt = pos('wr'), q = pos('wq');
+  barRows('chPrice', 'What’s in the price', [
+    { label: 'What to charge', parts: [{ name: 'Doing the job', value: rt * pos('wh'), ink: INK.on }, { name: 'Driving, messaging and so on', value: rt * pos('we'), ink: INK.off }, { name: 'Materials', value: pos('wm'), ink: INK.plain }] },
+    ...(q ? [{ label: 'What you were going to say', parts: [{ value: q, ink: INK.bad }] }] : [])]);
+
+  const c = pos('ma'), mr = lim(val('mr'), -50, 50) / 100, back = mr > 0 ? Math.ceil(Math.log(2) / Math.log(1 + mr)) : 0, span = lim(back + 2, 10, 40), grown = years(c, span, v => v * (1 + mr));
+  lineChart('chMatch', 'When it pays for itself', 'year', [{ name: 'What the matching money’s made you', ink: mr < 0 ? INK.bad : INK.off, v: grown.map(v => v - c) }], c ? { name: 'What it cost', value: c } : null);
+  const made = pos('mi');
+  barRows('chLimit', 'This year’s wants', [
+    { label: 'If you buy it', parts: [{ name: 'Already spent', value: pos('ms'), ink: INK.plain }, { name: 'This', value: c, ink: pos('ms') + c > made ? INK.bad : INK.on }] },
+    { label: 'Your target', parts: [{ value: made / 2, ink: INK.off }] }, { label: 'Your limit', parts: [{ value: made, ink: INK.off }] }]);
+
+  const sold = pos('qa'), fees = Math.min(sold, pos('qd')), front = Math.min(sold - fees, pos('qb')), rest = sold - fees - front, owed = pos('qc'), paid = Math.min(owed, rest);
+  barRows('chQueue', 'Who gets what', !owed ? [] : [
+    { label: 'What it’s sold for', parts: [{ name: 'Sorting it out', value: fees, ink: INK.bad }, { name: 'Lenders in front', value: front, ink: INK.plain }, { name: 'Left for you lot', value: rest, ink: INK.on }] },
+    { label: 'What you lot are owed', parts: [{ name: 'Paid back', value: paid, ink: INK.on }, { name: 'Lost', value: owed - paid, ink: INK.bad }] }]);
+}
+const resized = new ResizeObserver(es => es.forEach(e => { if (plots[e.target.id] && e.contentRect.width && Math.round(e.contentRect.width) !== e.target.drawn) { e.target.drawn = Math.round(e.contentRect.width); requestAnimationFrame(() => drawLines(e.target.id)); } }));
+['chOnce', 'chGrow', 'chMatch'].forEach(id => resized.observe($(id)));
+
 function calcLess() {
   const rows = [...document.querySelectorAll('[data-spend]')].map(i => ({ name: i.dataset.spend, cost: pos(i.id) })).filter(r => r.cost > 0).sort((a, b) => b.cost - a.cost);
   const total = rows.reduce((t, r) => t + r.cost, 0), left = pos('l0') - total, share = r => Math.round(r.cost / total * 100);
@@ -122,6 +226,7 @@ function calcLess() {
 }
 
 function calc() {
+  charts();
   calcEither();
   calcLess();
   calcBoost();
@@ -241,6 +346,7 @@ function route() {
 function openApp() { $('gate').hidden = true; $('app').hidden = false; $('menu').hidden = false; $('wipe').hidden = false; route(); }
 
 const link = (href, text, cls) => { const a = document.createElement('a'); a.href = href; a.textContent = text; if (cls) a.className = cls; return a; };
+const HOME = { id: '', title: 'All the tools' };
 function buildNav() {
   let last = '';
   ORDER.forEach(t => {
@@ -255,10 +361,9 @@ function buildNav() {
     top.append(link('#/', '\u2190 All the tools', 'back-link'), print);
     meta.className = 'print-only print-brand'; meta.textContent = 'Paid Either Way \u00b7 paid.prxcess.com';
     foot.className = 'pager no-print'; foot.setAttribute('aria-label', 'More tools');
-    [[ORDER[n - 1], 'Previous', 'prev'], [ORDER[n + 1], 'Next', 'next']].forEach(([o, word, cls]) => {
-      if (!o) return;
+    [[ORDER[n - 1] || HOME, 'Previous', 'prev'], [ORDER[n + 1] || HOME, 'Next', 'next']].forEach(([o, word, cls]) => {
       const a = link('#/' + o.id, '', cls), small = document.createElement('small'), b = document.createElement('span');
-      small.textContent = word; b.textContent = o.title; a.append(small, b); foot.append(a);
+      small.textContent = o === HOME ? 'Back to' : word; b.textContent = o.title; a.append(small, b); foot.append(a);
     });
     s.prepend(top, meta); s.append(foot);
   });

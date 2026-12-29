@@ -1,3 +1,11 @@
+/* Anton, SIL Open Font License (anton-LICENSE.txt). Bundled so every phone gets the cover's look. */
+@font-face {
+  font-family: "Anton";
+  src: url("anton.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --bg: #f6f4ef;
   --surface: #ffffff;
@@ -10,7 +18,11 @@
   --line-strong: #c9c2b4;
   --red: #a3271b;
   --stamp: #d9372a;
-  --display: Impact, Haettenschweiler, "Arial Narrow Bold", "Roboto Condensed", sans-serif-condensed, sans-serif;
+  --c-green: #00805a;
+  --c-gold: #c27c00;
+  --c-red: #c9302a;
+  --c-grey: #8b948e;
+  --display: "Anton", Impact, Haettenschweiler, "Arial Narrow Bold", "Roboto Condensed", sans-serif-condensed, sans-serif;
   --head: "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
   --shadow: 0 10px 30px rgba(20, 33, 29, 0.06);
   --shadow-sm: 0 2px 10px rgba(20, 33, 29, 0.04);
@@ -84,11 +96,13 @@ body {
 }
 
 .menu {
+  flex: none;
   position: relative;
 }
 
 .menu summary {
   list-style: none;
+  white-space: nowrap;
   cursor: pointer;
   min-height: 44px;
   display: flex;
@@ -409,39 +423,107 @@ a:hover {
   font-size: 24px;
 }
 
+/* Reminders from the book */
+.recap {
+  background: #e9e4d8;
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 28px;
+}
+
+.recap h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.recap p {
+  max-width: 78ch;
+  margin-bottom: 10px;
+}
+
+.recap p:last-child {
+  margin-bottom: 0;
+}
+
+.recap-home {
+  margin-bottom: 44px;
+}
+
+.recap-home h2 {
+  font-size: 22px;
+}
+
+.recap dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+  margin: 14px 0 18px;
+}
+
+.recap dt {
+  font-weight: 700;
+  color: var(--green);
+}
+
+.recap dd {
+  margin: 0;
+}
+
 /* Previous and next */
 .pager {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
   margin-top: 44px;
+  background: var(--green);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .pager a {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 16px 20px;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  display: grid;
+  align-content: center;
+  padding: 16px 24px 16px 52px;
+  position: relative;
+  color: #fff;
   text-decoration: none;
   font-weight: 700;
 }
 
 .pager a:hover {
-  border-color: var(--green);
+  background: var(--green-dark);
+  color: #fff;
+}
+
+.pager a:focus-visible {
+  outline-color: #fff;
+  outline-offset: -5px;
+  border-radius: var(--radius);
 }
 
 .pager small {
   font-size: 13px;
   font-weight: 400;
-  color: var(--ink-soft);
+}
+
+.pager a::before {
+  content: "\2190";
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
 }
 
 .pager .next {
-  grid-column: 2;
+  padding: 16px 52px 16px 24px;
   text-align: right;
+  border-left: 1px solid #fff;
+}
+
+.pager .next::before {
+  content: "\2192";
+  left: auto;
+  right: 20px;
 }
 
 /* Spending bars */
@@ -483,7 +565,109 @@ a:hover {
   background: var(--stamp);
 }
 
-/* Panels & Inputs *//* Panels & Inputs */
+/* Charts */
+.chart:not(:empty) {
+  margin-top: 26px;
+}
+
+.chart-title {
+  font: 700 17px/1.3 var(--head);
+  margin: 0 0 12px;
+}
+
+.chart-row + .chart-row {
+  margin-top: 16px;
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.track {
+  background: var(--line);
+  border-radius: 0 4px 4px 0;
+}
+
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 22px;
+  background: #fff;
+  border-radius: 0 4px 4px 0;
+}
+
+.stack span {
+  flex: 1 1 0;
+  min-width: 2px;
+}
+
+.stack span:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.chart-key {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 14px;
+}
+
+.chart-key i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 7px;
+}
+
+.stack .c-green, .chart-key .c-green { background: var(--c-green); }
+.stack .c-gold, .chart-key .c-gold { background: var(--c-gold); }
+.stack .c-red, .chart-key .c-red { background: var(--c-red); }
+.stack .c-grey, .chart-key .c-grey { background: var(--c-grey); }
+
+.chart-when {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+  touch-action: pan-y;
+}
+
+.chart text {
+  font-size: 13px;
+  fill: var(--ink-soft);
+}
+
+.chart .gridline { stroke: var(--line); }
+.chart .axis { stroke: var(--ink-soft); }
+.chart .hair { stroke: var(--line-strong); }
+.chart .goal { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart .goal-text { font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.chart .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart .line.c-green { stroke: var(--c-green); }
+.chart .line.c-gold { stroke: var(--c-gold); }
+.chart .line.c-red { stroke: var(--c-red); }
+.chart .line.c-grey { stroke: var(--c-grey); }
+.chart .dot { stroke: #fff; stroke-width: 2; }
+.chart .dot.c-green { fill: var(--c-green); }
+.chart .dot.c-gold { fill: var(--c-gold); }
+.chart .dot.c-red { fill: var(--c-red); }
+.chart .dot.c-grey { fill: var(--c-grey); }
+
+/* Panels & Inputs */
 .sec-head {
   margin-bottom: 30px;
 }
@@ -687,6 +871,10 @@ h1:focus {
   overflow-x: auto;
 }
 
+.swipe {
+  display: none;
+}
+
 table {
   border-collapse: collapse;
   width: 100%;
@@ -874,6 +1062,10 @@ a.link-card:hover {
   font-size: 16px;
 }
 
+a.link-card strong::after {
+  content: " \2197";
+}
+
 .link-card span {
   color: var(--ink-soft);
   font-size: 14px;
@@ -916,6 +1108,7 @@ a.link-card:hover {
 
   .tool-grid,
   .link-grid,
+  .recap dl,
   .grid {
     grid-template-columns: 1fr;
   }
@@ -931,21 +1124,60 @@ a.link-card:hover {
 
   .hero {
     padding: 28px 24px;
-    align-items: flex-start;
-    gap: 12px;
-    position: relative;
+    flex-wrap: wrap;
+    gap: 14px 16px;
+  }
+
+  .hero-text {
+    display: contents;
   }
 
   .hero h1 {
     font-size: 40px;
+    margin: 0;
   }
 
   .hero .stamp {
-    position: absolute;
-    right: 18px;
-    top: 22px;
-    font-size: 28px;
+    font-size: 24px;
     border-width: 4px;
+    padding: 5px 10px 6px;
+    margin-right: 4px;
+  }
+
+  .hero .lead,
+  .hero .btn {
+    order: 1;
+  }
+
+  .hero .lead {
+    flex: 1 0 100%;
+    margin: 0;
+  }
+
+  .gate-card .stamp {
+    font-size: 22px;
+    margin: 2px 2px 10px 10px;
+  }
+
+  .brand-text {
+    font-size: 24px;
+  }
+
+  .swipe {
+    display: block;
+    margin: 20px 0 -10px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  thead th,
+  tbody td {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .menu summary {
+    padding: 0 13px;
   }
 
   .back-bar .btn {
@@ -954,8 +1186,21 @@ a.link-card:hover {
   }
 
   .pager a {
-    padding: 14px;
+    padding: 14px 10px 14px 38px;
     font-size: 15px;
+  }
+
+  .pager .next {
+    padding: 14px 38px 14px 10px;
+  }
+
+  .pager a::before {
+    left: 12px;
+  }
+
+  .pager .next::before {
+    left: auto;
+    right: 12px;
   }
 
   .panel,
@@ -1012,6 +1257,7 @@ a.link-card:hover {
   }
 
   body {
+    min-height: 0;
     background: #fff !important;
     color: #000 !important;
     font-size: 10.5pt;
@@ -1036,6 +1282,9 @@ a.link-card:hover {
     margin: 0 0 6pt;
   }
 
+  .track,
+  .stack span,
+  .chart-key i,
   .bar-track,
   .bar-fill,
   thead th {
@@ -1080,6 +1329,7 @@ a.link-card:hover {
 
   .table-card {
     overflow: visible !important;
+    margin-top: 10pt !important;
   }
 
   .scroll {
@@ -1092,7 +1342,7 @@ a.link-card:hover {
 
   thead th,
   tbody td {
-    padding: 4pt 7pt !important;
+    padding: 2pt 7pt !important;
   }
 
   tr,
@@ -1233,7 +1483,7 @@ a.link-card:hover {
 
   .site-footer {
     border-top: 0.5pt solid #ccc !important;
-    margin-top: 12pt !important;
+    margin-top: 6pt !important;
     padding: 6pt 0 0 !important;
     background: #fff !important;
   }
@@ -1286,6 +1536,46 @@ a.link-card:hover {
   .bar-cost {
     grid-area: 1 / 3;
     text-align: right;
+  }
+
+  .chart {
+    margin-top: 10pt !important;
+    break-inside: avoid;
+  }
+
+  .action-row {
+    display: none !important;
+  }
+
+  .out p {
+    margin-bottom: 2pt !important;
+  }
+
+  .chart-title {
+    font-size: 10.5pt !important;
+    margin-bottom: 4pt !important;
+  }
+
+  .chart-head,
+  .chart-key,
+  .chart-when {
+    font-size: 9pt !important;
+  }
+
+  .chart-row + .chart-row {
+    margin-top: 6pt !important;
+  }
+
+  .stack {
+    height: 10pt !important;
+  }
+
+  .chart svg {
+    max-height: 115pt;
+  }
+
+  .chart .hair {
+    display: none;
   }
 
   #less .grid {

@@ -4,8 +4,9 @@ Options -Indexes
 RewriteEngine Off
 </IfModule>
 AddType application/vnd.openxmlformats-officedocument.spreadsheetml.sheet .xlsx
+AddType font/woff2 .woff2
 <IfModule mod_headers.c>
-Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "no-referrer"
 Header set X-Robots-Tag "noindex"
