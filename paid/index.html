@@ -6,30 +6,36 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Paid Either Way — Free Reader Tools</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316325c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='18' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b5d4b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5d4b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='18' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <a class="skip" href="#content" id="skip">Skip to the content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#/">
         <span class="brand-mark" aria-hidden="true">P</span>
         <span class="brand-text">Paid Either Way</span>
       </a>
-      <span class="badge-tag">Reader Toolkit</span>
+      <details class="menu" id="menu" hidden>
+        <summary>All tools</summary>
+        <nav aria-label="All tools" id="menuList"></nav>
+      </details>
     </div>
   </header>
 
   <!-- Password Gate -->
   <main class="wrap gate-wrap" id="gate">
     <div class="gate-card">
-      <span class="eyebrow">Readers Only</span>
+      <span class="stamp" aria-hidden="true">Paid</span>
+      <span class="eyebrow">Readers only</span>
       <h1>Free tools for readers</h1>
       <p class="lead">These calculators and checklists go with the book. The password is in the back of it, under <strong>Free Tools</strong>.</p>
       <form id="gateForm" class="gate-form">
         <label for="pw">Password
-          <input id="pw" type="password" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Enter password from the book">
+          <input id="pw" type="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Enter password from the book">
         </label>
         <p class="error" id="pwErr" role="alert"></p>
         <button type="submit" class="btn btn-primary btn-full">Open the tools</button>
@@ -45,110 +51,107 @@
   <main class="wrap" id="app" hidden>
     <section id="home">
       <div class="hero">
-        <span class="eyebrow">Companion Toolkit</span>
-        <h1>Free tools</h1>
-        <p class="lead">They do the sums from the book for you. What you type in stays on this phone or computer, and nobody else can see it.</p>
+        <div>
+          <h1>Free tools</h1>
+          <p class="lead">They do the sums from the book for you. What you type in stays on this phone or computer, and nobody else can see it.</p>
+          <a class="btn btn-light" href="#/either">Start with your own numbers</a>
+        </div>
+        <span class="stamp" aria-hidden="true">Paid</span>
       </div>
 
-      <div class="tool-grid">
-        <a class="tool-card tool-card-featured span-2" href="#/either">
-          <div class="tool-card-top">
-            <span class="chapter-pill chapter-pill-light">Start Here · Combined</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-          <h2>Paid either way</h2>
-          <p>Hands on and hands off together — see when the money would stop if you did, and how to move the date.</p>
-        </a>
-
-        <a class="tool-card" href="#/active">
-          <div class="tool-card-top">
-            <span class="chapter-pill">Chapters 5–7</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-          <h2>Hands-on booster</h2>
-          <p>Earn more from your job, a new job or something on the side.</p>
-        </a>
-
-        <a class="tool-card" href="#/passive">
-          <div class="tool-card-top">
-            <span class="chapter-pill">Chapters 8–12</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-          <h2>Hands-off booster</h2>
-          <p>Get more coming in without you — idle cash, letting things out, and making once.</p>
-        </a>
-
-        <a class="tool-card" href="#/spreadsheet">
-          <div class="tool-card-top">
-            <span class="chapter-pill">Chapter 4</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-          <h2>The spreadsheet</h2>
-          <p>What your money could look like in a few years, including the version where it goes wrong.</p>
-        </a>
-
-        <a class="tool-card" href="#/percentage">
-          <div class="tool-card-top">
+      <div class="tool-group">
+        <h2>See where you are</h2>
+        <p class="sublead">Three quick ones. Start here if you’re not sure.</p>
+        <div class="tool-grid">
+          <a class="tool-card tool-card-featured span-2" href="#/either">
+            <span class="chapter-pill">Start here</span>
+            <h3>Paid either way</h3>
+            <p>Hands on and hands off together. See when the money would stop if you did, and how to move the date.</p>
+          </a>
+          <a class="tool-card" href="#/percentage">
             <span class="chapter-pill">Chapter 3</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-          <h2>Your percentage</h2>
-          <p>How much turns up without you, and how close you are to covering what you spend.</p>
-        </a>
+            <h3>Your percentage</h3>
+            <p>How much turns up without you, and how close you are to covering what you spend.</p>
+          </a>
+          <a class="tool-card" href="#/spreadsheet">
+            <span class="chapter-pill">Chapter 4</span>
+            <h3>The spreadsheet</h3>
+            <p>What your money could look like in a few years, including the version where it goes wrong.</p>
+          </a>
+        </div>
+      </div>
 
-        <a class="tool-card" href="#/price">
-          <div class="tool-card-top">
-            <span class="chapter-pill">Chapter 7</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-          <h2>What your time’s worth</h2>
-          <p>Your hourly rate, and what to charge for a job once real hours and materials are counted.</p>
-        </a>
-
-        <a class="tool-card" href="#/wants">
-          <div class="tool-card-top">
+      <div class="tool-group">
+        <h2>Let less out</h2>
+        <p class="sublead">Find out where it’s going before you try to cut it.</p>
+        <div class="tool-grid">
+          <a class="tool-card" href="#/less">
+            <span class="chapter-pill">The Two Levers</span>
+            <h3>Where’s it all going?</h3>
+            <p>Add up your month, find the big ones, and see what a cut is really worth. Includes apps that track it for you.</p>
+          </a>
+          <a class="tool-card" href="#/wants">
             <span class="chapter-pill">Chapter 8</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-          <h2>Match your wants</h2>
-          <p>What happens if you invest the same as you spend on something you don’t need.</p>
-        </a>
+            <h3>Can I afford it?</h3>
+            <p>The two rules for spending on things you want but don’t need.</p>
+          </a>
+        </div>
+      </div>
 
-        <a class="tool-card" href="#/queue">
-          <div class="tool-card-top">
+      <div class="tool-group">
+        <h2>Bring more in</h2>
+        <p class="sublead">Hands on is quicker. Hands off lasts longer.</p>
+        <div class="tool-grid">
+          <a class="tool-card" href="#/active">
+            <span class="chapter-pill">Chapters 5–7</span>
+            <h3>Hands-on booster</h3>
+            <p>Earn more from your job, a new job or something on the side.</p>
+          </a>
+          <a class="tool-card" href="#/price">
+            <span class="chapter-pill">Chapter 7</span>
+            <h3>What your time’s worth</h3>
+            <p>Your hourly rate, and what to charge for a job once real hours and materials are counted.</p>
+          </a>
+          <a class="tool-card span-2" href="#/passive">
+            <span class="chapter-pill">Chapters 8–12</span>
+            <h3>Hands-off booster</h3>
+            <p>Get more coming in without you, from idle cash, letting things out, and making something once.</p>
+          </a>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <h2>Before you lend</h2>
+        <p class="sublead">Two to look at before you hand anybody any money.</p>
+        <div class="tool-grid">
+          <a class="tool-card" href="#/lend">
             <span class="chapter-pill">Chapter 11</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-          <h2>Who gets paid first</h2>
-          <p>What you might get back if a company you’ve lent to goes bust.</p>
-        </a>
-
-        <a class="tool-card" href="#/lend">
-          <div class="tool-card-top">
+            <h3>Before you lend anybody anything</h3>
+            <p>The questions to ask before handing over cash, even if it’s a friend.</p>
+          </a>
+          <a class="tool-card" href="#/queue">
             <span class="chapter-pill">Chapter 11</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-          <h2>Before you lend anybody anything</h2>
-          <p>The checklist of questions to ask before handing over cash — even if it’s a friend.</p>
-        </a>
+            <h3>Who gets paid first</h3>
+            <p>What you might get back if a company you’ve lent to goes bust.</p>
+          </a>
+        </div>
+      </div>
 
-        <a class="tool-card" href="#/90days">
-          <div class="tool-card-top">
+      <div class="tool-group">
+        <h2>Keep going</h2>
+        <p class="sublead">Something to do each week, and who to ask if you’re stuck.</p>
+        <div class="tool-grid">
+          <a class="tool-card" href="#/90days">
             <span class="chapter-pill">Chapter 15</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-          <h2>Your first 90 days</h2>
-          <p>The twelve weeks of hands-on and hands-off actions, to tick off as you go.</p>
-        </a>
-
-        <a class="tool-card" href="#/who">
-          <div class="tool-card-top">
-            <span class="chapter-pill chapter-pill-alt">Directory</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-          <h2>Who to talk to</h2>
-          <p>The free and official UK places worth checking first — zero affiliate links.</p>
-        </a>
+            <h3>Your first 90 days</h3>
+            <p>The twelve weeks of hands-on and hands-off jobs, to tick off as you go.</p>
+          </a>
+          <a class="tool-card" href="#/who">
+            <span class="chapter-pill">Directory</span>
+            <h3>Who to talk to</h3>
+            <p>The free and official UK places worth checking first. No affiliate links.</p>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -203,6 +206,100 @@
       </div>
     </section>
 
+    <section id="less" hidden>
+      <div class="sec-head">
+        <span class="eyebrow">The Two Levers</span>
+        <h1>Where’s it all going?</h1>
+        <p class="lead">You can bring more in, or you can let less out. This is for letting less out, and you can’t cut what you can’t see.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Add up a normal month</h2>
+        <p class="sublead">These are example numbers, so put your own in. Get last month’s bank statement up and be honest, because nobody else is going to see it.</p>
+        <div class="grid">
+          <label class="span-2" for="l0">What lands in your account (£ a month)<input type="number" min="0" id="l0" value="2600"></label>
+          <h3 class="group-label group-divider">Decide once</h3>
+          <label for="l1">Debt repayments (£)<input type="number" min="0" id="l1" value="100" data-spend="Debt repayments"></label>
+          <label for="l2">Rent or mortgage, council tax (£)<input type="number" min="0" id="l2" value="900" data-spend="Rent or mortgage, council tax"></label>
+          <label for="l3">Car and travel (£)<input type="number" min="0" id="l3" value="300" data-spend="Car and travel"></label>
+          <label for="l4">Energy, water, broadband, phones (£)<input type="number" min="0" id="l4" value="180" data-spend="Energy, water, broadband, phones"></label>
+          <label for="l5">Insurance and subscriptions (£)<input type="number" min="0" id="l5" value="70" data-spend="Insurance and subscriptions"></label>
+          <label for="l6">Childcare (£)<input type="number" min="0" id="l6" value="0" data-spend="Childcare"></label>
+          <h3 class="group-label group-divider">Decide every time</h3>
+          <label for="l7">Food shop (£)<input type="number" min="0" id="l7" value="350" data-spend="Food shop"></label>
+          <label for="l8">Takeaways and going out (£)<input type="number" min="0" id="l8" value="120" data-spend="Takeaways and going out"></label>
+          <label class="span-2" for="l9">Everything else (£)<input type="number" min="0" id="l9" value="180" data-spend="Everything else"></label>
+        </div>
+        <div class="out" id="lOut" aria-live="polite"></div>
+        <ul class="bars" id="lBars" aria-label="Your spending, biggest first"></ul>
+        <div class="action-row no-print">
+          <button type="button" class="btn btn-secondary" id="useSpend">Use this total in Paid either way</button>
+        </div>
+      </div>
+
+      <div class="panel panel-spaced">
+        <h2>What a cut is worth</h2>
+        <p class="sublead">You’ve already paid tax on the money you spend, so a pound saved beats a pound earned.</p>
+        <div class="grid">
+          <label for="la">What you could cut (£ a month)<input type="number" min="0" id="la" value="50"></label>
+          <label for="lb">The income tax rate you pay<select id="lb"><option value="28">20%</option><option value="42">40%</option></select></label>
+        </div>
+        <div class="out" id="lOut2" aria-live="polite"></div>
+        <p class="hint">The pay rise is worked out with National Insurance at the usual employee rate, for England, Wales and Northern Ireland. Scotland’s income tax rates are different, and it leaves out pensions and student loans.</p>
+      </div>
+
+      <div class="panel panel-spaced">
+        <h2>Decide once, and it keeps saving</h2>
+        <p class="sublead">Do these first, in this order. You only need the willpower for one evening.</p>
+        <ul class="list tick" id="lessOnce"></ul>
+      </div>
+      <div class="panel panel-spaced">
+        <h2>Then the day-to-day stuff</h2>
+        <p class="sublead">Leave yourself some of it. If you cut everything you enjoy, you won’t stick to it.</p>
+        <ul class="list tick" id="lessDay"></ul>
+      </div>
+
+      <div class="dir-group panel-spaced">
+        <h2>Let something else keep track</h2>
+        <p class="sublead">If you’re never going to go through a bank statement by hand, one of these will do most of it for you. None of them are affiliate links.</p>
+        <div class="link-grid">
+          <div class="link-card">
+            <strong>Your own bank’s app</strong>
+            <span>Try this first. A lot of them already sort your spending into groups and list your regular payments, and there’s nothing new to sign up for</span>
+          </div>
+          <a class="link-card" href="https://www.moneyhelper.org.uk/en/everyday-money/budgeting/budget-planner" target="_blank" rel="noopener noreferrer">
+            <strong>MoneyHelper budget planner</strong>
+            <span>Free and government-backed. You type the numbers in, so it doesn’t connect to your bank</span>
+          </a>
+          <a class="link-card" href="https://www.citizensadvice.org.uk/debt-and-money/budgeting1/work-out-your-budget/" target="_blank" rel="noopener noreferrer">
+            <strong>Citizens Advice budget tool</strong>
+            <span>Free, and a good one if there’s more going out than coming in</span>
+          </a>
+          <a class="link-card" href="https://snoop.app" target="_blank" rel="noopener noreferrer">
+            <strong>Snoop</strong>
+            <span>An app that connects to your bank accounts and shows your spending, bills and subscriptions. There’s a free version and a paid one</span>
+          </a>
+          <a class="link-card" href="https://emma-app.com" target="_blank" rel="noopener noreferrer">
+            <strong>Emma</strong>
+            <span>An app that puts your accounts in one place and sorts your spending. The basic version’s free. If you start a trial of a paid one, put the end date in your calendar</span>
+          </a>
+          <a class="link-card" href="https://www.fca.org.uk/consumers/account-information-payment-initiation-services" target="_blank" rel="noopener noreferrer">
+            <strong>Before you connect your bank</strong>
+            <span>How to check an app’s allowed to see your account, from the FCA</span>
+          </a>
+        </div>
+        <p class="hint">An app should send you to your own bank to say yes, and it should never ask for your bank password. You can stop the connection in the app or through your bank. Deleting the app might not stop it, or cancel anything you’re paying for.</p>
+      </div>
+
+      <div class="callout-inline">
+        <p>Send at least half of whatever you save to work. If you’ve got expensive debt, that’s where it goes first. <a href="#/who">StepChange and Citizens Advice</a> will help you with it for free.</p>
+        <div class="callout-actions no-print">
+          <button type="button" class="btn btn-primary" data-print="1">Print this page</button>
+          <button type="button" class="btn btn-secondary" data-clear="less">Untick them all</button>
+        </div>
+      </div>
+    </section>
+
     <section id="active" hidden>
       <div class="sec-head">
         <div class="sec-head-row">
@@ -210,9 +307,7 @@
             <span class="eyebrow">Chapters 5, 6 &amp; 7</span>
             <h1>Hands-on booster</h1>
           </div>
-          <button type="button" class="btn btn-primary no-print" data-print="1">Print checklist</button>
         </div>
-        <p class="print-only print-meta"><strong>Paid Either Way</strong> &nbsp;·&nbsp; Hands-on booster checklist</p>
         <p class="lead">Start with the job you’ve already got, because you’re already giving it the hours.</p>
       </div>
 
@@ -251,7 +346,7 @@
       <div class="callout-inline">
         <p>Work out what to charge with <a href="#/price">What your time’s worth</a>.</p>
         <div class="callout-actions no-print">
-          <button type="button" class="btn btn-primary" data-print="1">Print checklist</button>
+          <button type="button" class="btn btn-primary" data-print="1">Print this page</button>
           <button type="button" class="btn btn-secondary" data-clear="act">Untick them all</button>
         </div>
       </div>
@@ -264,9 +359,7 @@
             <span class="eyebrow">Chapters 8 to 12</span>
             <h1>Hands-off booster</h1>
           </div>
-          <button type="button" class="btn btn-primary no-print" data-print="1">Print checklist</button>
         </div>
-        <p class="print-only print-meta"><strong>Paid Either Way</strong> &nbsp;·&nbsp; Hands-off booster checklist</p>
         <p class="lead">Pick one and stick with it. They all cost you something first, either money or time.</p>
       </div>
 
@@ -320,7 +413,7 @@
       <div class="callout-inline">
         <p>If you’re thinking of lending to anybody, <a href="#/lend">ask these first</a>. For anything big, talk to <a href="#/who">somebody who’s regulated</a>.</p>
         <div class="callout-actions no-print">
-          <button type="button" class="btn btn-primary" data-print="1">Print checklist</button>
+          <button type="button" class="btn btn-primary" data-print="1">Print this page</button>
           <button type="button" class="btn btn-secondary" data-clear="pas">Untick them all</button>
         </div>
       </div>
@@ -421,15 +514,26 @@
     <section id="wants" hidden>
       <div class="sec-head">
         <span class="eyebrow">Chapter 8</span>
-        <h1>Match your wants</h1>
-        <p class="lead">Whatever you spend on something you want and don’t need, invest the same amount.</p>
+        <h1>Can I afford it?</h1>
+        <p class="lead">Two rules for things you want but don’t need. Either one works on its own, and using both grows your money quicker.</p>
       </div>
       <div class="panel">
+        <h2>Rule one: imagine it costs double</h2>
+        <p>Whatever you spend, invest the same amount.</p>
         <div class="grid">
           <label for="ma">What it costs (£)<input type="number" min="0" id="ma" value="300"></label>
           <label for="mr">What the matching money makes each year (%)<input type="number" min="-50" max="50" step="0.1" id="mr" value="7"></label>
         </div>
         <div class="out" id="mOut" aria-live="polite"></div>
+      </div>
+      <div class="panel panel-spaced">
+        <h2>Rule two: don’t spend more than your money makes</h2>
+        <p>The most you can spend on wants in a year is what your money made you, and half of that is a better target. Giving to charity counts too. If your money isn’t making much yet, stick to rule one.</p>
+        <div class="grid">
+          <label for="mi">What your money makes in a year, after tax (£)<input type="number" min="0" id="mi" value="400"></label>
+          <label for="ms">What you’ve already spent on wants this year (£)<input type="number" min="0" id="ms" value="0"></label>
+        </div>
+        <div class="out" id="mOut2" aria-live="polite"></div>
       </div>
       <p class="hint">Nobody can promise you a rate. Try a few, including a bad one.</p>
     </section>
@@ -459,9 +563,8 @@
             <span class="eyebrow">Chapter 11</span>
             <h1>Before you lend anybody anything</h1>
           </div>
-          <button type="button" class="btn btn-primary no-print" data-print="1">Print checklist</button>
         </div>
-        <p class="print-only print-meta"><strong>Paid Either Way</strong> &nbsp;·&nbsp; Date: ____________________ &nbsp;·&nbsp; Borrower / company: ____________________</p>
+        <p class="print-only print-meta">Date: ____________________ &nbsp;·&nbsp; Borrower / company: ____________________</p>
         <p class="lead">Eight questions to run through before you put money in. If they get funny about any of it, you’ve got your answer.</p>
       </div>
       <div class="panel">
@@ -480,9 +583,8 @@
             <span class="eyebrow">Chapter 15</span>
             <h1>Your first 90 days</h1>
           </div>
-          <button type="button" class="btn btn-primary no-print" id="printDays">Print checklist</button>
         </div>
-        <p class="print-only print-meta"><strong>Paid Either Way</strong> &nbsp;·&nbsp; Start date: ____________________ &nbsp;·&nbsp; Week 13 check-in: ____________________</p>
+        <p class="print-only print-meta">Start date: ____________________ &nbsp;·&nbsp; Week 13 check-in: ____________________</p>
         <p id="dCount" class="lead no-print"></p>
         <div class="progress-track no-print" aria-hidden="true">
           <div class="progress-fill" id="dBar"></div>
@@ -507,6 +609,7 @@
 
       <div class="dir-group">
         <h2>If money’s tight</h2>
+        <p class="sublead">If you just want to see where it’s going, try <a href="#/less">Where’s it all going?</a></p>
         <div class="link-grid">
           <a class="link-card" href="https://www.stepchange.org" target="_blank" rel="noopener noreferrer">
             <strong>StepChange</strong>
@@ -548,9 +651,9 @@
             <strong>FCA register</strong>
             <span>Check a firm’s authorised</span>
           </a>
-          <a class="link-card" href="https://www.fca.org.uk/scamsmart" target="_blank" rel="noopener noreferrer">
-            <strong>ScamSmart</strong>
-            <span>Check whether an investment looks like a scam</span>
+          <a class="link-card" href="https://www.fca.org.uk/consumers/protect-yourself-scams" target="_blank" rel="noopener noreferrer">
+            <strong>Scam advice from the FCA</strong>
+            <span>How to spot one, and what to do if it’s already happened</span>
           </a>
           <a class="link-card" href="https://find-and-update.company-information.service.gov.uk" target="_blank" rel="noopener noreferrer">
             <strong>Companies House</strong>
@@ -594,6 +697,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>I’m not an independent financial adviser and I’m not pretending to be one. These are sums, not advice, and they can’t tell you what’ll really happen to your money.</p>
+      <button type="button" class="btn btn-secondary no-print" id="wipe" hidden>Clear everything I’ve typed</button>
     </div>
   </footer>
 

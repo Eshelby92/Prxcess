@@ -101,8 +101,29 @@ function calcBoost() {
     : ['Nothing’s selling yet, so it’s a hobby for now.']));
 }
 
+function calcLess() {
+  const rows = [...document.querySelectorAll('[data-spend]')].map(i => ({ name: i.dataset.spend, cost: pos(i.id) })).filter(r => r.cost > 0).sort((a, b) => b.cost - a.cost);
+  const total = rows.reduce((t, r) => t + r.cost, 0), left = pos('l0') - total, share = r => Math.round(r.cost / total * 100);
+  if (!total) say('lOut', 'Put in what goes out first.');
+  else say('lOut',
+    `${gbp(total)} a month goes out, which is ${gbp(total * 12)} a year.`,
+    `The biggest one is “${rows[0].name}”. It’s ${gbp(rows[0].cost)}, or ${share(rows[0])}% of what you spend.`,
+    left >= 0 ? `That should leave you ${gbp(left)} a month. If it isn’t there at the end of the month, something’s missing from this list.` : `That’s ${gbp(-left)} a month more than you’ve got coming in, so start with the biggest one. If you’re struggling to keep up, StepChange and Citizens Advice are free.`);
+  $('lBars').replaceChildren(...rows.map(r => {
+    const li = document.createElement('li'), name = document.createElement('span'), cost = document.createElement('span'), track = document.createElement('span'), fill = document.createElement('span');
+    name.textContent = r.name; cost.textContent = `${gbp(r.cost)} (${share(r)}%)`; cost.className = 'bar-cost';
+    track.className = 'bar-track'; fill.className = 'bar-fill'; fill.style.width = `${r.cost / rows[0].cost * 100}%`;
+    track.append(fill); li.append(name, cost, track); return li;
+  }));
+  $('useSpend').disabled = !total;
+  const cut = pos('la') * 12, keep = 1 - Number($('lb').value) / 100;
+  if (!cut) say('lOut2', 'Put in what you could cut first.');
+  else say('lOut2', `You’d keep ${gbp(cut)} a year.`, `To take home another ${gbp(cut)} from work, you’d need a pay rise of about ${gbp(Math.round(cut / keep / 10) * 10)}.`, `To make it from savings at 4%, you’d need ${gbp(cut / 0.04)} sat there, before any tax.`);
+}
+
 function calc() {
   calcEither();
+  calcLess();
   calcBoost();
   const years = Math.round(lim(val('sy'), 1, 50)), bust = Math.round(pos('sb')), rate = lim(val('sr'), -50, 50) / 100;
   const rows = grow(pos('s0'), pos('sm'), rate, years, bust), last = rows[rows.length - 1], paid = pos('s0') + pos('sm') * 12 * years;
@@ -120,7 +141,11 @@ function calc() {
   say('wOut2', `Charge ${gbp(price)}. That’s ${hrs} hours and ${gbp(pos('wm'))} of materials, before tax.`, ...(q && hrs ? [real < 0 ? `At ${gbp(q)} you’d be paying to do it.` : `At ${gbp(q)} you’d be getting ${gbp(real, 2)} an hour.`] : []));
 
   const c = pos('ma'), g = c * (Math.pow(1 + lim(val('mr'), -50, 50) / 100, 10) - 1);
-  say('mOut', g < 0 ? `After ten years you’d have lost ${gbp(-g)} of it.` : `After ten years it would have made you ${gbp(g)}, on top of the ${gbp(c)} you put in.`, ...(c && g >= 0 ? [g >= c ? 'It’s paid for itself.' : `That’s paid for ${Math.round(g / c * 100)}% of it.`] : []));
+  const mrate = lim(val('mr'), -50, 50) / 100, yrs = mrate > 0 ? Math.round(Math.log(2) / Math.log(1 + mrate)) : 0;
+  say('mOut', c ? `It really costs you ${gbp(c * 2)}: ${gbp(c)} to buy it and ${gbp(c)} to invest.` : 'Put in what it costs first.', ...(c ? [...(yrs ? [`At that rate it pays for itself in about ${yrs} ${yrs === 1 ? 'year' : 'years'}.`] : []), g < 0 ? `After ten years you’d have lost ${gbp(-g)} of it.` : `After ten years it would have made you ${gbp(g)}, on top of the ${gbp(c)} you put in.`, ...(c && g >= 0 ? [g >= c ? 'It’s paid for itself.' : `That’s paid for ${Math.round(g / c * 100)}% of it.`] : [])] : []));
+
+  const made = pos('mi'), tot = pos('ms') + c;
+  say('mOut2', `Your limit for the year is ${gbp(made)}, and the target is ${gbp(made / 2)}.`, !c ? 'Put in what it costs to see where it leaves you.' : tot > made ? `Buying this would take you to ${gbp(tot)}, which is ${gbp(tot - made)} over the limit.` : tot > made / 2 ? `Buying this would take you to ${gbp(tot)}. That’s inside the limit but over the target.` : `Buying this would take you to ${gbp(tot)}, which is inside the target.`);
 
   const r = queue(pos('qa'), pos('qb'), pos('qc'), pos('qd'), pos('qe'));
   say('qOut', !pos('qc') ? 'Put in what’s owed to everyone in the same place as you.' : pos('qe') > pos('qc') ? 'What you lent can’t be more than everyone in your place is owed, so check those two boxes.' : `There’s ${gbp(r.left)} left when it gets to you. You’d get about ${Math.round(r.rate * 100)}p in the pound, so ${gbp(r.back)} back.`);
@@ -137,6 +162,8 @@ const LEND = [
   'Have I told the person I share a bank account with?'
 ];
 const TICKS = {
+  lessOnce: ['Expensive debt: list what you owe and the interest rate, and pay extra off the dearest one', 'The house and the car: write down what they cost you altogether, and what a cheaper one would save', 'Insurance, broadband and phones: put every renewal date in your calendar, and get other prices before each one', 'Subscriptions: go through last month’s statement and cancel anything you don’t use', 'Check the last 12 months as well, for the ones that only come out once a year'],
+  lessDay: ['Pick the one that adds up to the most, and only that one', 'Decide what you’ll spend on it each month', 'Put the money you’ve saved somewhere else the day after payday, before it disappears', 'Look at it again in a month'],
   actWork: ['Find five adverts for your job that show the salary', 'Ask a recruiter what you could get', 'Write down what you’ve done this year, with numbers', 'Book a proper meeting, not a chat in the corridor', 'Get any yes in writing', 'Find out exactly how your bonus is worked out', 'Check whether your employer puts more in your pension if you do', 'Ask about training they’d pay for'],
   actJob: ['Work out if you’ve hit the ceiling, and whether it’s theirs or yours', 'Put this year’s numbers at the top of your CV', 'Tell people you trust that you’re looking', 'Compare the whole lot: pay, pension, bonus, hours and travel', 'Check your notice period, and any bonus you’d lose by leaving', 'Don’t hand your notice in until the new offer’s in writing'],
   actBiz: ['Write down three things people always come to you for', 'Check your contract lets you do other work', 'Pick one problem for one kind of person', 'Message twenty people you already know', 'Do the first one for a fair price, not for nothing', 'Ask what nearly stopped them, and who else they know', 'Open a separate account and put everything through it', 'Put money aside for tax every time you’re paid', 'Check whether you need insurance, or need to tell HMRC'],
@@ -196,16 +223,49 @@ function lists() {
   }));
   count();
 }
+const secs = [...document.querySelectorAll('#app>section')];
+const ORDER = [...document.querySelectorAll('#home .tool-card')].map(c => ({ id: c.hash.slice(2), title: c.querySelector('h3').textContent, group: c.closest('.tool-group').querySelector('h2').textContent }));
+let homeAt = 0, shown = null;
 function route() {
   if ($('app').hidden) return;
-  const want = location.hash.slice(2), secs = [...document.querySelectorAll('#app>section')], cur = secs.find(s => s.id === want) || $('home');
+  const cur = secs.find(s => s.id === location.hash.slice(2)) || $('home');
   secs.forEach(s => { s.hidden = s !== cur; });
-  document.title = cur.querySelector('h1').textContent + ' — Paid Either Way';
-  scrollTo(0, 0);
+  $('menu').open = false;
+  document.querySelectorAll('#menuList a').forEach(a => { if (a.hash === '#/' + cur.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const h1 = cur.querySelector('h1');
+  document.title = h1.textContent + ' — Paid Either Way';
+  scrollTo(0, cur.id === 'home' ? homeAt : 0);
+  if (shown && shown !== cur) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+  shown = cur;
 }
-function openApp() { $('gate').hidden = true; $('app').hidden = false; route(); }
+function openApp() { $('gate').hidden = true; $('app').hidden = false; $('menu').hidden = false; $('wipe').hidden = false; route(); }
 
-document.querySelectorAll('#app input[type=number],#app input[type=text]').forEach(i => {
+const link = (href, text, cls) => { const a = document.createElement('a'); a.href = href; a.textContent = text; if (cls) a.className = cls; return a; };
+function buildNav() {
+  let last = '';
+  ORDER.forEach(t => {
+    if (t.group !== last) { const p = document.createElement('p'); p.textContent = last = t.group; $('menuList').append(p); }
+    $('menuList').append(link('#/' + t.id, t.title));
+  });
+  ORDER.forEach((t, n) => {
+    const s = $(t.id), top = document.createElement('div'), print = document.createElement('button'), meta = document.createElement('p'), foot = document.createElement('nav');
+    top.className = 'back-bar no-print';
+    print.type = 'button'; print.className = 'btn btn-secondary'; print.dataset.print = '1';
+    print.textContent = s.querySelector('.tick') && !s.querySelector('input[type=number]') ? 'Print checklist' : 'Print this page';
+    top.append(link('#/', '\u2190 All the tools', 'back-link'), print);
+    meta.className = 'print-only print-brand'; meta.textContent = 'Paid Either Way \u00b7 paid.prxcess.com';
+    foot.className = 'pager no-print'; foot.setAttribute('aria-label', 'More tools');
+    [[ORDER[n - 1], 'Previous', 'prev'], [ORDER[n + 1], 'Next', 'next']].forEach(([o, word, cls]) => {
+      if (!o) return;
+      const a = link('#/' + o.id, '', cls), small = document.createElement('small'), b = document.createElement('span');
+      small.textContent = word; b.textContent = o.title; a.append(small, b); foot.append(a);
+    });
+    s.prepend(top, meta); s.append(foot);
+  });
+}
+buildNav();
+
+document.querySelectorAll('#app input[type=number],#app input[type=text],#app select').forEach(i => {
   const v = store.get(i.id);
   if (v !== null) i.value = v;
   i.addEventListener('input', () => { store.set(i.id, i.value); calc(); });
@@ -214,17 +274,22 @@ document.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click
   document.querySelectorAll(`input[data-key^="${b.dataset.clear}"]`).forEach(i => { i.checked = false; store.set(i.dataset.key, '0'); });
   count();
 }));
-document.querySelectorAll('#printDays,[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
-document.querySelectorAll('#app>section:not(#home)').forEach(s => {
-  const p = document.createElement('p');
-  p.className = 'back-bar';
-  const a = document.createElement('a');
-  a.className = 'back-link';
-  a.href = '#/';
-  a.textContent = '\u2190 All the tools';
-  p.append(a);
-  s.prepend(p);
+document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
+$('useSpend').addEventListener('click', () => {
+  const total = [...document.querySelectorAll('[data-spend]')].reduce((t, i) => t + pos(i.id), 0);
+  $('ec').value = total; store.set('ec', total); calc();
+  location.hash = '#/either';
 });
+$('wipe').addEventListener('click', () => {
+  if (!confirm('Clear every number and tick you’ve saved on this device? You can’t get them back.')) return;
+  try { Object.keys(localStorage).filter(k => k.startsWith('pew-') && k !== 'pew-open').forEach(k => localStorage.removeItem(k)); } catch { /* storage is off, so a reload clears it */ }
+  location.reload();
+});
+$('home').addEventListener('click', e => { if (e.target.closest('a')) homeAt = scrollY; });
+$('skip').addEventListener('click', e => { e.preventDefault(); const h1 = document.querySelector('#gate:not([hidden]) h1, #app:not([hidden])>section:not([hidden]) h1'); h1.tabIndex = -1; h1.focus(); });
+document.addEventListener('click', e => { if (!e.target.closest('#menu')) $('menu').open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('menu').open) { $('menu').open = false; $('menu').querySelector('summary').focus(); } });
+$('menuList').addEventListener('click', e => { if (e.target.closest('a')) $('menu').open = false; });
 $('gateForm').addEventListener('submit', e => {
   e.preventDefault();
   if ($('pw').value.toLowerCase().replace(/\s/g, '') === PASSWORD) {
