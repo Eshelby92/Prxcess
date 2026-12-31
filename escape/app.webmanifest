@@ -1,0 +1,1 @@
+{"name":"The Crown","short_name":"The Crown","start_url":"./","scope":"./","display":"fullscreen","display_override":["fullscreen","standalone"],"background_color":"#0c0f0d","theme_color":"#0c0f0d","icons":[{"src":"icon512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}

@@ -5,6 +5,8 @@ RewriteEngine Off
 </IfModule>
 AddType font/woff2 .woff2
 AddType image/webp .webp
+AddType image/svg+xml .svg
+AddType application/manifest+json .webmanifest
 AddType video/mp4 .mp4
 AddType audio/mpeg .mp3
 AddType model/gltf-binary .glb
@@ -13,7 +15,7 @@ AddType application/octet-stream .bin
 AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/octet-stream
 </IfModule>
 <IfModule mod_headers.c>
-Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' data: blob: wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
+Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; manifest-src 'self'; connect-src 'self' data: blob: wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "no-referrer"
 Header set X-Robots-Tag "noindex"
