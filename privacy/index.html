@@ -41,6 +41,7 @@
     <style>
         html, body { background-color: #080808; overflow-x: hidden; width: 100%; position: relative; scroll-behavior: smooth; }
         ::selection { background: rgba(240, 86, 255, 0.3); color: white; }
+    details { scroll-margin-top: 110px; }
     </style>
 </head>
 <body class="font-body-md text-body-md text-on-surface antialiased bg-[#080808]">
@@ -407,6 +408,28 @@
             </div>
         </details>
 
+        <!-- Escape Rooms Policy -->
+        <details id="escape-details" class="group bg-surface-variant rounded-2xl border border-white/5 overflow-hidden transition-all duration-300">
+            <summary class="flex justify-between items-center cursor-pointer p-6 list-none hover:bg-white/[0.02] transition-colors">
+                <div class="flex items-center gap-4">
+                    <h3 class="text-xl text-white font-bold font-headline-md">Prxcess Escape Rooms</h3>
+                    <span class="px-3 py-1 bg-[#b45309] text-white text-xs font-bold rounded-full uppercase tracking-wider font-label-sm">Web Game</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-300">expand_more</span>
+            </summary>
+            <div class="p-6 border-t border-white/5 text-on-surface-variant space-y-4">
+                <p>This section covers <strong>The Crown</strong> and every other online escape room we publish at <strong>escape.prxcess.com</strong>. They are made by <strong>Eshelby Strategic Holdings, trading as Prxcess Group</strong>. Contact: <a href="mailto:support@prxcess.com" class="text-primary hover:underline font-bold">support@prxcess.com</a>.</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>No accounts:</strong> you don't need to sign up or give us a name, email address or phone number.</li>
+                    <li><strong>On your device:</strong> your progress, the room code, which side you are playing and your sound setting are saved in your browser, so you can close the game and come back to it. You can start again from the game's menu, or remove everything by clearing this site's data in your browser settings.</li>
+                    <li><strong>Between your phones:</strong> to keep players in step, the game sends messages through two public relay services, <code>broker.hivemq.com</code> and <code>broker.emqx.io</code>. The messages hold a random ID, a scrambled version of the room code and what is happening in the game. They don't hold names or contact details. The connection is encrypted, but the relays are shared public services and can keep the latest message from a game after you finish, so please don't use anything personal as a room code.</li>
+                    <li><strong>IP addresses:</strong> as with any website, our web host and the relay services can see the IP address you connect from. We don't use it to identify you.</li>
+                    <li><strong>The calls, texts and emails are part of the story:</strong> they exist only inside the game. We never call, text or email you, and the game never asks for real personal details, passwords or payment. It doesn't use your camera, microphone, location or contacts.</li>
+                    <li><strong>No adverts or tracking:</strong> the games have no adverts, analytics or tracking cookies.</li>
+                    <li><strong>Payments:</strong> our escape rooms are free at the moment, and we collect no payment details. If we start to charge for them, we will update this policy first to say who takes the payment and what they receive.</li>
+                </ul>
+            </div>
+        </details>
         <!-- Turnstyle Policy -->
         <details id="turnstyle-details" class="group bg-surface-variant rounded-2xl border border-white/5 overflow-hidden transition-all duration-300">
             <summary class="flex justify-between items-center cursor-pointer p-6 list-none hover:bg-white/[0.02] transition-colors">

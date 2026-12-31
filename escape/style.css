@@ -102,3 +102,8 @@ main{position:absolute;inset:0;overflow:auto;display:flex;justify-content:center
 .menu .rows button small{display:block;margin-top:2px}.how{margin:0;padding:6px 0 6px 24px;display:grid;gap:12px;font-size:18px;line-height:1.4}.saved{display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:15px;color:#e6dcc0}.saved[hidden]{display:none}#fresh{min-height:44px;padding:6px 16px;border:1.5px solid #d9a441;color:#f0cd80;border-radius:6px;font:400 16px Sign;white-space:nowrap}
 .lnk{color:#f0cd80;text-decoration:underline;padding:6px 0;font:inherit}.howto{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#0c0f0dee;padding:20px}.howto>div{max-width:420px;display:grid;gap:16px}.howto h2{margin:0;font:400 28px Sign;color:var(--tile)}
 .codes{display:grid;gap:10px}@media(max-height:560px) and (min-width:560px){.codes{grid-template-columns:1fr auto;align-items:center;gap:18px}.codes:has(.saved[hidden]){grid-template-columns:1fr}.saved span{max-width:200px;font-size:13px;line-height:1.3}}
+@media(max-height:480px) and (orientation:landscape){#game:has(#caption.on) #tip{bottom:112px}}
+
+.prv{justify-self:center;display:inline-block;margin:6px auto 0;padding:12px 18px;color:inherit;font-size:15px;opacity:.8;text-underline-offset:3px}
+
+#film canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease-in-out}#film canvas.on{opacity:1;transition:none}#film.black canvas{opacity:0}.tv .grain{display:none!important}.tv #film video{transition-duration:.35s}
