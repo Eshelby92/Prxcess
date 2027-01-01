@@ -1,0 +1,1 @@
+location.replace('../the-crown/three/'+location.search+location.hash);
