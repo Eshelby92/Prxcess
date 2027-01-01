@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A free-roaming adventure in three chapters, in the browser. Chop, mine, fish, cook, smith and cast your way out, alone or with up to three friends.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://prxcess.com/escape-room/brandlemere/">
+    <meta property="og:title" content="Brandlemere | An old-school quest for one to four">
+    <meta property="og:description" content="A free-roaming adventure in three chapters, in the browser. Chop, mine, fish, cook, smith and cast your way out, alone or with up to three friends.">
+    <meta property="og:image" content="https://prxcess.com/assets/brandlemere/share.jpg?v=39db0fb2">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Brandlemere | An old-school quest for one to four</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/brandlemere/icon.svg?v=e1a3fef3">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Geist:wght@400;500;700&family=Space+Mono:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            "primary": "#f056ff",
+                            "secondary": "#00f0ff",
+                            "surface": "#080808",
+                            "surface-variant": "#141414",
+                            "on-surface": "#ffffff",
+                            "on-surface-variant": "#a3a3a3",
+                            "primary-container": "#9d00ff"
+                        },
+                        fontFamily: {
+                            "display-lg": ["Sora"],
+                            "body-lg": ["Geist"],
+                            "headline-lg": ["Sora"],
+                            "headline-md": ["Sora"],
+                            "body-md": ["Geist"],
+                            "label-sm": ["Space Mono"]
+                        }
+                    }
+                }
+            };
+        } catch (_e) { }
+    </script>
+    <style>
+        html, body { background: #0a0c0b; scroll-behavior: smooth; }
+        ::selection { background: #ffb52e; color: #1a1204; }
+        .phone { border: 8px solid #1b1e1c; border-radius: 30px; background: #000; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+        a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid #ffcf4d; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&display=swap" rel="stylesheet"><style>.pix{font-family:"Almendra",Sora,sans-serif;font-weight:700}</style>
+</head>
+<body class="font-body-md text-on-surface antialiased">
+<div id="top" class="w-full overflow-x-hidden relative">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-md border-b border-white/5">
+    <div class="flex justify-between items-center h-20 px-6 md:px-12 max-w-[1280px] mx-auto">
+        <a href="../../" class="font-display-lg text-2xl font-extrabold tracking-tighter text-white">Prxcess<span class="text-[#ffb52e]">.</span></a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center gap-8">
+            <a href="../../" class="text-on-surface-variant hover:text-white transition-colors font-body-md">Home</a>
+            <a href="../../apps/" class="text-on-surface-variant hover:text-white transition-colors font-body-md">Apps</a>
+            <a href="../../publishing/" class="text-on-surface-variant hover:text-white transition-colors font-body-md">Publishing</a>
+            <a href="../../" class="text-[#ffcf4d] font-bold font-body-md transition-colors">Escape Rooms</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <a href="../../#contact" class="hidden md:inline-block bg-gradient-to-r from-[#ffb52e] to-[#ffb52e] text-[#1a1204] px-6 py-2.5 rounded-full font-bold active:scale-95 hover:opacity-90 transition-all">
+                Contact
+            </a>
+            <!-- Mobile Burger Button -->
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden w-11 h-11 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+                <span id="mobile-menu-icon" class="material-symbols-outlined text-2xl">menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-surface/95 backdrop-blur-lg">
+        <div class="flex flex-col px-6 py-4 space-y-1">
+            <a href="../../" class="mobile-nav-link py-3 px-3 rounded-xl text-on-surface-variant hover:text-white hover:bg-white/5 transition-colors font-body-md">Home</a>
+            <a href="../../apps/" class="mobile-nav-link py-3 px-3 rounded-xl text-on-surface-variant hover:text-white hover:bg-white/5 transition-colors font-body-md">Apps</a>
+            <a href="../../publishing/" class="mobile-nav-link py-3 px-3 rounded-xl text-on-surface-variant hover:text-white hover:bg-white/5 transition-colors font-body-md">Publishing</a>
+            <a href="../../" class="mobile-nav-link py-3 px-3 rounded-xl text-[#ffcf4d] font-bold hover:bg-white/5 transition-colors font-body-md">Escape Rooms</a>
+            <a href="../../#contact" class="mobile-nav-link mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#ffb52e] to-[#ffb52e] text-[#1a1204] font-bold text-center">Contact</a>
+        </div>
+    </div>
+</nav>
+
+
+<header class="relative min-h-[92vh] flex items-end overflow-hidden">
+    <video class="clip absolute inset-0 w-full h-full object-cover" muted loop playsinline preload="none" poster="../../assets/brandlemere/title.webp?v=0635d53e" data-src="../../assets/brandlemere/loop.mp4?v=24f27654" aria-hidden="true"></video>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0c0b] via-[#0a0c0b]/40 to-transparent"></div>
+    <div class="relative max-w-[1280px] w-full mx-auto px-6 md:px-12 pt-32 pb-14 md:pb-20">
+        <h1 class="pix text-5xl sm:text-7xl md:text-9xl text-[#ffcf4d] leading-[.95] mb-6">Brandlemere</h1>
+        <p class="text-white/90 text-xl md:text-2xl leading-relaxed max-w-2xl mb-8">An old-school quest in three chapters, for one to four players.</p>
+        <div class="flex flex-col sm:flex-row gap-3"><a href="https://escape.prxcess.com/brandlemere/" class="inline-block px-8 py-4 rounded-xl font-bold text-lg transition-colors text-center bg-[#ffb52e] text-[#1a1204] hover:bg-[#ffcf4d]">Play Brandlemere</a><a href="#trailer" class="inline-block px-8 py-4 rounded-xl font-bold text-lg transition-colors text-center bg-white/10 border border-white/25 text-white hover:bg-white/20">Watch the trailer</a></div>
+    </div>
+</header>
+<main>
+<section class="max-w-[1280px] mx-auto px-6 md:px-12 py-16 md:py-24 grid md:grid-cols-12 gap-8">
+    <h2 class="md:col-span-5 font-display-lg text-3xl md:text-5xl font-bold text-[#f2e4bd] leading-tight">Every tutor has gone home. Every lesson is a lock.</h2>
+    <div class="md:col-span-7 text-lg text-white/80 leading-relaxed space-y-5 max-w-2xl">
+        <p>Greenhorn Isle is where adventurers learn to chop a tree, bake a loaf and hold a sword the right way round. You have arrived on the one night when there is nobody there to teach you.</p>
+        <p>Across the water, a dragon sleeps on a stolen fortune, and every ship sent to kill her has burned. Under her rock is a city built on fire. Under the city is the reason that it was built.</p>
+    </div>
+</section>
+<section id="trailer" class="scroll-mt-24 max-w-[1280px] mx-auto px-6 md:px-12 pb-16 md:pb-24">
+    <video class="w-full aspect-video rounded-2xl bg-black" controls playsinline preload="none" poster="../../assets/brandlemere/poster.webp?v=00943cc0" src="../../assets/brandlemere/trailer.mp4?v=0afe5b32" aria-label="Brandlemere trailer, 50 seconds, with sound"><track kind="captions" srclang="en" label="English" src="../../assets/brandlemere/trailer.vtt?v=65bb2007" default></video>
+    <p class="mt-3 text-sm text-white/60">Trailer music: 'Song Of The Forge' by <a class="underline" href="https://www.scottbuckley.com.au">Scott Buckley</a>, released under <a class="underline" href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>.</p>
+</section>
+<section class="max-w-[1280px] mx-auto px-6 md:px-12 pb-16 md:pb-24">
+    <h2 class="font-display-lg text-3xl md:text-5xl font-bold text-[#f2e4bd] mb-4">Your own screen, the same world</h2>
+    <p class="text-lg text-white/75 max-w-2xl mb-12">This is one real game, filmed on two players’ phones at the same moment. Split up to get more done, because whatever anybody finds goes into a pack you all share. Then stand together when something breathes fire at you.</p>
+    <div class="space-y-12 md:space-y-16"><div class="pair grid lg:grid-cols-2 gap-10 lg:gap-12"><figure><video class="clip phone w-full object-cover" style="aspect-ratio:1262/584" muted loop playsinline preload="none" width="1262" height="584" poster="../../assets/brandlemere/ph_yard_a.webp?v=50969821" data-src="../../assets/brandlemere/ph_yard_a.mp4?v=5a3bd283" aria-label="Phone screen: an adventurer chops down a willow, and logs appear in the pack"></video><figcaption class="mt-6"><b class="block text-xl text-white font-headline-md mb-1">Ann cuts the wood</b><span class="text-white/75 leading-relaxed">Cy is off looking for pine.</span></figcaption></figure><figure><video class="clip phone w-full object-cover" style="aspect-ratio:1262/584" muted loop playsinline preload="none" width="1262" height="584" poster="../../assets/brandlemere/ph_yard_b.webp?v=68fe7683" data-src="../../assets/brandlemere/ph_yard_b.mp4?v=2b636094" aria-label="Phone screen: an adventurer swings a pickaxe at a copper rock, by torchlight"></video><figcaption class="mt-6"><b class="block text-xl text-white font-headline-md mb-1">Bo works the mine</b><span class="text-white/75 leading-relaxed">Dee has the next rock along.</span></figcaption></figure></div><div class="pair grid lg:grid-cols-2 gap-10 lg:gap-12"><figure><video class="clip phone w-full object-cover" style="aspect-ratio:1262/584" muted loop playsinline preload="none" width="1262" height="584" poster="../../assets/brandlemere/ph_lair_a.webp?v=fcfc2019" data-src="../../assets/brandlemere/ph_lair_a.mp4?v=fba278d4" aria-label="Phone screen: four adventurers face a green dragon as it breathes fire"></video><figcaption class="mt-6"><b class="block text-xl text-white font-headline-md mb-1">Ann raises a shield</b><span class="text-white/75 leading-relaxed">All four of you are in this fight.</span></figcaption></figure><figure><video class="clip phone w-full object-cover" style="aspect-ratio:1262/584" muted loop playsinline preload="none" width="1262" height="584" poster="../../assets/brandlemere/ph_lair_b.webp?v=ba17a763" data-src="../../assets/brandlemere/ph_lair_b.mp4?v=61d66be6" aria-label="Phone screen: the same dragon and the same fire, seen by a second player"></video><figcaption class="mt-6"><b class="block text-xl text-white font-headline-md mb-1">Bo feels the same fire</b><span class="text-white/75 leading-relaxed">Wait for it to stop, then run in.</span></figcaption></figure></div></div>
+    <script>setInterval(()=>document.querySelectorAll('.pair').forEach(p=>{const[a,b]=p.querySelectorAll('video');if(!a.paused&&!b.paused&&a.readyState>2&&b.readyState>2&&Math.abs(a.currentTime-b.currentTime)>.2&&a.currentTime<9)b.currentTime=a.currentTime}),1500)</script>
+</section>
+<section class="bg-[#17100b] py-16 md:py-24"><div class="max-w-[1280px] mx-auto px-6 md:px-12">
+    <h2 class="font-display-lg text-3xl md:text-5xl font-bold text-[#f2e4bd] mb-4">Your skills are the keys</h2>
+    <p class="text-lg text-white/75 max-w-2xl mb-10">Nothing opens with a password. You cut the logs, light the fire, smelt the bar and boil the potion yourself, and work out what each of them is for. Your levels go up as you do it, with the proper little fanfare.</p>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4"><figure><img src="../../assets/brandlemere/chop.webp?v=e0f58caa" width="640" height="480" loading="lazy" alt="A man swinging an axe at a willow tree by the sea" class="w-full aspect-[4/3] object-cover rounded-xl"><figcaption class="mt-3 text-white font-bold">Chop</figcaption></figure><figure><img src="../../assets/brandlemere/mine.webp?v=21aa3268" width="640" height="480" loading="lazy" alt="A man swinging a pickaxe at a copper rock, by torchlight" class="w-full aspect-[4/3] object-cover rounded-xl"><figcaption class="mt-3 text-white font-bold">Mine</figcaption></figure><figure><img src="../../assets/brandlemere/smith.webp?v=6b93c4ee" width="640" height="480" loading="lazy" alt="A man hammering at an anvil, with a furnace behind him" class="w-full aspect-[4/3] object-cover rounded-xl"><figcaption class="mt-3 text-white font-bold">Smith</figcaption></figure><figure><img src="../../assets/brandlemere/cast.webp?v=9337603b" width="640" height="480" loading="lazy" alt="A man holding a staff up to a stone arch by the sea" class="w-full aspect-[4/3] object-cover rounded-xl"><figcaption class="mt-3 text-white font-bold">Cast</figcaption></figure></div>
+</div></section>
+<section class="max-w-[1280px] mx-auto px-6 md:px-12 py-16 md:py-24">
+    <h2 class="font-display-lg text-3xl md:text-5xl font-bold text-[#f2e4bd] mb-10">Three chapters</h2>
+    <div class="grid md:grid-cols-3 gap-8"><a href="https://escape.prxcess.com/brandlemere/?ch=1" class="block group"><img src="../../assets/brandlemere/ch1.webp?v=9b02f5c6" width="640" height="360" loading="lazy" alt="" class="w-full aspect-video object-cover rounded-xl mb-5"><h3 class="text-2xl font-headline-md font-bold text-white mb-2 group-hover:text-[#ffcf4d] transition-colors">Greenhorn Isle</h3><p class="text-white/75 leading-relaxed">An island full of lessons, and no one to give them. Learn everything, and find the way off.</p></a><a href="https://escape.prxcess.com/brandlemere/?ch=2" class="block group"><img src="../../assets/brandlemere/ch2.webp?v=d04e14b4" width="640" height="360" loading="lazy" alt="" class="w-full aspect-video object-cover rounded-xl mb-5"><h3 class="text-2xl font-headline-md font-bold text-white mb-2 group-hover:text-[#ffcf4d] transition-colors">The Dragon of Cinder Rock</h3><p class="text-white/75 leading-relaxed">Three pieces of a map, one bad ship, and a dragon that has never lost.</p></a><a href="https://escape.prxcess.com/brandlemere/?ch=3" class="block group"><img src="../../assets/brandlemere/ch3.webp?v=387802d8" width="640" height="360" loading="lazy" alt="" class="w-full aspect-video object-cover rounded-xl mb-5"><h3 class="text-2xl font-headline-md font-bold text-white mb-2 group-hover:text-[#ffcf4d] transition-colors">The Furnace Folk</h3><p class="text-white/75 leading-relaxed">Go down through the rock to a people made of stone, and wake what they keep in the pit.</p></a></div>
+</section>
+<section class="max-w-[1280px] mx-auto px-6 md:px-12 pb-16 md:pb-24">
+    <h2 class="font-display-lg text-3xl md:text-4xl font-bold text-[#f2e4bd] mb-8">Before you set off</h2>
+    <dl class="grid sm:grid-cols-2 gap-x-12 gap-y-7 max-w-4xl">
+        <div><dt class="text-white font-bold mb-1">How do I move?</dt><dd class="text-white/70 leading-relaxed">Tap or click where you want to go. Drag to look around, and pinch or scroll to zoom.</dd></div>
+        <div><dt class="text-white font-bold mb-1">Can I play on my own?</dt><dd class="text-white/70 leading-relaxed">Yes. Or bring up to three friends, in the same room or over a call. Everyone plays on their own screen, in the same world. The clues are dealt out between you, and groups of three or four get extra puzzles.</dd></div>
+        <div><dt class="text-white font-bold mb-1">Is there fighting?</dt><dd class="text-white/70 leading-relaxed">A little, and it’s about watching closely. If you fall, you get up again.</dd></div>
+        <div><dt class="text-white font-bold mb-1">What do I need?</dt><dd class="text-white/70 leading-relaxed">A recent phone, tablet or computer, and the sound on. The game keeps your place on that device.</dd></div>
+    </dl>
+</section>
+<section class="relative overflow-hidden"><img src="../../assets/brandlemere/poster.webp?v=00943cc0" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-70"><div class="absolute inset-0 bg-[#0a0604]/50"></div>
+    <div class="relative text-center px-6 py-28 md:py-40"><h2 class="pix text-4xl md:text-6xl text-[#ffcf4d] mb-8">Got your axe?</h2><a href="https://escape.prxcess.com/brandlemere/" class="inline-block px-8 py-4 rounded-xl font-bold text-lg transition-colors text-center bg-[#ffb52e] text-[#1a1204] hover:bg-[#ffcf4d]">Play Brandlemere</a></div></section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-white/5 bg-surface relative z-10">
+    <div class="max-w-[1280px] mx-auto px-6 md:px-12">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-8 border-b border-white/5">
+            <a href="../../" class="font-display-lg text-2xl font-extrabold text-white">Prxcess<span class="text-primary">.</span></a>
+            <div class="flex flex-wrap justify-center md:justify-end gap-x-8 gap-y-3">
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider whitespace-nowrap" href="../../apps/">Apps</a>
+                <a class="text-on-surface-variant hover:text-[#fbbf24] transition-colors font-label-sm text-xs uppercase tracking-wider whitespace-nowrap" href="../../publishing/">Publishing</a>
+                <a class="text-on-surface-variant hover:text-[#ffcf4d] transition-colors font-label-sm text-xs uppercase tracking-wider whitespace-nowrap" href="../../">Escape Rooms</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider whitespace-nowrap" href="../../privacy/">Privacy Policy</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-xs uppercase tracking-wider whitespace-nowrap" href="../../terms.html">Terms of Service</a>
+            </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-on-surface-variant font-label-sm text-xs opacity-70">
+            <span>© 2026 Eshelby Strategic Holdings, trading as Prxcess Group. All rights reserved.</span>
+            <span>London, UK</span>
+        </div>
+    </div>
+</footer>
+<script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const menuIcon = document.getElementById('mobile-menu-icon');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+        const closeMenu = () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            if (menuIcon) menuIcon.textContent = 'menu';
+        };
+        menuBtn.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+            if (menuIcon) menuIcon.textContent = isOpen ? 'close' : 'menu';
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+    }
+
+            // Clips only load and play while they are on screen, and never for people who prefer less motion
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const clips = new IntersectionObserver(es => es.forEach(e => {
+                    const v = e.target;
+                    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+                }), { threshold: 0.2 });
+                document.querySelectorAll('video.clip').forEach(v => clips.observe(v));
+            }
+</script>
+</div>
+</body>
+</html>
