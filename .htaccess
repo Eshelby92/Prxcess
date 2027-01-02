@@ -1,0 +1,7 @@
+DirectoryIndex index.html
+Options -Indexes
+# The folder above this one belongs to another site, and its rules made every missing page here a server error.
+# Switched off, a missing page is simply "not found", which is what search engines expect.
+<IfModule mod_rewrite.c>
+RewriteEngine Off
+</IfModule>
