@@ -335,7 +335,7 @@
                 <div>
                     <span class="inline-block font-label-sm text-xs text-[#38bdf8] uppercase tracking-widest mb-2">Puzzles · Ages 6–9</span>
                     <h2 class="font-display-lg text-3xl md:text-4xl text-white font-bold">Kids</h2>
-                    <p class="text-on-surface-variant mt-1.5 text-sm md:text-base">60 screen-free puzzles per book with mazes, codes, quizzes, and colouring. <span class="text-emerald-300 font-semibold">Best of British (Kids)</span> is publishing now — Amazon link coming shortly.</p>
+                    <p class="text-on-surface-variant mt-1.5 text-sm md:text-base">60 screen-free puzzles per book with mazes, codes, quizzes, and colouring. <span class="text-emerald-300 font-semibold">Best of British</span> is out now on Amazon.</p>
                 </div>
                 <span class="font-label-sm text-xs text-white/55 uppercase tracking-wider">4 Books</span>
             </div>
@@ -451,7 +451,9 @@
             puzzles: 60,
             pages: 90,
             level: "Easy → Super hard",
-            status: "publishing",
+            status: "out",
+            buy: "https://www.amazon.co.uk/dp/B0HYG39C8Z",
+            price: "£7.99",
             summary: "Word searches, mazes, number puzzles, joke codes, scrambles, quizzes, and pictures to colour."
         },
         {
@@ -487,7 +489,11 @@
     ];
 
     function cardHTML(b) {
-        const badgeHTML = b.status === 'publishing'
+        const badgeHTML = b.status === 'out'
+            ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#059669] text-white font-semibold">
+                   <span class="material-symbols-outlined text-sm">check_circle</span> Out Now
+               </span>`
+            : b.status === 'publishing'
             ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#059669] text-white font-semibold">
                    <span class="material-symbols-outlined text-sm">schedule</span> Publishing Now
                </span>`
@@ -513,6 +519,7 @@
                         </div>
                         ${badgeHTML}
                     </div>
+                    ${b.buy ? `<a href="${b.buy}" target="_blank" rel="noopener" aria-label="Buy ${b.theme}, ${b.badge}, on Amazon" class="mt-4 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#fbbf24] text-[#1a1204] font-bold text-sm hover:bg-[#fcd34d] transition-colors">Buy on Amazon · ${b.price}</a>` : ''}
                 </div>
             </article>
         `;
